@@ -1,0 +1,24 @@
+SILEX • Go2 Air backpack and Go2 Direct
+Copyright 2026 Laurent Genoud (Show Robotics), Thailand.
+
+Original software and tools are under the Apache License 2.0 in LICENSE.
+Original SILEX mechanical designs, print projects and wiring designs are under
+Creative Commons Attribution-NonCommercial-ShareAlike 4.0 in LICENSE-HARDWARE.
+The original text, illustrations, workshop photographs and video are under
+Creative Commons Attribution 4.0, https://creativecommons.org/licenses/by/4.0/
+Documentation of a hardware design does not change the licence of that design.
+
+Third-party materials and marks remain with their owners. No endorsement implied.
+The Unitree Go2 and NormaCore ElRobot are shown for fit and context. Their
+reference models are excluded from this print set. See licenses/unitree.txt
+and licenses/normacore.txt. Supplier electronics models are not distributed.
+
+Go2 Direct adapts Unitree UI by Konstantin Severov, revision 870c21a, MIT.
+https://github.com/legion1581/unitree_ui/tree/870c21ac9e1c30d3aaff88987ecb02c64b702778
+See software/go2-direct/upstream/LICENSE and the notices in the standalone files.
+node-forge is used under its BSD option. fflate is under MIT.
+Three.js r170, MIT, is included in the battery viewer with the upstream notice.
+The hardware licence does not apply to third-party software or manufacturer presets.
+
+The assembly viewer source is tools/view.js. It uses Three.js r170 and the
+OrbitControls and GLTFLoader add-ons. See licenses/three.txt for their MIT terms.

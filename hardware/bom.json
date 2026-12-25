@@ -1,0 +1,258 @@
+{
+  "revision": "WIP 01 / R2 right pad",
+  "validation": "Printing in progress. Physical fit unverified.",
+  "items": [
+    {
+      "group": "Fasteners",
+      "id": "F01",
+      "qty": "4",
+      "item": "M4 × 14 mm low-head screw",
+      "check": "Deck to saddle pads. Modelled head Ø7 × 2.3 mm. Check that it sits flush."
+    },
+    {
+      "group": "Fasteners",
+      "id": "F02",
+      "qty": "4",
+      "item": "M4 hex nut",
+      "check": "Two per pad. 7 mm across flats, 3.2 mm thick. Test side entry with plate 00."
+    },
+    {
+      "group": "Fasteners",
+      "id": "F03",
+      "qty": "4",
+      "item": "M3 × 20 mm socket head screw",
+      "check": "Vertical joint between the fork and front cradle. Length under the head."
+    },
+    {
+      "group": "Fasteners",
+      "id": "F04",
+      "qty": "4",
+      "item": "M3 × 20 mm countersunk screw",
+      "check": "ElRobot base on the 20° face. Overall length includes the head. Check the actual countersink."
+    },
+    {
+      "group": "Fasteners",
+      "id": "F05",
+      "qty": "8",
+      "item": "M3 hex nut",
+      "check": "5.5 mm across flats. Four under the cradle and four under the angled mount."
+    },
+    {
+      "group": "Fasteners",
+      "id": "F06",
+      "qty": "10",
+      "item": "M3 × 40 mm screw",
+      "check": "Four for the bridge and six for the cover. Head Ø6 mm maximum. Check thread depth and bottoming."
+    },
+    {
+      "group": "Fasteners",
+      "id": "F07",
+      "qty": "2",
+      "item": "M3 × 16 mm screw",
+      "check": "One per Jetson clamp."
+    },
+    {
+      "group": "Fasteners",
+      "id": "F08",
+      "qty": "12",
+      "item": "M3 threaded insert for plastic",
+      "check": "Four bridge, six cover, two clamps. Plate 00 has a Ø4.2 mm trial bore. Select the insert for the actual bore and 6 mm deck."
+    },
+    {
+      "group": "Fasteners",
+      "id": "F09",
+      "qty": "4",
+      "item": "M2 × 6 mm screw for plastic",
+      "check": "Waveshare board. Four Ø1.7 mm pilots on a 37 × 28 mm pattern. Test the thread form on the coupon."
+    },
+    {
+      "group": "Robot and electronics",
+      "id": "E01",
+      "qty": "1",
+      "item": "Unitree Go2 Air with stock battery",
+      "check": "Reference robot. No attachment screws into the robot."
+    },
+    {
+      "group": "Robot and electronics",
+      "id": "E02",
+      "qty": "1",
+      "item": "NormaCore ElRobot arm with base and gripper",
+      "check": "Check the four mounting holes, base seating and cable exit against your revision."
+    },
+    {
+      "group": "Robot and electronics",
+      "id": "E03",
+      "qty": "1",
+      "item": "NVIDIA Jetson Orin Nano Super Developer Kit",
+      "check": "Includes cooling assembly and carrier. The model assumes a 103 × 90.5 × 6.5 mm base. Check the actual feet."
+    },
+    {
+      "group": "Robot and electronics",
+      "id": "E04",
+      "qty": "1",
+      "item": "Compatible boot medium",
+      "check": "Use the storage required by your Jetson software image."
+    },
+    {
+      "group": "Robot and electronics",
+      "id": "E05",
+      "qty": "1",
+      "item": "Waveshare Bus Servo Adapter (A)",
+      "check": "42 × 33 mm board with USB-C and terminal block. Confirm revision and servo supply."
+    },
+    {
+      "group": "Robot and electronics",
+      "id": "E06",
+      "qty": "1",
+      "item": "USB data cable, Type A to Type C",
+      "check": "Jetson to adapter. Check plug height under the lid."
+    },
+    {
+      "group": "Robot and electronics",
+      "id": "E07",
+      "qty": "1",
+      "item": "Servo bus lead",
+      "check": "Adapter to arm. Check connector and pin assignment. Leave room for the motion of the base."
+    },
+    {
+      "group": "Robot and electronics",
+      "id": "E08",
+      "qty": "1 set",
+      "item": "Accessory power harness and disconnect",
+      "check": "Pack mating plug, separate protected branches to compute and servo supply, strain relief and insulation. Electrical design pending."
+    },
+    {
+      "group": "Retention and padding",
+      "id": "R01",
+      "qty": "2",
+      "item": "16 mm textile body straps with closures",
+      "check": "Measure on the actual Go2. The rear return needs a guided or sewn 28 mm offset toward the nose. Keep the closures away from the battery door and joints."
+    },
+    {
+      "group": "Retention and padding",
+      "id": "R02",
+      "qty": "2",
+      "item": "10 mm pack straps",
+      "check": "Separate from the two body straps. Dry-fit the inner return before bolting the deck down."
+    },
+    {
+      "group": "Retention and padding",
+      "id": "R03",
+      "qty": "1 set",
+      "item": "Removable soft contact strips",
+      "check": "The saddle model allows roughly 2 mm. Measure the real gap and compression before choosing thickness."
+    },
+    {
+      "group": "Retention and padding",
+      "id": "R04",
+      "qty": "2",
+      "item": "13 × 74 × 1 mm soft strips",
+      "check": "Under the Jetson base. Keep cooling and connectors clear."
+    },
+    {
+      "group": "Retention and padding",
+      "id": "R05",
+      "qty": "1",
+      "item": "79 × 78 × 1 mm insulating pad",
+      "check": "Beneath the wrapped pack. Check actual stack height."
+    },
+    {
+      "group": "Retention and padding",
+      "id": "R06",
+      "qty": "1 set",
+      "item": "Cable restraints and edge protection",
+      "check": "Keep the loom away from the fan, servo motion and screw seats."
+    },
+    {
+      "group": "Retention and padding",
+      "id": "R07",
+      "qty": "Optional",
+      "item": "PLA-compatible adhesive",
+      "check": "Two small dots on the white inlay after the dry fit. No adhesive on the Go2."
+    },
+    {
+      "group": "Auxiliary pack",
+      "id": "B01",
+      "qty": "6",
+      "item": "Matched 21700 Li-ion cells",
+      "check": "Three series groups of two parallel cells. Verify the cell data sheet. Capacity and pack runtime unmeasured."
+    },
+    {
+      "group": "Auxiliary pack",
+      "id": "B02",
+      "qty": "2",
+      "item": "2 × 3 cell holders for 21700",
+      "check": "One per end. Check spacing, diameter and clearance at the centre boss."
+    },
+    {
+      "group": "Auxiliary pack",
+      "id": "B03",
+      "qty": "1",
+      "item": "Changfa 3S 30 A Li-ion BMS with four-wire harness",
+      "check": "Workshop board marked B− and C− with B−, B1, B2, B3 sense markings. Confirm exact revision with supplier."
+    },
+    {
+      "group": "Auxiliary pack",
+      "id": "B04",
+      "qty": "1 set",
+      "item": "Cell interconnects",
+      "check": "Two perimeter links and two end strips. Material, section and joint ratings still require engineering review."
+    },
+    {
+      "group": "Auxiliary pack",
+      "id": "B05",
+      "qty": "6",
+      "item": "Positive terminal insulating rings",
+      "check": "Fit the cell ends. Keep factory sleeves intact."
+    },
+    {
+      "group": "Auxiliary pack",
+      "id": "B06",
+      "qty": "1 set",
+      "item": "Insulating barriers, terminal covers and outer sleeve",
+      "check": "Insulate the BMS underside and edges. Pack envelope including BMS and wrap is 80 × 80 × 59 mm in CAD."
+    },
+    {
+      "group": "Auxiliary pack",
+      "id": "B07",
+      "qty": "1",
+      "item": "Two-pole output pigtail and mating connector",
+      "check": "Yellow connector in the photograph. Verify series, polarity and rating on the actual hardware."
+    },
+    {
+      "group": "Auxiliary pack",
+      "id": "B08",
+      "qty": "1",
+      "item": "Charging pigtail with barrel socket",
+      "check": "Verify size and polarity against the charger before use."
+    },
+    {
+      "group": "Auxiliary pack",
+      "id": "B09",
+      "qty": "1 set",
+      "item": "Main fuse, branch protection, cable and connectors",
+      "check": "Protection required by the design. Actual fuse installation and values are unconfirmed. Size to the weakest component."
+    },
+    {
+      "group": "Auxiliary pack",
+      "id": "B10",
+      "qty": "1",
+      "item": "Compatible 3S Li-ion CC/CV charger",
+      "check": "12.6 V only for cells rated at 4.20 V each. Confirm charge current, polarity and the completed pack specification."
+    },
+    {
+      "group": "Printing",
+      "id": "P01",
+      "qty": "1 spool",
+      "item": "White PLA for P1S",
+      "check": "Approximately 500 g including fit coupons and supports. Allow for retries."
+    },
+    {
+      "group": "Printing",
+      "id": "P02",
+      "qty": "1 spool",
+      "item": "Black PLA for H2S",
+      "check": "Approximately 589 g including supports. Excludes optional replacement plate 01D."
+    }
+  ]
+}

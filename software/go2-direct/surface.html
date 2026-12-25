@@ -1,0 +1,216 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'unsafe-inline';style-src 'unsafe-inline';connect-src 'none';img-src data: blob:;media-src blob: mediastream:;base-uri 'none';form-action 'none'">
+<title>Go2 Direct</title>
+<style>
+:root{color-scheme:dark;--mint:#75edc1;--salt:#dce8eb;--ink:#0b151a;--muted:#96aeb6;--line:#30454c;--red:#ff786e}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}body{background:var(--ink);color:#f4f8fa;font:16px -apple-system,BlinkMacSystemFont,system-ui,sans-serif;margin:0;-webkit-text-size-adjust:100%}
+main{min-height:100vh;min-height:100dvh;background:radial-gradient(ellipse at top right,#193137,transparent 65%);padding:max(env(safe-area-inset-top),18px) max(env(safe-area-inset-right),23px) max(env(safe-area-inset-bottom),24px) max(env(safe-area-inset-left),23px);display:flex;align-items:center;justify-content:center}
+article{width:min(100%,420px);min-width:0;margin:auto}
+h1,h2,p{margin:0}h1{display:flex;gap:9px;align-items:center;font-size:30px;font-weight:700;letter-spacing:-1.1px}
+h1 svg{width:35px;height:35px;color:var(--mint)}.brand{display:flex;justify-content:space-between;align-items:center;padding-bottom:20px;border-bottom:1px solid var(--line);margin:8px 0 23px}
+.brand small{color:var(--mint);letter-spacing:1.4px;font-size:11px;font-weight:700}
+h2{font-size:23px;line-height:1.14;letter-spacing:-.6px;margin-bottom:9px}
+p{font-size:15px;color:#bfd0d6;line-height:1.43}p strong{color:white}
+input,button{appearance:none;-webkit-appearance:none;border:0;font:inherit;border-radius:14px}
+button{font-weight:650;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+input{min-width:0;width:100%;background:#0c171c;border:1px solid #40565e;padding:13px;color:#f1f6f8;outline-color:var(--mint);font-size:16px;margin-top:6px}
+label{display:block;margin:17px 0;color:var(--salt);font-size:14px;font-weight:520}
+.primary{border:none;padding:15px 10px;width:100%;display:block;background:var(--mint);color:#082c23}
+.primary:active{background:#c6ffe9}button:disabled{opacity:.5}
+.info{font-size:13px;color:var(--muted);margin:14px 0}#note{font-size:14px;color:#ffd59a;line-height:1.4;overflow-wrap:anywhere}
+#note:not(:empty){margin-top:15px;background:#42301b61;border-left:3px solid #edbe83;padding:10px}
+#note.good{color:var(--mint);border-color:var(--mint);background:#0a54443b}
+.profile{margin-top:20px;display:flex;align-items:center;gap:12px;background:#183238;border:1px solid #29474b;padding:14px;border-radius:16px;margin-bottom:19px}
+.profile i{width:10px;height:10px;background:var(--mint);border-radius:50%}.profile span{font-weight:660}.profile small{margin-left:auto;font-size:12px;color:var(--mint)}
+ol{padding-left:24px;color:#cbdbdf;font-size:15px;line-height:1.45;margin:12px 0 20px}li+li{margin-top:8px}li::marker{color:var(--mint);font-weight:600}
+.link{color:#a5bfc8;background:none;padding:12px 0;font-size:14px;text-underline-offset:4px;text-decoration:underline}
+#live{position:fixed;inset:0;background:#111c23;touch-action:none;overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+video{position:absolute;width:100%;height:100%;object-fit:contain;background:#060c10}
+#live:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(#000a,transparent 28%,transparent 55%,#0009)}
+.top{position:absolute;top:max(10px,env(safe-area-inset-top));left:max(14px,env(safe-area-inset-left));right:max(14px,env(safe-area-inset-right));padding:0 5px;display:flex;align-items:center;justify-content:space-between;z-index:2;gap:10px}
+.top div{border:1px solid #d6f1ff42;background:#041116c4;border-radius:40px;padding:10px 14px;font-size:13px;font-weight:600;white-space:nowrap}
+#signal{color:var(--mint);min-width:0;overflow:hidden;text-overflow:ellipsis}
+#leave{background:#08151bcd;color:#fff;font-size:14px;border:1px solid #d6f1ff42;height:44px;padding:8px 16px}
+#notice{position:absolute;top:31%;width:100%;padding:0 12px;text-align:center;z-index:2;font-size:14px;text-shadow:0 1px 5px black;pointer-events:none}
+#notice span{background:#04121ad9;display:inline-block;border-radius:12px;padding:9px 15px;max-width:430px}
+#notice span:empty{display:none}
+#play{position:absolute;left:50%;top:43%;transform:translateX(-50%);color:var(--ink);background:#e6f5ff;padding:11px 16px;z-index:4}
+.bottom{position:absolute;bottom:max(12px,env(safe-area-inset-bottom));left:max(19px,env(safe-area-inset-left));right:max(19px,env(safe-area-inset-right));z-index:2;display:flex;align-items:flex-end;justify-content:space-between;gap:9px}
+.pad{width:clamp(112px,min(23vw,39vh),170px);aspect-ratio:1;position:relative;touch-action:none;pointer-events:none;background:#0e1e27b8;border:1px solid #e2f8ff91;border-radius:50%;box-shadow:0 7px 24px #0004;opacity:.5;display:grid;place-items:center}
+.pad svg{position:absolute;width:100%;height:100%;inset:0;color:#eaf4f7;pointer-events:none}
+.armed .pad{pointer-events:auto;opacity:1;border-color:var(--mint)}
+.pad i{width:37%;aspect-ratio:1;border-radius:50%;background:#dce4e9;box-shadow:0 2px 7px #0005,inset 0 0 0 3px #fff6;pointer-events:none}
+.armed .pad i{background:var(--mint)}
+#yaw{border-radius:50%}
+.mid{display:flex;flex-direction:column;gap:8px;align-items:center;max-width:38vw;min-width:0}
+#arm,#stop{width:clamp(154px,26vw,224px);max-width:100%;border-radius:15px;padding:14px 7px;background:var(--mint);color:#0b2821;font-size:15px}
+#arm{background:linear-gradient(to right,#fff var(--progress,0%),var(--mint) var(--progress,0%));touch-action:none}
+#stop{background:var(--red);color:#240804}
+.mid small{color:#f4f6f8;letter-spacing:1.05px;text-shadow:0 1px 4px black;font-size:10px;font-weight:650;white-space:nowrap}
+.armed #arm,#stop{display:none}.armed #stop{display:block}
+#rotate{display:none}
+@media(orientation:portrait){.bottom{display:none}#rotate{position:absolute;bottom:9%;text-align:center;left:12px;right:12px;z-index:2;color:#e1ecf2;font-size:17px}#notice{top:21%}.top{gap:5px}.top div{font-size:12px;padding:9px 10px}#leave{padding:5px 11px}}
+@media(orientation:landscape) and (max-height:540px){article{max-width:770px;display:grid;grid-template-columns:1fr 1fr;gap:0 28px;align-items:start}.brand{grid-column:1;grid-row:1;margin:0 0 12px;padding-bottom:12px}#intro{grid-column:1;grid-row:2}#login,#ready{grid-column:2;grid-row:1/span 3}#note{grid-column:1;grid-row:3}label{margin:3px 0 11px}input{padding:10px}.profile{padding:8px 12px;margin-bottom:10px}ol{font-size:14px;margin-bottom:12px}.info{font-size:12px;margin:10px 0}.primary{padding:12px 8px}.link{padding:7px 0}}
+.speedbar{display:flex;gap:2px;background:#07171ee8;border:1px solid #d2e7ed60;padding:3px;border-radius:28px}
+.speedbar button{min-width:56px;padding:0 10px;font-size:14px;color:#e1efee;height:38px;border-radius:23px;background:transparent}
+.speedbar button.chosen{background:var(--mint);color:#081a15}
+.speedbar button.max.chosen{background:#ffc783;color:#301f0c}
+#velocity{font-variant-numeric:tabular-nums}#tools{display:none}
+.armed #tools{display:block;padding:11px 14px;width:100%;background:#162b32ed;color:white;border:1px solid #c1e3e885;font-size:16px}
+.mid{width:min(220px,31vw)}
+#stop{width:100%;padding:13px 9px;font-size:16px}
+#arm{max-width:100%}
+#message{font-size:13px}
+#tray{position:absolute;z-index:6;inset:0;display:grid;place-items:center;background:#06141985;backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);padding:max(10px,env(safe-area-inset-top)) max(26px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(26px,env(safe-area-inset-left))}
+.sheet{width:min(630px,100%);background:#0f2026f7;border:1px solid #4a646d;border-radius:19px;padding:12px 15px}
+.sheet header{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;gap:12px}
+.sheet header b{font-size:20px}.sheet header span{font-size:13px;color:#b1c7ce;flex:1}
+#back{height:42px;background:#233a40;color:#e3f0f5;font-size:14px;padding:0 15px}
+#moves{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+#moves button{display:flex;align-items:center;gap:10px;text-align:left;padding:0 11px;height:clamp(44px,16vh,72px);background-color:#243a42;color:#f4f8f9;font-size:15px;font-weight:600}
+#moves svg{width:32px;height:32px;pointer-events:none}
+#moves button.holding,.speedbar button.holding{background-image:linear-gradient(to right,#4e947e var(--held,0%),transparent var(--held,0%))}
+#moves button span{pointer-events:none}.performing .pad{pointer-events:none;opacity:.28}
+#moves button small{display:block;font-size:11px;color:#b7d2da;font-weight:400}
+#move:after,#yaw:after{position:absolute;bottom:calc(100% + 7px);font-size:10px;font-weight:700;color:#eef7fc;letter-spacing:1.2px;text-shadow:0 1px 3px #000}
+#move:after{content:"MOVE"}#yaw:after{content:"TURN"}
+@media(orientation:portrait){.speedbar,#velocity{display:none}}
+@media(max-height:355px){#notice{top:22%}#message{max-width:310px}#moves button{height:47px}.sheet{padding:9px 12px}}
+@media(orientation:landscape) and (max-width:740px){.speedbar button{font-size:13px;min-width:45px;padding:0 6px}.top{gap:6px}.top div{font-size:13px;padding:9px 10px}#leave{padding:7px 12px}#tools{padding:9px}#moves button{font-size:14px;gap:8px}}
+@media(orientation:landscape) and (max-width:620px){#velocity{display:none}.top{left:8px;right:8px}#moves button{gap:4px;padding:0 6px}.sheet header span{font-size:12px}}
+input{font-size:16px}button{font-family:inherit}
+#battery{display:flex;align-items:center;gap:6px}
+#battery:before{content:'';width:15px;height:8px;border:1.5px solid currentColor;border-radius:3px;box-shadow:3px 0 0 -2px currentColor}
+#signal:before{content:'';display:inline-block;background:var(--mint);height:7px;width:7px;border-radius:50%;margin-right:7px;vertical-align:2px}
+@media(max-height:430px) and (orientation:landscape){.profile{margin-top:0}.top{top:max(12px,env(safe-area-inset-top))}.sheet{max-height:calc(100dvh - 28px)}}
+@media(max-width:390px) and (orientation:portrait){.top div{padding:9px;font-size:11px}#signal:before{display:none}}
+@media(orientation:landscape) and (max-width:750px){#signal{font-size:11px}.speedbar button{font-size:12px}.mid{width:27vw}.sheet header span{font-size:11px}#moves button{font-size:13px}#moves svg{width:24px;height:24px}}
+.rail{position:absolute;top:max(65px,calc(env(safe-area-inset-top) + 52px));display:flex;gap:6px;z-index:2}
+.rail.left,#map{left:max(19px,env(safe-area-inset-left))}.rail.right{right:max(19px,env(safe-area-inset-right))}
+.rail button,#map,.sheet button:not(#moves button),#library button{background:#0b1b22df;color:#eef7fa;display:flex;align-items:center;justify-content:center;gap:7px;font-size:13px;padding:0 13px;min-height:41px;border:1px solid #cee9f24d;border-radius:13px}
+.rail svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.rail #rec i{width:12px;height:12px;background:#ff796d;border-radius:100%}
+.rail #rec.active{background:#af3535;border-color:#ffc0b7;font-variant-numeric:tabular-nums}
+.rail #rec.active i{border-radius:2px;background:white}
+.rail #lidar[aria-pressed=true],.sheet #build.selected{color:var(--mint);border-color:var(--mint);background:#123832ed}
+#map{position:absolute;z-index:2;top:112px;height:clamp(64px,calc(58vh - 144px - max(12px,env(safe-area-inset-bottom))),148px);width:min(205px,26vw);padding:0;overflow:hidden;background:#07171df0}
+#map canvas{width:100%;height:100%;object-fit:contain}
+#map b,#map span{font:650 10px system-ui;position:absolute;border-radius:6px;padding:2px 5px;background:#05151bcf;left:4px;top:4px;color:#a6efdb}
+#map span{left:auto;top:auto;bottom:3px;right:4px;color:white;font-variant-numeric:tabular-nums}
+#notice{top:33%;display:flex;justify-content:center}#message{max-width:41vw!important}
+.cover{position:absolute;inset:0;z-index:6;background:#061419a1;display:grid;place-items:center;backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px);padding:10px max(22px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(22px,env(safe-area-inset-left))}
+.sheet{width:min(675px,100%);overflow:auto;max-height:100%;touch-action:pan-y}
+.sheet button{touch-action:none}
+.sheet header{gap:9px}.sheet header b{font-size:19px}.sheet header span{font-size:12px}
+.sheet #build{background:#26444b;border-color:#486670}
+.sheet footer{display:flex;align-items:center;gap:8px;margin-top:10px}
+.sheet footer>div{flex:1;min-width:0;font-size:14px;font-weight:570}
+.sheet footer small{display:block;font-weight:400;font-size:12px;color:#aec4ca;margin-top:3px}
+.sheet footer strong{color:#ffce86;margin-left:6px}
+.sheet #run,.sheet #switch{background:var(--mint);color:#04251d}
+.sheet #switch.off{background:#ffd09c;color:#341807}
+.sheet #run.holding,.sheet #switch.holding{background-image:linear-gradient(to right,#fff var(--held,0%),transparent var(--held,0%))}
+#steps{display:flex;gap:5px;align-items:center;color:#a4bec6;flex-wrap:wrap}
+#steps span{font-size:12px;background:#18353e;color:#e9fafa;padding:6px 8px;border-radius:6px}
+#tray.editing #moves button{height:clamp(39px,14vh,63px)}
+#tray.editing #moves button:active{background-color:#357365}
+.diagnostics{display:grid;grid-template-columns:.82fr 1.1fr;gap:12px}
+.diagnostics section{padding:10px 13px;background:#182f37;border-radius:12px;min-width:0}
+.diagnostics h3{font-size:13px;color:var(--mint);margin:0 0 7px}
+.diagnostics dl,.diagnostics table{font-size:13px;line-height:clamp(18px,6.35vh,26px);font-variant-numeric:tabular-nums;margin:0}
+.diagnostics dl{display:grid;grid-template-columns:auto 1fr}
+.diagnostics dt,.diagnostics th{color:#b1c9d2;font-weight:500;text-align:left}
+.diagnostics dd,.diagnostics td{text-align:right;margin:0;font-weight:620}
+.diagnostics table{width:100%;border-spacing:0;white-space:nowrap}
+.diagnostics td,.diagnostics th{padding:0}.diagnostics thead th:not(:first-child){text-align:right}
+#library{padding:10px 0;color:#aec4ca;font-size:13px}
+#library button{width:100%;margin-top:6px}
+#files{margin-left:16px}
+@media(orientation:portrait){
+ .rail button{font-size:12px;padding:0 8px;gap:4px}.rail svg{width:15px}.rail{gap:4px;top:max(70px,calc(env(safe-area-inset-top) + 52px))}
+ #map{top:max(120px,calc(env(safe-area-inset-top) + 102px));width:50vw;height:26vw}
+ #notice{top:76%}#message{max-width:95vw!important}
+ .diagnostics{grid-template-columns:1fr}.sheet footer{flex-wrap:wrap}.sheet footer>div{flex-basis:100%}
+ #health .sheet header span{font-size:11px}#health .sheet header b{font-size:16px}
+ .cover{padding: max(14px,env(safe-area-inset-top)) 10px max(14px,env(safe-area-inset-bottom))}
+}
+@media(orientation:landscape) and (max-height:366px){
+ .sheet header span{font-size:11px}.sheet header b{font-size:16px}.sheet button:not(#moves button){min-height:36px;font-size:12px;padding:0 10px}
+ .sheet footer{margin-top:6px}.sheet header{margin-bottom:6px}.diagnostics section{padding:7px 10px}
+ .rail{top:56px}.rail button{min-height:36px;font-size:12px;padding:0 9px}#map{top:96px;height:calc(60vh - 138px)}
+ #notice{top:30%}
+}
+@media(max-width:700px){.sheet header span{font-size:11px}.sheet header{gap:6px}.sheet #build{padding:0 9px}#steps span{font-size:10px;padding:4px}.diagnostics dl,.diagnostics table{font-size:12px}}
+@media(max-width:365px){.rail button{padding:0 6px}.rail.left{left:6px}.rail.right{right:6px}#files{margin-left:4px}}
+#map:after{content:'⛶';position:absolute;top:0;right:6px;font:17px system-ui;color:var(--mint)}
+.plot{display:grid;grid-template-columns:1fr 195px;align-items:center;gap:15px}
+.plot canvas{width:100%;height:min(59vh,280px);background:#08181f;border-radius:14px;object-fit:contain}
+.plot div{display:grid;gap:7px;font-size:13px}
+.plot h3{margin:0;font-size:16px;color:var(--mint)}
+.plot b{font-size:16px;font-variant-numeric:tabular-nums}
+.plot small{color:#c0d3da;line-height:1.38;font-size:12px}
+.plot span{display:flex;align-items:center;gap:7px}
+.plot i{display:block;width:9px;height:9px;border-radius:10px;background:#ff8c78}
+.plot span+span+span i{background:#ffd18b}
+#expanded .sheet{width:min(770px,100%)}
+@media(orientation:portrait){.plot{grid-template-columns:1fr}.plot canvas{height:32vh}.plot div{padding:4px}#expanded header span{font-size:11px}#expanded header{gap:6px}}
+@media(orientation:landscape) and (max-width:740px){.plot{grid-template-columns:1fr 157px;gap:10px}.plot div{gap:5px;font-size:12px}.plot small{font-size:11px}}
+</style></head>
+<body style="background-color:#0b151a;color:#f4f8fa">
+<main id="home"><article>
+<div class="brand"><h1><svg viewBox="0 0 40 40" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M4 23V12l10 4h12l10-4v11l-6 11H10Z M15 16l2-10h6l2 10M15 26h10M20 24v4"/></svg>Go2 Direct</h1><small>AIR · 1.3.1 / SILEX</small></div>
+<div id="intro"><h2 id="heading">Starting up</h2><p id="summary">If this screen stays here, close it and tap Try other view.</p></div>
+<form id="login" hidden><label>Unitree China email<input id="email" type="email" required autocomplete="username" autocapitalize="none" spellcheck="false"></label><label>Unitree password<input id="pass" type="password" required autocomplete="current-password"></label>
+<label>Last four characters of your Go2 serial number<input id="suffix" type="text" minlength="4" maxlength="4" pattern="[a-zA-Z0-9]{4}" autocapitalize="characters" required autocomplete="off" spellcheck="false"></label>
+<button id="get" class="primary">Load my Go2</button><p class="info">Your local access is saved in Scriptable’s keychain. Go2 Direct does not save your password.</p></form>
+<div id="ready" hidden><div class="profile"><i></i><span id="pairedName">Go2</span><small>Profile saved</small></div>
+<ol><li>Close any other Go2 controllers.</li><li>In Settings, join <strong>your own Go2 Wi-Fi hotspot</strong> and stay connected even if it says “No Internet”.</li><li>Return here and allow Local Network access.</li></ol>
+<button id="connect" class="primary">Connect locally</button>
+<button class="link" id="forget">Forget this profile</button><button class="link" id="files">Captures</button><div id="library" hidden></div></div>
+<div id="note" role="status"></div>
+</article></main>
+<section id="live" hidden><video id="video" autoplay muted playsinline webkit-playsinline></video>
+<div class="top"><div id="signal">Video</div><nav class="speedbar"><button data-limit="0.35" class="chosen">35%</button><button data-limit="0.65">65%</button><button data-limit="1" class="max">100%</button></nav><div id="velocity">— m/s</div><div id="battery">—%</div><button id="leave">Close</button></div>
+<nav class="rail left">
+ <button id="lidar" aria-pressed="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 12l7-7M16 12a4 4 0 1 1-4-4"/></svg>LiDAR</button>
+ <button id="status"><svg viewBox="0 0 24 24"><path d="M2 12h5l3-8 4 16 3-8h5"/></svg>Status</button>
+</nav>
+<nav class="rail right">
+ <button id="photo"><svg viewBox="0 0 24 24"><path d="M5 7h2l2-3h6l2 3h2q3 0 3 3v7q0 3-3 3H5q-3 0-3-3v-7q0-3 3-3Z"/><circle cx="12" cy="13" r="4"/></svg>Photo</button>
+ <button id="rec"><i></i><span id="duration">Record</span></button>
+</nav>
+<button id="map" hidden aria-label="Expand LiDAR map"><canvas id="cloud" width="520" height="282"></canvas><b id="projection">3D</b><span id="range">Waiting for LiDAR</span></button>
+<div id="expanded" class="cover" hidden>
+ <div class="sheet">
+  <header><b>LiDAR</b><span id="mapSignal">Controls locked</span><button id="angle">Overhead</button><button id="reduce">Back</button></header>
+  <div class="plot"><canvas id="largeCloud" width="800" height="438"></canvas>
+   <div><h3 id="viewAngle">3D view</h3><b id="frontRange">Waiting for LiDAR</b>
+    <span>1 m between rings</span>
+    <span><i></i> Under 1 m</span><span><i></i> 1 to 1.5 m</span>
+    <small>Approximate distances from the center of the Go2. Gaps may hide obstacles.</small>
+   </div>
+  </div>
+ </div>
+</div>
+<div id="health" class="cover" hidden>
+ <div class="sheet">
+  <header><b>Robot status</b><span id="feed">Waiting for data</span><button id="dismiss">Back</button></header>
+  <div class="diagnostics">
+   <section><h3>Power &amp; body</h3><dl id="metrics"></dl></section>
+   <section><h3>Motor temperatures · °C</h3><table><thead><tr><th>Leg</th><th>Hip</th><th>Thigh</th><th>Calf</th></tr></thead><tbody id="motors"></tbody></table></section>
+  </div>
+  <footer><div>Obstacle avoidance <strong id="state">Unknown</strong><small>Keep the path clear even when on.</small></div>
+   <button id="read" aria-label="Refresh obstacle avoidance">Check</button><button id="switch" disabled>Hold to turn on</button></footer>
+ </div>
+</div>
+<div id="notice"><span id="message"></span></div><button id="play" hidden>Play video</button>
+<div id="rotate">Rotate your iPhone to landscape to drive.</div>
+<div class="bottom">
+<div class="pad" id="move"><svg viewBox="0 0 100 100"><g stroke="currentColor" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M45 14l5-5 5 5M45 86l5 5 5-5M14 45l-5 5 5 5M86 45l5 5-5 5"/></g></svg><i></i></div>
+<div class="mid"><small id="mode">VIEW ONLY</small><button id="arm" disabled>Hold to enable · 1s</button><button id="tools">Actions</button><button id="stop">Stop walking</button></div>
+<div class="pad" id="yaw"><svg viewBox="0 0 100 100"><g stroke="currentColor" fill="none" stroke-linejoin="round" stroke-width="2.6"><path d="M22 29Q50 3 78 29M21 19l0 11 11 0M79 19v11H68M22 71Q50 97 78 71M21 81V70h11M79 81V70H68"/></g></svg><i></i></div></div>
+<div id="tray" hidden><div class="sheet"><header><b>Actions</b><span id="hint">Hold for 0.6s · Keep the area clear</span><button id="build">Sequence</button><button id="back">Back</button></header><div id="moves"><button data-action="patte"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 129 140" fill="#fff"><g fill-rule="nonzero"><path d="m86.14 73.708-14.818-14.79s-.552-.297-.934 0c-1.995 2.034-3.608 3.644-4.925 4.788-1.316 1.145-3.141 1.865-4.67 2.035-1.528.127-3.608.423-5.774-1.865-.17-.17-.254-.424-.254-.678 0-.255.085-.466.254-.636l9.977-9.917c-.849-.805-1.4-1.356-1.655-1.568-2.378-2.076-5.222-3.432-7.472-4.577l-.425-.212c-.34-.211-.722-.38-1.104-.55l-.382-.17-.042-.042C52.684 44.89 50.944 44 49.288 44c-1.189 0-2.208.466-3.142 1.356L32.348 59.214c-2.547 2.543-2.42 4.662-2.292 5.89.042.213.042.382.042.467.085 1.017 1.061 2.33 2.675 4.238.297.339.637.72.891 1.06.934 1.144 1.614 2.288 2.293 3.39l.297.508c1.146 1.865 2.463 4.026 5.137 6.654l17.28 17.333c1.188 1.187 2.76 1.992 4.372 2.204.213.042.51.042.765.042 1.316 0 2.505-.466 3.311-1.314l.382-.381c1.529-1.526-.594-3.772-.594-3.772l-7.048-7.035a1 1 0 0 1-.297-.678c0-.254.085-.508.297-.678.17-.17.425-.297.68-.297.254 0 .51.085.679.297l7.048 7.035s2.547 2.246 4.542.975c.425-.382.85-.763 1.316-1.187 1.614-1.822-.297-4.153-.297-4.153l-7.642-7.628a1 1 0 0 1-.297-.678c0-.255.085-.509.297-.678.17-.17.425-.297.68-.297.254 0 .509.085.679.297l8.066 8.01s1.953 2.076 3.779 1.143l.51-.423 1.528-1.357s.085-.127.17-.211c1.528-2.035-.255-4.238-.255-4.238l-8.406-8.391a1 1 0 0 1-.298-.678c0-.255.085-.509.298-.679.17-.17.424-.296.679-.296.255 0 .51.085.68.296l6.707 6.696s2.59 2.458 5.392.678c.68-.678 1.231-1.229 1.443-2.33.51-2.035-.212-3.857-1.698-5.34Z" /><path d="M95.732 58.752 79.605 42.957c-3.656-3.58-7.655-3.917-10.666-.969l-6.236 6.108L51.651 58.92c-.86.8-.86 2.148-.043 2.99 2.666 2.317 5.934 3.117 5.934 3.117-.903-.252-1.849-.758-2.795-1.727-.172-.168-.258-.42-.258-.674 0-.252.086-.463.258-.631l1.72-1.685 9.29-9.098 6.322-6.192c.774-.758 1.333-.758 1.72-.716.516.084 1.42.421 2.71 1.685l16.127 15.795c1.505 1.474 2.881 3.58 1.118 5.307l-3.312 3.244a2.114 2.114 0 0 0-.645 1.516c0 .57.233 1.115.645 1.516.43.421.99.632 1.549.632.559 0 1.118-.21 1.548-.632l3.311-3.243c3.226-3.16 2.796-7.54-1.118-11.373Z" /></g></svg><span>Shake paw</span></button><button data-action="coeur"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 114 124" fill="#fff"><path d="M77.215 58.196a5.432 5.432 0 0 0-1.75-.653c-.38-2.41-1.78-4.63-4.027-5.937l-2.388-1.39a5.432 5.432 0 0 0-1.749-.654c-.38-2.41-1.781-4.63-4.027-5.937l-2.388-1.39 1.258-2.208c1.853-3.246 1.51-7.335-.839-9.934-1.852-2.05-4.434-3.057-7.086-2.763a8.271 8.271 0 0 0-6.267 4.134l-.484.85c-2.595-3.567-7.216-5.14-11.179-3.671a9.706 9.706 0 0 0-5.79 5.852 9.826 9.826 0 0 0 .717 8.203l5.163 9.052-3.569 6.257c-3.795 6.642-1.53 15.185 5.04 19.025l14.31 8.36c9.203 5.375 21.014 2.175 26.333-7.139l2.755-4.826c3.034-5.323 1.227-12.155-4.033-15.23Zm-41.23-18.3a4.219 4.219 0 0 1-.31-3.514 4.162 4.162 0 0 1 2.512-2.52c1.084-.406 2.31-.236 3.356.378a4.962 4.962 0 0 1 1.787 1.822l.994 1.75-4.77 8.36-3.568-6.276Zm37.738 35.568c-3.795 6.656-12.237 8.942-18.807 5.101l-14.31-8.36c-3.943-2.305-5.298-7.425-3.026-11.422l2.04-3.573.006-.007 9.636-16.895c.09-.164.116-.347.174-.516.174-.177.336-.373.458-.595l2.834-4.963a2.737 2.737 0 0 1 2.09-1.378c.524-.06 1.537-.007 2.428.98.735.816.793 2.24.135 3.389l-4.014 7.034-4.131 7.243a2.805 2.805 0 0 0 1.007 3.807 2.737 2.737 0 0 0 3.763-1.018l4.13-7.237 2.388 1.391a2.805 2.805 0 0 1 1.007 3.808v.006l-3.466 6.068a2.805 2.805 0 0 0 1.007 3.807 2.737 2.737 0 0 0 3.763-1.018l3.466-6.074 2.381 1.39a2.805 2.805 0 0 1 1.007 3.808c0 .007-.006.007-.006.013v.007l-3.453 6.054a2.805 2.805 0 0 0 1.007 3.808 2.737 2.737 0 0 0 3.762-1.019l3.466-6.074c2.627 1.535 3.53 4.95 2.014 7.609l-2.756 4.826Z" fill-rule="nonzero" /></svg><span>Heart</span></button><button data-action="salut"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 129 140" fill="#fff"><g fill-rule="nonzero"><path d="M38.373 61.505C36.388 78.1 56.346 85.043 55.995 85c-9.004-1.082-24.318-10.745-22.903-23.249 1.76-15.535 16.445-17.851 17.07-17.748.625.103-9.792.827-11.789 17.502Z" /><path d="M44.691 62.272c-1.405 14.785 14.816 22.57 14.297 22.725-.52.156-21.667-6.684-19.881-23.15C40.903 45.31 52.388 44.746 53.01 45.052c.62.304-6.91 2.38-8.319 17.221Z" /><path d="M53.072 62.036C51.522 76.31 62.378 83.946 61.99 84c-.386.053-16.433-7.322-14.885-22.013C48.66 47.24 56.58 45.87 57.247 46.009c.67.137-2.616 1.695-4.175 16.027Z" /><path d="M59.896 62.361C58.031 76.651 63.354 83.984 62.981 84c-.373.017-10.376-7.522-8.816-21.632 1.566-14.164 5.029-15.435 5.684-15.365.657.068 1.918 1.006.047 15.358Z" /><path d="M66.989 62.182C66.784 77.08 65.594 84.018 65.293 84c-.305-.018-4.409-7.218-3-21.731C63.71 47.694 63.246 47.022 63.9 47c.616-.021 3.295.244 3.09 15.18Z" /><path d="M72.917 62.274c.938 14.674-6.396 21.779-6.753 21.726-.354-.052 1.408-7.057 1.504-21.723.096-14.698-2.22-15.163-1.544-15.269.67-.105 5.854.577 6.793 15.266Z" /><path d="M80.926 62.094C82.121 77.111 68.395 84.077 68.012 84c-.382-.078 8.302-7.298 7.057-22.008-1.25-14.724-6.234-15.789-5.495-15.975.737-.187 10.16 1.048 11.352 16.078Z" /><path d="M87.998 62.435c.217 15.537-17.324 22.722-17.975 22.562-.651-.158 12.59-7.426 11.572-22.562-1.018-15.154-9.502-17.062-8.52-17.403.983-.343 14.706 1.837 14.923 17.403Z" /><path d="M95.978 62.207c-.74 16.756-22.346 23.958-22.962 23.79-.616-.167 16.713-7.694 16.633-23.734-.08-16.076-13.063-18.884-12.102-19.235.96-.351 19.174 2.367 18.43 19.179ZM68.996 42.763c.061-.198.12-.398.12-.617 0-1.14-.898-2.065-2.006-2.065h-2.224V12h-.77v28.08h-2.224c-1.11 0-2.008.925-2.008 2.066 0 .219.06.42.121.617-2.979.291-5.005.86-5.005 1.516C55 45.23 59.254 46 64.5 46c5.248 0 9.5-.77 9.5-1.72 0-.656-2.026-1.226-5.004-1.517ZM71 86.244C71 85.557 67.865 85 64 85c-3.867 0-7 .557-7 1.244 0 .474 1.492.886 3.688 1.096-.046.142-.09.288-.09.446 0 .824.663 1.493 1.479 1.493h1.639v7.208c-.98.144-1.744.96-1.744 1.99 0 1.028.764 1.844 1.744 1.988v1.233c-.877.144-1.56.878-1.56 1.804v23.637c0 1.027.826 1.861 1.844 1.861a1.853 1.853 0 0 0 1.844-1.861v-23.637c0-.927-.682-1.662-1.561-1.804v-1.233c.98-.143 1.745-.96 1.745-1.988 0-1.03-.764-1.846-1.745-1.991v-7.207h1.638c.817 0 1.48-.669 1.48-1.493 0-.158-.044-.304-.09-.446 2.197-.21 3.689-.622 3.689-1.096Z" /></g></svg><span>Greet</span></button><button data-action="heureux"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 129 140" fill="#fff"><path d="M64.5 36C83.554 36 99 51.446 99 70.5 99 89.554 83.554 105 64.5 105 45.446 105 30 89.554 30 70.5 30 51.446 45.446 36 64.5 36Zm15.813 31.625a2.875 2.875 0 0 0-2.876 2.875c0 7.145-5.792 12.938-12.937 12.938S51.562 77.644 51.562 70.5a2.875 2.875 0 0 0-5.75 0c0 10.321 8.367 18.688 18.688 18.688 10.321 0 18.688-8.367 18.688-18.688a2.875 2.875 0 0 0-2.876-2.875Zm-7.907-6.153a3.393 3.393 0 1 0 0-6.785 3.393 3.393 0 0 0 0 6.785Zm-15.812 0a3.393 3.393 0 1 0 0-6.785 3.393 3.393 0 0 0 0 6.785Z" fill-rule="nonzero" /></svg><span>Happy</span></button><button data-action="etire"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 129 140" fill="#fff"><path d="M64.22 48.105c-4.418 0-8-3.472-8-7.756 0-4.283 3.582-7.755 8-7.755 4.42 0 8.002 3.472 8.002 7.755 0 4.284-3.582 7.756-8.001 7.756Zm-26.066-8.3 6.03-3.333c4.226 8.173 7.976 13.144 11.248 14.912 4.908 2.652 11.022 4.986 17.574 0 4.369-3.324 7.91-8.295 10.625-14.912l6.53 3.332c-1.433 5.217-4.009 10.132-7.727 14.746-5.577 6.92-6.093 6.72-7.102 8.407-1.01 1.688-1.505 6.872 0 10.333 1.003 2.308 5.111 13.783 12.324 34.424h-9.472c-6.654-14.86-10.655-22.85-12.003-23.968-2.024-1.68-3.192-1.692-4.212 0-1.019 1.692-10.358 18.273-11.443 23.968H40.478l12.365-35.621c1.753-4.105 1.527-7.44-.678-10.004-3.308-3.846-6.65-7.48-7.98-9.98-.573-1.076-2.2-2.933-3.707-6.035-.553-1.137-1.327-3.227-2.324-6.27Z" fill-rule="nonzero" stroke-width="0" /></svg><span>Stretch</span></button><button data-action="assis"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 129 140" fill="#fff"><defs><path id="sitDown_a" d="M0 0h21v21H0z" /><path id="sitDown_c" d="M0 0h56v66H0z" /></defs><g fill-rule="evenodd"><g transform="translate(57 23)"><mask id="sitDown_b" fill="#fff"><use xlink:href="#sitDown_a" /></mask><path d="M21 10.5C21 16.299 16.299 21 10.5 21 4.7 21 0 16.299 0 10.5 0 4.7 4.7 0 10.5 0 16.299 0 21 4.7 21 10.5" mask="url(#sitDown_b)" /></g><g transform="translate(39 47)"><mask id="sitDown_d" fill="#fff"><use xlink:href="#sitDown_c" /></mask><path d="M18.192 0h20.375c.384 0 .751.14 1.037.396.784.7 2.496 2.319 4.534 4.786 6.962 8.43 10.988 18.893 11.709 29.795l.145 2.195s.362 3.695-3.703 3.623c0 0-3.485.145-3.412-4.638 0 0-2.832-17.68-7.914-22.68v14.275l-2 .055c-.503.014-.986.285-1.195.742-.181.399-.145.87.726 1.16h6.535s1.307-.073 1.452 1.376v7.753l.89.382a2.478 2.478 0 0 1 1.462 2.739l-3.72 19.674c-.589 3.118-3.75 5.045-6.798 4.145a5.419 5.419 0 0 1-3.814-6.096l3.122-18.525H19.69l3.656 17.9a5.444 5.444 0 0 1-3.755 6.296c-2.979.907-6.108-.876-6.839-3.897L7.928 41.519s-.29-2.173 1.453-2.898l.217-7.464s-.145-1.666 1.96-1.666h6.68s2.158-.686.436-1.812h-3.195V13.622s-4.646 3.333-7.986 22.1c0 0-.218 5.218-3.703 5.145 0 0-4.066.29-3.775-5.145 0 0 2.975-26.869 17.046-35.415C17.4.1 17.795 0 18.192 0" mask="url(#sitDown_d)" /></g><path d="M89.927 90H92v19h-6zM61 90h14l-3.365 19H64.42zM44.739 90 49 109h-6V90z" /></g></svg><span>Sit</span></button><button data-action="releve"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 129 140" fill="#fff"><defs><path id="mode_stand_a" d="M0 0h48v75.063H0z" /><path id="mode_stand_c" d="M0 0h16.247v15.748H0z" /></defs><g fill-rule="evenodd"><g transform="translate(41 40.937)"><mask id="mode_stand_b" fill="#fff"><use xlink:href="#mode_stand_a" /></mask><path d="M13.12 14.644c-1.29 4.74-2.574 9.482-3.872 14.22-.656 2.395-1.236 4.817-2.033 7.166-.745 2.194-2.517 3.127-4.48 2.558C.454 37.926-.41 36.249.182 34.143c2.334-8.305 3.985-16.805 6.98-24.916C9.086 4.012 13.215 1.005 18.765.413c5.01-.534 10.1-.917 14.932 1.287 3.737 1.705 6.368 4.426 7.497 8.277 2.313 7.894 4.467 15.834 6.589 23.78.7 2.62-.321 4.298-2.587 4.857-2.301.567-3.929-.518-4.71-3.338-1.796-6.486-3.523-12.991-5.271-19.49-.105-.39-.072-.844-.875-.987-.04.772-.114 1.531-.114 2.29-.006 18.26-.004 36.519-.006 54.778 0 3.15-.008 3.177-3.295 3.153-6.248-.046-5.459.768-5.48-5.505-.032-9.005-.008-18.01-.01-27.014 0-.667.054-1.344-.045-1.997-.104-.688-.514-1.336-1.268-1.342-.823-.007-1.46.519-1.53 1.372-.09 1.078-.055 2.165-.055 3.249-.003 9.504-.047 19.01.034 28.514.017 2.038-.606 2.82-2.755 2.764-7.058-.188-6.037.881-6.054-5.976-.042-17.342-.013-34.684-.013-52.027v-2.34l-.63-.074" mask="url(#mode_stand_b)" /></g><g transform="translate(56.874 24)"><mask id="mode_stand_d" fill="#fff"><use xlink:href="#mode_stand_c" /></mask><path d="M16.247 7.89c-.012 4.272-3.702 7.848-8.107 7.858-4.382.01-8.113-3.582-8.14-7.837C-.028 3.483 3.65-.04 8.258 0c4.473.037 8.002 3.522 7.99 7.89" mask="url(#mode_stand_d)" /></g></g></svg><span>Stand up<small>From sitting</small></span></button><button data-action="danse"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 129 140" fill="#fff"><defs><path id="dance1_a" d="M0 0h63v66H0z" /></defs><g fill-rule="evenodd"><g transform="translate(27 48)"><mask id="dance1_b" fill="#fff"><use xlink:href="#dance1_a" /></mask><path d="M36.668 9.698c.502 9.03 1.388 17.598 1.316 26.156-.053 6.27 4.19 9.88 6.996 14.432 1.105 1.792 2.475 3.417 3.683 5.147 1.143 1.637 1.02 3.338-.464 4.569-1.593 1.322-3.508 1.149-4.738-.509-3.725-5.022-7.531-10.015-10.81-15.327-1.799-2.914-.624-6.692-1.322-10.01-.24-1.135.733-2.9-.916-3.298-2.089-.504-1.945 1.65-2.468 2.843-1.121 2.558-2.084 5.187-3.213 7.742-.866 1.962-.857 3.726-.014 5.79 1.92 4.706 3.532 9.54 5.224 14.338.693 1.964-.211 3.425-1.929 4.148-1.847.778-3.254-.13-4.133-1.868a8.816 8.816 0 0 1-.406-.932c-2.052-5.565-4.08-11.139-6.159-16.693-.654-1.748-.245-3.383.46-4.926 2.25-4.934 3.402-10.316 6.119-15.053.328-.572.227-1.143.186-1.73-.18-2.538-.357-5.076-.576-8.183-.959 1.769-1.72 3.114-2.426 4.49-.907 1.77-2.29 2.347-4.197 1.896-4.526-1.07-9.065-2.087-13.589-3.17C.898 18.979-.33 17.372.077 15.492c.485-2.243 2.002-3.127 4.668-2.537 3.213.711 6.413 1.49 9.591 2.34 1.436.385 2.248.158 2.944-1.33 1.762-3.764 3.773-7.411 5.617-11.139.71-1.436 1.675-2.32 3.333-2.259.085.003.176.018.253-.007 6.39-2.007 11.124 1.818 16.076 4.702 4.942 2.878 4.882 2.934 9.563-.535 1.83-1.357 3.766-2.57 5.618-3.9 1.68-1.208 3.235-1.028 4.468.531 1.248 1.58.969 3.45-.471 4.566-4.066 3.149-8.303 6.075-12.512 9.033-1.507 1.06-2.926.176-4.247-.546-2.655-1.452-5.268-2.981-8.31-4.712" mask="url(#dance1_b)" /></g><path d="M97.935 71.37c0 2.306.22 4.637-.05 6.912-.433 3.647-3.77 5.35-8.327 4.505-3.237-.6-5.046-3.096-4.443-6.05.507-2.486 2.37-3.194 4.588-3.5 5.137-.71 5.137-.712 5.137-5.833 0-2.64.047-5.282-.017-7.92-.042-1.76.603-2.558 2.515-2.479 3.292.138 6.26 1.927 9.63 1.679.756-.056.98.797 1.007 1.493.029.742.027 1.485.022 2.227-.017 2.657-.648 3.174-3.36 2.568-1.47-.328-2.9-.832-4.348-1.254-1.563-.455-2.192.213-2.178 1.71.018 1.98.004 3.96.004 5.941h-.18M47.005 38.403c.15-4.243 3.567-7.566 7.608-7.397 4.227.177 7.584 3.794 7.378 7.951-.203 4.077-3.77 7.23-7.958 7.034-4.117-.19-7.173-3.491-7.028-7.588" /></g></svg><span>Dance 1<small>~18s</small></span></button><button data-action="danse2"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 129 140" fill="#fff"><defs><path id="dance2_a" d="M0 0h60v62H0z" /><path id="dance2_c" d="M0 0h11v33H0z" /></defs><g fill-rule="evenodd"><g transform="translate(28 30)"><mask id="dance2_b" fill="#fff"><use xlink:href="#dance2_a" /></mask><path d="M31.491 61.136c-5.406 1.344-10.793 1.016-16.147-.271-.51-.123-1.383.04-1.523-.632-.154-.738.522-1.224 1.088-1.62 2.878-2.017 5.773-4.01 8.651-6.026 1.756-1.23 4.24-2.145 5.026-3.831.812-1.74-1.632-3.533-2.299-5.453-1.465-4.225-2.672-8.53-3.033-12.99-.115-1.427-.496-1.813-1.853-1.977-6.01-.726-11.996-1.68-18.014-2.326-2.454-.264-3.721-.818-3.311-3.665.225-1.559.723-1.723 2.042-1.727 9.46-.022 18.92-.203 28.379-.12 2.206.019 3.594-.793 4.77-2.392 4.08-5.54 8.162-11.076 12.22-16.632 1.525-2.09 4.856-1.936 5.972.329.35.71-.032 1.333-.372 1.923-4.242 7.354-8.613 14.639-12.677 22.089-1.515 2.776-.33 5.697 1.045 8.34 2.082 4.001 2.58 4.092 6.175 1.451 3.383-2.484 6.764-4.97 10.183-7.404.503-.358 1.103-1.066 1.827-.536.542.398.332 1.144.254 1.704-.758 5.428-1.772 10.778-5.335 15.241.09.494-.126.894-.391 1.28-.517.587-1.07 1.15-1.336 1.913a3.23 3.23 0 0 1-.772 1.116c-.169.15-.352.283-.541.407-.956.59-1.673 1.443-2.463 2.215-.23.246-.47.48-.712.713-.828 1.128-2.212 1.496-3.245 2.343l-1.577 1.52c-.825 1.586-2.461 1.958-3.92 2.598-.812.283-1.59.702-2.491.643-1.927.426-3.805 1.002-5.62 1.777" mask="url(#dance2_b)" /></g><g transform="translate(61 83)"><mask id="dance2_d" fill="#fff"><use xlink:href="#dance2_c" /></mask><path d="M10.616 3.642c-1.532 8.703-3.094 17.4-4.576 26.11-.467 2.745-2.25 3.846-4.93 2.933-.97-.33-.683-1.035-.743-1.648-.54-5.4-.117-10.817-.244-16.224-.027-1.184.064-2.374-.016-3.553-.235-3.451-.472-6.872 3.88-8.194.733-.666 1.66-1.007 2.521-1.463C8.043 1.346 9.035-.923 11 .425c-.127 1.073.253 2.204-.384 3.217" mask="url(#dance2_d)" /></g><path d="M77.101 75.637c.753-.58 1.614-.637 2.507-.635 6.405.012 12.81.008 19.214.004 1.057 0 2.36-.188 2.008 1.577-.308 1.536 1.285 3.938-1.571 4.423-9.317 1.581-18.639 3.126-27.958 4.685-.784.38-1.55.493-2.272-.15-.279-1.924 1.535-2.334 2.278-3.52 1.116-.786 1.73-2.026 2.513-3.115 1.27-.892 1.932-2.466 3.281-3.269M56.244 48C53.095 47.95 49.96 44.673 50 41.47c.047-3.736 2.985-6.56 6.729-6.469 3.206.078 6.303 3.271 6.27 6.465-.035 3.5-3.226 6.586-6.755 6.532M59 91c1.731-1.442 3.854-1.708 5.967-2 .08.225.015.378-.22.446C62.78 89.776 61.04 90.95 59 91" /><path d="M76 82c-.128 1.509-1.491 1.799-2.15 2.785L73 85c.623-1.482 1.984-2.02 3-3M80 79c-.255 1.236-1.471 1.803-1.97 2.87L77 82c.737-1.267 1.716-2.288 3-3M81.994 76c.105 1.071-1.15 1.429-1.994 2 .009-1.011.928-1.544 1.994-2" /></g></svg><span>Dance 2<small>~40s</small></span></button></div><footer id="edit" hidden><div id="steps"></div><button id="undo">Undo</button><button id="run" disabled>Hold to run · 1s</button></footer>
+</div></div></section>
+<script>__CODE__</script></body></html>

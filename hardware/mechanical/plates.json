@@ -1,0 +1,313 @@
+{
+  "status": "WIP / PRINTING IN PROGRESS / PHYSICAL FIT UNVERIFIED",
+  "units": "mm",
+  "plates": [
+    {
+      "id": "00",
+      "title": "Fit checks",
+      "file": "3mf/WIP-00-P1S-White-Fit-checks.3mf",
+      "printer": "P1S",
+      "PLA": "White",
+      "mm": 0.2,
+      "supports": "None",
+      "grams": 41.68,
+      "seconds": 4527,
+      "alternative": false,
+      "parts": [
+        {
+          "name": "Profil_AV_1",
+          "description": "Front profile (one hole)",
+          "file": "stl/WIP-Profil_AV_1.stl",
+          "quantity": 1,
+          "mm": [
+            197.0,
+            38.5,
+            3.2
+          ]
+        },
+        {
+          "name": "Profil_AR_2",
+          "description": "Rear profile (two holes)",
+          "file": "stl/WIP-Profil_AR_2.stl",
+          "quantity": 1,
+          "mm": [
+            197.0,
+            38.5,
+            3.2
+          ]
+        },
+        {
+          "name": "Nez_essai",
+          "description": "Nose gauge",
+          "file": "stl/WIP-Nez_essai.stl",
+          "quantity": 1,
+          "mm": [
+            128.7,
+            77.0,
+            33.82
+          ]
+        },
+        {
+          "name": "Centreur",
+          "description": "Removable locator",
+          "file": "stl/WIP-Centreur.stl",
+          "quantity": 1,
+          "mm": [
+            62.55,
+            51.1,
+            11.8
+          ]
+        },
+        {
+          "name": "Test_ecrou_M4",
+          "description": "M4 nut gauge",
+          "file": "stl/WIP-Test_ecrou_M4.stl",
+          "quantity": 1,
+          "mm": [
+            16.0,
+            19.0,
+            14.0
+          ]
+        },
+        {
+          "name": "Test_vis",
+          "description": "Hole gauge",
+          "file": "stl/WIP-Test_vis.stl",
+          "quantity": 1,
+          "mm": [
+            38.0,
+            12.0,
+            6.0
+          ]
+        }
+      ],
+      "sha256": "caadf435aa8cd92585bb3e0e2e179853a677057aab13939ba30143c25338207a"
+    },
+    {
+      "id": "01",
+      "title": "Saddle pads R2",
+      "file": "3mf/WIP-01-H2S-Black-Saddle-R2.3mf",
+      "printer": "H2S",
+      "PLA": "Black",
+      "mm": 0.2,
+      "supports": "Snug",
+      "grams": 201.85,
+      "seconds": 24197,
+      "alternative": false,
+      "parts": [
+        {
+          "name": "Appui_G",
+          "description": "Left saddle pad",
+          "file": "stl/WIP-Appui_G.stl",
+          "quantity": 1,
+          "mm": [
+            210.0,
+            80.5,
+            36.7
+          ]
+        },
+        {
+          "name": "Appui_D",
+          "description": "Right saddle pad R2",
+          "file": "stl/WIP-Appui_D-R2.stl",
+          "quantity": 1,
+          "mm": [
+            210.0,
+            80.5,
+            36.7
+          ]
+        }
+      ],
+      "sha256": "1628dea701e1f99cd3d3546d22cd2182f64e887adffd7b6a404b6da519aafee4"
+    },
+    {
+      "id": "02",
+      "title": "Deck and clamps",
+      "file": "3mf/WIP-02-H2S-Black-Deck.3mf",
+      "printer": "H2S",
+      "PLA": "Black",
+      "mm": 0.2,
+      "supports": "None",
+      "grams": 161.61,
+      "seconds": 15596,
+      "alternative": false,
+      "parts": [
+        {
+          "name": "Platine",
+          "description": "Deck",
+          "file": "stl/WIP-Platine.stl",
+          "quantity": 1,
+          "mm": [
+            249.0,
+            194.0,
+            13.6
+          ]
+        },
+        {
+          "name": "Bride_1",
+          "description": "Jetson clamp 1",
+          "file": "stl/WIP-Bride_1.stl",
+          "quantity": 1,
+          "mm": [
+            11.0,
+            16.8,
+            11.0
+          ]
+        },
+        {
+          "name": "Bride_2",
+          "description": "Jetson clamp 2",
+          "file": "stl/WIP-Bride_2.stl",
+          "quantity": 1,
+          "mm": [
+            11.0,
+            16.8,
+            11.0
+          ]
+        }
+      ],
+      "sha256": "030cd6f5e94945ee201c30cfeb0f5edc1592190770b31aa3e5bc8993db301bba"
+    },
+    {
+      "id": "03",
+      "title": "Front cradle and inlay",
+      "file": "3mf/WIP-03-P1S-White-Cradle.3mf",
+      "printer": "P1S",
+      "PLA": "White",
+      "mm": 0.2,
+      "supports": "None",
+      "grams": 116.83,
+      "seconds": 13062,
+      "alternative": false,
+      "parts": [
+        {
+          "name": "Fond_avant",
+          "description": "Front cradle",
+          "file": "stl/WIP-Fond_avant.stl",
+          "quantity": 1,
+          "mm": [
+            201.1,
+            124.2,
+            33.19
+          ]
+        },
+        {
+          "name": "Filet_blanc",
+          "description": "White inlay",
+          "file": "stl/WIP-Filet_blanc.stl",
+          "quantity": 1,
+          "mm": [
+            154.2,
+            5.2,
+            3.35
+          ]
+        }
+      ],
+      "sha256": "99a9aaf8842984a063ef5fc4397e41bd9ce35d5d4c069cdad421f4a655efe014"
+    },
+    {
+      "id": "04",
+      "title": "Arm mount",
+      "file": "3mf/WIP-04-H2S-Black-Arm-mount.3mf",
+      "printer": "H2S",
+      "PLA": "Black",
+      "mm": 0.16,
+      "supports": "Tree",
+      "grams": 127.49,
+      "seconds": 32037,
+      "alternative": false,
+      "parts": [
+        {
+          "name": "Porte_bras",
+          "description": "Angled arm mount",
+          "file": "stl/WIP-Porte_bras.stl",
+          "quantity": 1,
+          "mm": [
+            137.0,
+            108.0,
+            52.3
+          ]
+        }
+      ],
+      "sha256": "1f92ecd27ae58dc4730ea1bf7e7750d38b1739884bf4447736009c91c0378cfa"
+    },
+    {
+      "id": "05",
+      "title": "Front bridge",
+      "file": "3mf/WIP-05-H2S-Black-Bridge.3mf",
+      "printer": "H2S",
+      "PLA": "Black",
+      "mm": 0.16,
+      "supports": "None",
+      "grams": 97.8,
+      "seconds": 15151,
+      "alternative": false,
+      "parts": [
+        {
+          "name": "Pont_avant",
+          "description": "Vented bridge",
+          "file": "stl/WIP-Pont_avant.stl",
+          "quantity": 1,
+          "mm": [
+            190.7,
+            178.0,
+            37.6
+          ]
+        }
+      ],
+      "sha256": "6a7186f27e87be090da0a8898512173721905f639067741fced7fa8521333a30"
+    },
+    {
+      "id": "06",
+      "title": "One-piece cover",
+      "file": "3mf/WIP-06-P1S-White-Cover.3mf",
+      "printer": "P1S",
+      "PLA": "White",
+      "mm": 0.12,
+      "supports": "Tree",
+      "grams": 341.25,
+      "seconds": 106499,
+      "alternative": false,
+      "parts": [
+        {
+          "name": "Capot_renforce",
+          "description": "Reinforced cover",
+          "file": "stl/WIP-Capot_renforce.stl",
+          "quantity": 1,
+          "mm": [
+            218.8,
+            194.0,
+            65.0
+          ]
+        }
+      ],
+      "sha256": "83fe39e86561f585db406f4cb1020f66b8f41c975d4000b7bf7e19ab2beb5720"
+    },
+    {
+      "id": "01D",
+      "title": "Right pad only R2",
+      "file": "3mf/WIP-01D-H2S-Black-Right-pad-R2.3mf",
+      "printer": "H2S",
+      "PLA": "Black",
+      "mm": 0.2,
+      "supports": "Snug",
+      "grams": 100.64,
+      "seconds": 12267,
+      "alternative": true,
+      "parts": [
+        {
+          "name": "Appui_D",
+          "description": "Right saddle pad R2",
+          "file": "stl/WIP-Appui_D-R2.stl",
+          "quantity": 1,
+          "mm": [
+            210.0,
+            80.5,
+            36.7
+          ]
+        }
+      ],
+      "sha256": "f3c3145b4a17c493e128a8ccec3b6349b3b39fc1bd8e8bdc73202738a9fe4132"
+    }
+  ]
+}
