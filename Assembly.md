@@ -43,6 +43,8 @@ Set the Jetson base on the two 1 mm strips. Retain its base with the two clamps 
 
 ## 5. Fit the low arm mount on the bench
 
+Turn the part over from its [plate 04 print orientation](3DPrinting.md#plate-04--arm-mount). The flat ElRobot seat now faces up and the curved recess faces the robot.
+
 ![Four vertical fork screws and the inclined ElRobot base](media/arm.jpg)
 
 **03 + 04 · F03–F05.** Before closing the underside, seat four M3 nuts in the inclined pockets. Check the ElRobot base on the 20° face with four **countersunk** M3 × 20 screws. Remove the arm for the empty-saddle trial.
@@ -57,7 +59,9 @@ Place the other four M3 nuts beneath the white cradle. Lower the black fork onto
 
 Remove the locator before closing. Seat the four integral feet, then start the four M3 × 40 screws through the bridge and cradle into the deck. The white strip from plate 03 fits the bridge with its front pin in the oblong hole. It is cosmetic. Use two dots of PLA-compatible adhesive only after the dry fit if needed.
 
-## 7. Lower the cover vertically
+## 7. Cover on hold
+
+> **Hold plate 06. The screw columns broke on three cover prints. A new retention design is under review.** The following step documents the original assembly only.
 
 ![Six reinforced screw columns inside the white cover](media/lid.jpg)
 

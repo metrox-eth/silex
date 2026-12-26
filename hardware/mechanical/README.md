@@ -7,6 +7,10 @@
 
 Plate 00 contains six test pieces. Use 01–06 for one backpack. The separate 01D replacement already appears on plate 01. All dimensions are in mm.
 
+**04 · Printed orientation.** Flat ElRobot seat on the bed, curved recess facing up, tree supports under the raised arms. Physical fit remains unverified.
+
+**Hold plate 06. The screw columns broke on three cover prints. A new retention design is under review.**
+
 ## Mesh source
 
 The print-oriented STL files and editable Bambu projects are the current geometry. The GLB shows the ten printed components in their assembled positions. It omits the robot, electronics and fasteners. No native parametric CAD or supplier reference solids are included. Earlier concept geometries are superseded.

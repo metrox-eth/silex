@@ -1,5 +1,5 @@
 {
-  "revision": "WIP 01 / R2 right pad",
+  "revision": "WIP 02 / R2 right pad / arm mount face down",
   "validation": "Printing in progress. Physical fit unverified.",
   "items": [
     {
@@ -252,7 +252,7 @@
       "id": "P02",
       "qty": "1 spool",
       "item": "Black PLA for H2S",
-      "check": "Approximately 589 g including supports. Excludes optional replacement plate 01D."
+      "check": "Approximately 569 g including supports. Excludes optional replacement plate 01D."
     }
   ]
 }

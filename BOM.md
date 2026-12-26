@@ -68,7 +68,7 @@ Quantities cover one backpack and the reference equipment. The pack rows describ
 | ID | Qty | Part | Where it goes and what to check |
 |---|---:|---|---|
 | P01 | 1 spool | White PLA for P1S | Approximately 500 g including fit coupons and supports. Allow for retries. |
-| P02 | 1 spool | Black PLA for H2S | Approximately 589 g including supports. Excludes optional replacement plate 01D. |
+| P02 | 1 spool | Black PLA for H2S | Approximately 569 g including supports. Excludes optional replacement plate 01D. |
 
 ## Workshop tools
 

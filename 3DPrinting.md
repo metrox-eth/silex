@@ -2,6 +2,8 @@
 
 > [!WARNING]
 > **Printing in progress · physical fit unverified.** This is a workshop prototype. Start with plate 00 on an unpowered robot. Keep the arm and both power systems disconnected during fitting.
+>
+> **Hold plate 06. The screw columns broke on three cover prints. A new retention design is under review.**
 
 [Visual guide](https://www.showrobotics.ai/silex/build/#print) · [3MF projects](hardware/mechanical/3mf/) · [STL parts](hardware/mechanical/stl/) · [3D assembly](hardware/mechanical/WIP-SILEX-R2.glb) · [Fasteners](BOM.md)
 
@@ -15,12 +17,12 @@ Open each 3MF **as a project** in Bambu Studio. Check the target machine, loaded
 | 01 | [Saddle pads R2](hardware/mechanical/3mf/WIP-01-H2S-Black-Saddle-R2.3mf) | H2S | Black | 0.20 mm | Snug | 202 g | 6 h 43 |
 | 02 | [Deck and clamps](hardware/mechanical/3mf/WIP-02-H2S-Black-Deck.3mf) | H2S | Black | 0.20 mm | None | 162 g | 4 h 20 |
 | 03 | [Front cradle and inlay](hardware/mechanical/3mf/WIP-03-P1S-White-Cradle.3mf) | P1S | White | 0.20 mm | None | 117 g | 3 h 38 |
-| 04 | [Arm mount](hardware/mechanical/3mf/WIP-04-H2S-Black-Arm-mount.3mf) | H2S | Black | 0.16 mm | Tree | 127 g | 8 h 54 |
+| 04 | [Arm mount](hardware/mechanical/3mf/WIP-04-H2S-Black-Arm-mount.3mf) | H2S | Black | 0.16 mm | Tree | 108 g | 6 h 37 |
 | 05 | [Front bridge](hardware/mechanical/3mf/WIP-05-H2S-Black-Bridge.3mf) | H2S | Black | 0.16 mm | None | 98 g | 4 h 13 |
 | 06 | [One-piece cover](hardware/mechanical/3mf/WIP-06-P1S-White-Cover.3mf) | P1S | White | 0.12 mm | Tree | 341 g | 29 h 35 |
 | 01D | [Right pad only R2](hardware/mechanical/3mf/WIP-01D-H2S-Black-Right-pad-R2.3mf) | H2S | Black | 0.20 mm | Snug | 101 g | 3 h 24 |
 
-Slicer estimates include supports. The main projects total about 500 g white and 589 g black. The P1S estimate is 34 h 28 and the H2S estimate is 24 h 10. Both include only the main jobs for that machine. Allow for setup and retries.
+Slicer estimates include supports. The main projects total about 500 g white and 569 g black. The P1S estimate is 34 h 28 and the H2S estimate is 21 h 53. Both include only the main jobs for that machine. Allow for setup and retries.
 
 ## Parts by plate
 
@@ -39,22 +41,32 @@ Slicer estimates include supports. The main projects total about 500 g white and
 | 02 | `Bride_2` | [Jetson clamp 2](hardware/mechanical/stl/WIP-Bride_2.stl) | 11 × 16.8 × 11 |
 | 03 | `Fond_avant` | [Front cradle](hardware/mechanical/stl/WIP-Fond_avant.stl) | 201.1 × 124.2 × 33.19 |
 | 03 | `Filet_blanc` | [White inlay](hardware/mechanical/stl/WIP-Filet_blanc.stl) | 154.2 × 5.2 × 3.35 |
-| 04 | `Porte_bras` | [Angled arm mount](hardware/mechanical/stl/WIP-Porte_bras.stl) | 137 × 108 × 52.3 |
+| 04 | `Porte_bras` | [Angled arm mount](hardware/mechanical/stl/WIP-Porte_bras.stl) | 146.05 × 108.1 × 38.24 |
 | 05 | `Pont_avant` | [Vented bridge](hardware/mechanical/stl/WIP-Pont_avant.stl) | 190.7 × 178 × 37.6 |
 | 06 | `Capot_renforce` | [Reinforced cover](hardware/mechanical/stl/WIP-Capot_renforce.stl) | 218.8 × 194 × 65 |
 
-## Keep the visible faces clean
+## Plate 04 · Arm mount
+
+Place the **flat face that bolts to the ElRobot base directly on the build plate**. The sculpted recess that fits the Go2 faces up. Both fork arms rise away from the plate. Leave the stored orientation unchanged when opening either the STL or the 3MF.
+
+![Plate 04 with the curved recess facing up and both fork arms raised](media/arm-orientation.png)
+
+The workshop print used black PLA on the H2S, a 0.4 mm nozzle, 0.16 mm layers and trees from the bed. Check that the first layer shows the broad footprint with four holes. The trees support the two raised arms. Remove them from below and clear the nut pockets before assembly. Turn the part over for installation.
+
+![Plate 04 toolpaths with the mounting face down and tree supports under the two arms](media/supports-04.png)
+
+The projection shows part paths in grey, supports in green and interfaces in orange. The part has been printed in this orientation. Fit on the robot and retention under load are still unverified.
+
+## Other plates
 
 - **01** Place the flat faces down. Clear each strap channel and nut pocket without grinding the curved contact face.
 - **02** Keep both clamps. The deck carries twelve inserts. Test one on the spare gauge first.
 - **03** Keep the shaped face up. The small white strip with two pins belongs on the black bridge.
-- **04** Print the arm mounting face up. Work from underneath to cut away the trees. Clear the inclined nut seats before installing the fork.
 - **05** The four standoffs are integral. Clear the cable exit and all eight vents.
-- **06** Print the cover in one piece with its opening down. Cut the trees in small sections. Never lever against the six columns. Stop if a column cracks or separates.
+- **06 · On hold.** Keep this version for reference. Wait for the updated cover before printing.
 
-![Arm mount support projection](media/supports-04.png)
 ![One-piece cover support projection](media/supports-06.png)
 
-The projections show part paths in grey, supports in green and interfaces in orange. Inspect the sliced result on your own machine. The cover and arm mount both print upright to protect their visible surfaces.
+The cover projection documents the earlier build. Inspect all sliced parts on your own machine.
 
 [Check fit and assemble](Assembly.md) · [Read the test record](docs/validation.md)

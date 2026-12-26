@@ -1,6 +1,6 @@
 # A mainland-China Go2 Air and an iPhone
 
-[Get Go2 Direct for Scriptable](https://github.com/metrox-eth/silex/releases/download/v0.1.0-wip.1/Go2-Direct.scriptable) · [Read the source](software/go2-direct/) · [Website guide](https://www.showrobotics.ai/silex/build/#go2)
+[Get Go2 Direct for Scriptable](https://github.com/metrox-eth/silex/releases/download/v0.1.0-wip.2/Go2-Direct.scriptable) · [Read the source](software/go2-direct/) · [Website guide](https://www.showrobotics.ai/silex/build/#go2)
 
 Our Go2 Air showed a region error in the iOS app. We paired it over Bluetooth using Unitree Go for Android in an Android environment on a Linux workstation. After pairing, the phone could connect directly to the robot over its Wi-Fi hotspot. The workstation stayed home.
 
@@ -21,7 +21,7 @@ Go2 Direct is an independent Scriptable app based on [Unitree UI](https://github
 <p><img src="media/sign-in.png" width="260" alt="China account sign-in with a four-character selector"> <img src="media/paired.png" width="260" alt="Ready to connect with an example Go2 profile"></p>
 
 1. Install [Scriptable](https://scriptable.app/) on your iPhone. Review the [standalone JavaScript](software/go2-direct/Go2-Direct.js) before entrusting it with your login.
-2. Download the [Scriptable file](https://github.com/metrox-eth/silex/releases/download/v0.1.0-wip.1/Go2-Direct.scriptable) in Safari, open Downloads, then share it to Scriptable and import it. Alternatively place the [JavaScript file](https://github.com/metrox-eth/silex/releases/download/v0.1.0-wip.1/Go2-Direct.js) in your Scriptable folder. Use just one copy.
+2. Download the [Scriptable file](https://github.com/metrox-eth/silex/releases/download/v0.1.0-wip.2/Go2-Direct.scriptable) in Safari, open Downloads, then share it to Scriptable and import it. Alternatively place the [JavaScript file](https://github.com/metrox-eth/silex/releases/download/v0.1.0-wip.2/Go2-Direct.js) in your Scriptable folder. Use just one copy.
 3. Run **Go2 Direct SILEX** in the app. Stay on an internet connection. Enter the email and password used for pairing and the last four characters of **your** serial number. Tap **Load my Go2**. The suffix selects a single paired Go2. The example shown here is fictitious.
 4. Check the suffix on **Ready to connect**. The public build uses its own saved profile and recognises the B42D family used in this workshop. Zero or multiple matches stop setup.
 

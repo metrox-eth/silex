@@ -213,8 +213,8 @@
       "PLA": "Black",
       "mm": 0.16,
       "supports": "Tree",
-      "grams": 127.49,
-      "seconds": 32037,
+      "grams": 107.67,
+      "seconds": 23824,
       "alternative": false,
       "parts": [
         {
@@ -223,13 +223,15 @@
           "file": "stl/WIP-Porte_bras.stl",
           "quantity": 1,
           "mm": [
-            137.0,
-            108.0,
-            52.3
+            146.05,
+            108.1,
+            38.24
           ]
         }
       ],
-      "sha256": "1f92ecd27ae58dc4730ea1bf7e7750d38b1739884bf4447736009c91c0378cfa"
+      "sha256": "5ee9518fed733b3f1bd678fb5cf68b2f3a8547736f4d5aa4f7d62ee997c4f381",
+      "orientation": "Flat ElRobot mounting face down. Curved Go2 recess up. Tree supports under both raised fork arms.",
+      "validation": "Printed in this orientation. Fit and load capacity unverified."
     },
     {
       "id": "05",
@@ -281,7 +283,8 @@
           ]
         }
       ],
-      "sha256": "83fe39e86561f585db406f4cb1020f66b8f41c975d4000b7bf7e19ab2beb5720"
+      "sha256": "83fe39e86561f585db406f4cb1020f66b8f41c975d4000b7bf7e19ab2beb5720",
+      "validation": "Hold printing. The screw columns broke on three workshop prints. Redesign pending."
     },
     {
       "id": "01D",

@@ -1,4 +1,4 @@
-# WIP 01 · verification record
+# WIP 02 · verification record
 
 **The revised set is being printed. Physical fit is unverified.** The [ten printed parts](../3DPrinting.md) include the R2 right saddle pad. Earlier prints exposed fit and support-removal problems.
 
@@ -7,8 +7,8 @@
 | Saddle | Two raised areas removed from the right pad. Left pad unchanged. | Check full-length bearing on the actual Go2 Air, beyond the two section gauges. |
 | Battery access | The reference model left 6.68 mm to the webbing in a 120 × 80 mm swept opening and 3.37 mm in a larger 140 × 86 mm opening. | Check both catches, removal and locking with the actual buckle and rear offset. |
 | Printed parts | Closed solids, positive volumes, STL geometry compared with the slicer meshes. The seven main projects and optional replacement sliced in Bambu Studio. | Print, remove supports and check dimensions on the real parts. |
-| Cover | The cylindrical wall around the six 7 mm counterbores increased from 1.15 to 3 mm before the roof flare. | Inspect columns after removing trees and after tightening. Check PLA creep when warm. |
-| Front mount | 20° seat and two sets of four M3 holes modelled. | Check base contact, nut access, field of view, load and usable reach. |
+| Cover | The screw columns broke on three prints despite the thicker walls. Plate 06 is on hold. | Test the replacement retention system on a small sample before printing a full lid. |
+| Front mount | Printed with the ElRobot mounting face down. The curved recess faces up. The new slice matches the workshop job at 239 layers and 107.67 g. | Check base contact, nut access, field of view, load and usable reach. |
 | Harness | 6 mm illustrative route checked in CAD without plugs. | Validate plug access, isolation, strain relief and fan clearance. |
 | Power | One wrapped auxiliary pack photographed. | Record dimensions, cell model, protection, charge system, branch voltages, temperature, energy and runtime. |
 | Go2 Direct | The original workshop app was used on a mainland-China Go2 Air. Public device selection and startup were exercised with simulated data in WebKit. | Repeat pairing and view-only checks on an actual iPhone and robot with the public build. |

@@ -1,5 +1,11 @@
 # SILEX workshop log
 
+## WIP 02 · 26 December 2026
+
+- Plate 04 now matches the printed H2S orientation. The ElRobot mounting face rests on the bed and the recess faces up. The 3MF and STL use the same pose. The assembled geometry is unchanged.
+- Bambu Studio estimates 108 g and 6 h 37 for the arm mount, down from 127 g and 8 h 54. The estimates include supports.
+- Plate 06 is on hold after three cover prints with broken screw columns. The existing geometry is retained for reference.
+
 ## WIP 01 · 25 December 2026
 
 - First public snapshot. Printing is underway. Physical fit and operation are unverified.
