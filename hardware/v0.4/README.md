@@ -1,6 +1,6 @@
 # SILEX V0.4
 
-[Download the three print projects and source files](https://github.com/metrox-eth/silex/releases/download/v0.4.0-workshop.1/SILEX-V04.zip) · [3D fit model](SILEX-V04-Fit.glb)
+[Download the three upgrade plates, both camera mounts and CAD sources](https://github.com/metrox-eth/silex/releases/download/v0.4.0-workshop.1/SILEX-V04.zip) · [3D fit model](SILEX-V04-Fit.glb)
 
 ![SILEX V0.4 with the divided left bin and open right bin](baskets.png)
 
@@ -13,6 +13,15 @@ Print **02, 05 and 06**. Keep the saddle pads, straps, Jetson clamps, white neck
 | 02 · Deck | [H2S · black](plates/02_H2S_Black_Deck_V04.3mf) | 0.20 mm | Off | 184 g · 4 h 52 min |
 | 05 · Neck bridge | [H2S · black](plates/05_H2S_Black_Bridge_V04.3mf) | 0.16 mm | Off | 96 g · 4 h 11 min |
 | 06 · Cover | [P1S · white](plates/06_P1S_White_Cover_V04.3mf) | 0.12 mm | Trees from bed, upright | 306 g · 27 h 22 min |
+
+## Camera mounts
+
+Both mounts carry over from V0.3. If you already fitted them, keep them in place. For a new build use black PLA on the H2S with a 0.4 mm nozzle.
+
+| Camera | Mount | Bambu Studio | CAD |
+|---|---|---|---|
+| ElRobot wrist | [28 mm board · R1](../v0.3/wrist/README.md) | [H2S 3MF](../v0.3/wrist/SILEX_Wrist_28_R1_H2S_PLA.3mf) | [STL](../v0.3/wrist/SILEX_Wrist_28_R1.stl) · [STEP](../v0.3/wrist/SILEX_Wrist_28_R1.step) |
+| RealSense D455f | [Front bracket · R2](../v0.3/depth/README.md) | [H2S 3MF](../v0.3/depth/SILEX_D455f_R2_H2S_Black_PLA.3mf) | [STL](../v0.3/depth/SILEX_D455f_R2.stl) · [STEP](../v0.3/depth/SILEX_D455f_R2.step) |
 
 ## Assembly
 

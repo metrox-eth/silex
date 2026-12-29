@@ -10,7 +10,7 @@ I pick up litter on my walks. I built [MOSS](https://github.com/metrox-eth/moss)
 
 [Download the V0.4 upgrade](https://github.com/metrox-eth/silex/releases/download/v0.4.0-workshop.1/SILEX-V04.zip) · [Print and assemble](hardware/v0.4/) · [3D model](hardware/v0.4/SILEX-V04-Fit.glb)
 
-The deck now accepts the two side bins. The cover screws into four rounded blocks. The USB ports are clear and the front bridge has a cable exit on each side. If you built V0.3, only plates **02, 05 and 06** change.
+The deck now accepts the two side bins. The cover screws into four rounded blocks. The USB ports are clear and the front bridge has a cable exit on each side. If you built V0.3, only plates **02, 05 and 06** change. The ZIP also includes the [ElRobot wrist mount](hardware/v0.3/wrist/) and [D455f front bracket](hardware/v0.3/depth/).
 
 [![SILEX V0.4 deck, cover, arm support and two side bins](hardware/v0.4/baskets.png)](hardware/v0.4/)
 
