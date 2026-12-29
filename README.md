@@ -6,6 +6,12 @@ I pick up litter on my walks. I built [MOSS](https://github.com/metrox-eth/moss)
 
 <p><a href="https://github.com/metrox-eth/silex/releases/download/v0.3.0-workshop.1/SILEX-V03-Promotion.mp4"><img src="media/v0.3/silex.jpg" width="61%" alt="SILEX with the backpack basket, facing crumpled paper and two wrappers"></a> <a href="docs/first-basket.md"><img src="media/v0.3/first-basket.webp" width="36.6%" alt="Edited clip of the pickup, side transfer and release over the basket"></a></p>
 
+## Software
+
+[Jetson setup and controls](software/jetson/) · [Rebuild the grasp plan](software/jetson/planning/) · [Replay the measurements with Python](software/collection/)
+
+The Jetson runs the Fantech listener, dimOS Go2 connection, ElRobot arm control, cameras, perception and speech. The workshop computer calculated the arm path. The repository includes the code for both sides and an offline example from the first basket pickup.
+
 ## V0.4 · Print files
 
 [Download the V0.4 upgrade](https://github.com/metrox-eth/silex/releases/download/v0.4.0-workshop.2/SILEX-V04.zip) · [Print and assemble](hardware/v0.4/) · [3D model](hardware/v0.4/SILEX-V04-Fit.glb)

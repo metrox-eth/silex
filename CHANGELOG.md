@@ -1,5 +1,9 @@
 # SILEX workshop log
 
+## Jetson software · 29 December 2026
+
+[Workshop source](software/jetson/) for the Fantech, dimOS, eight servos, perception and audio. The [planning example](software/jetson/planning/) reconstructs the V0.3 grasp and basket transfer.
+
 ## V0.4 · 29 December 2026
 
 [Print plates 02, 05 and 06](hardware/v0.4/) for the tab-free deck, screw-on cover, USB clearance and twin cable exits. Plate 07 is the 121 mm white top basket.

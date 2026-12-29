@@ -1,0 +1,205 @@
+{
+  "platform": "SILEX V0.3 / ElRobot 7+1",
+  "unit": "raw servo counts",
+  "ids": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "kind": "Manual teaching, torque off. Measurements only. Not motion commands.",
+  "poses": {
+    "WALK": {
+      "local_time": "2026-12-29T11:53:35.731+07:00",
+      "last": "11:53:54.6",
+      "samples": 209,
+      "median": [
+        2010,
+        995,
+        1020,
+        3104,
+        2054,
+        3119,
+        2054,
+        2452
+      ],
+      "span": [
+        3,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "limit_margin_counts": [
+        949,
+        3,
+        146,
+        54,
+        1814,
+        50,
+        1814,
+        546
+      ],
+      "torque": false,
+      "description": "Compact transport reference for locomotion. Supersedes the rejected rearward extension."
+    },
+    "PRE_GRASP": {
+      "local_time": "2026-12-29T11:54:53.019+07:00",
+      "last": "11:55:19.4",
+      "samples": 292,
+      "median": [
+        1997,
+        2507,
+        1927,
+        2014,
+        2052,
+        2609,
+        2054,
+        2450
+      ],
+      "span": [
+        6,
+        9,
+        7,
+        5,
+        2,
+        5,
+        0,
+        0
+      ],
+      "limit_margin_counts": [
+        951,
+        587,
+        1053,
+        1025,
+        1816,
+        560,
+        1814,
+        548
+      ],
+      "torque": false,
+      "description": "Above the selected item, prior to grasping. No closing command."
+    },
+    "OBSERVE": {
+      "local_time": "2026-12-29T11:55:37.766+07:00",
+      "last": "11:55:53.0",
+      "samples": 169,
+      "median": [
+        1996,
+        1629,
+        1936,
+        2023,
+        2053,
+        3059,
+        2054,
+        2450
+      ],
+      "span": [
+        4,
+        7,
+        6,
+        7,
+        4,
+        5,
+        4,
+        0
+      ],
+      "limit_margin_counts": [
+        950,
+        637,
+        1062,
+        1034,
+        1815,
+        110,
+        1814,
+        548
+      ],
+      "torque": false,
+      "description": "Overhead view of the search area before approaching litter."
+    },
+    "GRAVITY_REST": {
+      "local_time": "2026-12-29T11:56:59.492+07:00",
+      "last": "11:57:21.5",
+      "samples": 243,
+      "median": [
+        2016,
+        996,
+        2052,
+        3164,
+        2052,
+        2283,
+        2054,
+        2450
+      ],
+      "span": [
+        3,
+        2,
+        1,
+        1,
+        0,
+        4,
+        0,
+        0
+      ],
+      "limit_margin_counts": [
+        943,
+        4,
+        1096,
+        -6,
+        1816,
+        886,
+        1814,
+        548
+      ],
+      "torque": false,
+      "description": "Natural resting position under gravity with torque off. Use it to recognize the resting arm. Joint 4 settled at 3164 counts, six above its programmed maximum of 3158. The transition into rest and the release of torque have not been validated from a powered pose.",
+      "role": "passive_reference_only",
+      "powered_target": false,
+      "automatic_torque_release": false
+    }
+  },
+  "joint_limits": [
+    [
+      1046,
+      2959
+    ],
+    [
+      992,
+      3094
+    ],
+    [
+      874,
+      3148
+    ],
+    [
+      989,
+      3158
+    ],
+    [
+      228,
+      3868
+    ],
+    [
+      1111,
+      3169
+    ],
+    [
+      228,
+      3868
+    ],
+    [
+      1422,
+      2998
+    ]
+  ],
+  "base_posture": "Crouched, reported height 5 cm",
+  "physical_replay_tested": false,
+  "automatic_playback": false
+}

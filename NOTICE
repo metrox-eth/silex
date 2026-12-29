@@ -22,3 +22,10 @@ The hardware licence does not apply to third-party software or manufacturer pres
 
 The assembly viewer source is tools/view.js. It uses Three.js r170 and the
 OrbitControls and GLTFLoader add-ons. See licenses/three.txt for their MIT terms.
+
+The software/jetson directory includes SILEX code and our adapted MOSS
+perception and bin-transfer routines, distributed under Apache 2.0.
+The SILEX voice recording is original project media. The external dimOS,
+NormaCore, RealSense, Feetech, Ultralytics and YOLO-Waste-Detection
+dependencies retain their own terms. No third-party model weights,
+TensorRT engine or RealSense SDK binaries are included.

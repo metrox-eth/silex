@@ -1,0 +1,50 @@
+{
+  "model": "SILEX ElRobot stock parallel gripper",
+  "id": 8,
+  "axes": 7,
+  "limits_ticks": [
+    1422,
+    2998
+  ],
+  "commanded_and_tested_ticks": [
+    1422,
+    2920
+  ],
+  "measured_encoder_range": [
+    1434,
+    2928
+  ],
+  "width_source": "MOSS silhouette check plus SILEX wrist inner edges, rows 611 through 641. Millimeters use the nominal URDF stroke. No external gauge.",
+  "samples": 35,
+  "largest_observed_px": 390.5,
+  "moss_pairs": 30,
+  "wrist_px": [
+    1280,
+    720
+  ],
+  "scale_mm_per_tick": 0.03214746192893401,
+  "walk_goal": 2450,
+  "zero_evidence": "No resolved gap at the 1422 close command. Contact force and zero clearance are not established.",
+  "references": {
+    "opening": {
+      "count": 12,
+      "px_per_tick": 0.2632911982954491,
+      "zero_fit_tick": 1445.729731758013,
+      "direction_lag_ticks": 4.5,
+      "holdout_samples": 7,
+      "holdout_mae_px": 1.59,
+      "holdout_max_px": 2.98,
+      "width_at_walk_nominal_mm": 32.28
+    },
+    "closing": {
+      "count": 17,
+      "px_per_tick": 0.2610379423392973,
+      "zero_fit_tick": 1418.905186213664,
+      "direction_lag_ticks": -4.0,
+      "holdout_samples": 7,
+      "holdout_mae_px": 2.12,
+      "holdout_max_px": 4.2,
+      "width_at_walk_nominal_mm": 33.15
+    }
+  }
+}

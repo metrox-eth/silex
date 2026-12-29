@@ -33,4 +33,10 @@ An earlier attempt stopped on a shoulder overload. We recovered, folded the arm 
 
 The [recordings](../software/collection/data/) keep those three segments separate. The next test is to repeat the entire pickup without a software restart, then try other objects and positions. We have yet to establish a success rate, outdoor performance or autonomous collection.
 
+## Reproduce the run offline
+
+[Replay the measured events](../software/collection/) with Python or [rebuild the arm trajectory](../software/jetson/planning/) with the NormaCore solver. The [Jetson guide](../software/jetson/) covers the controller, cameras and audio.
+
+The workshop replay reproduced the four saved motion plans and all six perception outputs from the original capture. The repository includes the planner inputs and expected plans. The raw camera frames stay private. The transfer in this run uses the blue MOSS basket. Measure the rim of the lower white basket before planning a new drop.
+
 [Back to SILEX](../README.md)

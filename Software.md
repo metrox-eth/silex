@@ -1,6 +1,13 @@
-# A mainland-China Go2 Air and an iPhone
+# SILEX software
 
-Looking for the Jetson work? [Read the V0.3 collection notes](docs/first-basket.md) or [run the offline replay](software/collection/). The pickup used dimOS on the Jetson. This page covers the separate iPhone app.
+| What you want to do | Where to start |
+|---|---|
+| Run the Jetson software | [Setup, dependencies and gamepad controls](software/jetson/) |
+| Reproduce the arm plan on a workstation | [NormaCore IK setup and example](software/jetson/planning/) |
+| Inspect the recorded movement with no robot | [Offline replay](software/collection/) |
+| Use the iPhone independently | [Go2 Direct](software/go2-direct/) |
+
+## A mainland-China Go2 Air and an iPhone
 
 [Get Go2 Direct for Scriptable](https://github.com/metrox-eth/silex/releases/download/v0.1.0-wip.2/Go2-Direct.scriptable) · [Read the source](software/go2-direct/) · [Website guide](https://www.showrobotics.ai/silex/build/#go2)
 

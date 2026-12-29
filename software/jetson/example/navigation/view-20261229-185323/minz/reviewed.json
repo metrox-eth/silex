@@ -1,0 +1,29 @@
+{
+  "selected": {
+    "cut_mm": 27,
+    "centroid_mm": [
+      282.2,
+      88.8,
+      31.8
+    ],
+    "axis_left_deg": -71.06,
+    "closing_left_deg": 18.94,
+    "angular_agreement": 0.99962,
+    "per_view_span_mm": [
+      17.7,
+      14.0,
+      16.7,
+      15.1,
+      13.7
+    ],
+    "min_side_margin_mm": 11.19,
+    "support_counts": [
+      1327,
+      1323,
+      1392,
+      1414,
+      1349
+    ],
+    "candidate": true
+  }
+}

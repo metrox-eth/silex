@@ -1,0 +1,55 @@
+{
+  "prior": "view-20261229-185323",
+  "after": "view-20261229-190926",
+  "assumptions": "Constant orientation, stationary paper. Selected upper surface on previous complete view.",
+  "dx_dy_samples_corr": [
+    [
+      115.2,
+      69.6,
+      3906,
+      0.669
+    ],
+    [
+      115.0,
+      69.5,
+      3861,
+      0.656
+    ],
+    [
+      114.9,
+      69.3,
+      4011,
+      0.658
+    ],
+    [
+      114.9,
+      69.3,
+      3995,
+      0.667
+    ],
+    [
+      114.9,
+      69.4,
+      3969,
+      0.657
+    ]
+  ],
+  "crouched_odom": {
+    "forward_mm": 96.89,
+    "left_mm": 58.44,
+    "yaw_deg": -0.04,
+    "standing_left_mm": 34.52,
+    "walk": true,
+    "height_cm": 4.8,
+    "battery_percent": 85
+  },
+  "projection_forward_left_up_mm": [
+    167.3,
+    19.4,
+    31.8
+  ],
+  "pixel_yx": [
+    441.4,
+    380.8
+  ]
+}

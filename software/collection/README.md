@@ -7,6 +7,8 @@ python3 software/collection/replay.py
 python3 -m unittest discover -s software/collection -v
 ```
 
+For the code that ran on the robot, see the [Jetson software](../jetson/) and the [offline geometry solver](../jetson/planning/).
+
 ## What to expect
 
 The replay rotates the odometry change into the starting body frame, reports the three jaw traces and checks the final error against the taught `WALK` pose. Look for 96.89 mm forward, 58.44 mm left and a steady reading of 1,564 ticks during the carry. The landing is a human observation recorded separately.
