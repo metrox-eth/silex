@@ -1,0 +1,60 @@
+{
+  "pick01": {
+    "samples": 570,
+    "stop": {
+      "t": 12.737,
+      "err": "J2 stalled on lift at 2727, target 2667",
+      "q": 2727,
+      "goal": 2667,
+      "duty": 252
+    }
+  },
+  "back01": {
+    "samples": 267,
+    "stop": {
+      "t": 4.833,
+      "err": "J2 did not unload while lifting",
+      "q": 2611,
+      "goal": 2553,
+      "duty": 244
+    }
+  },
+  "pick-view-20261229-190007": {
+    "samples": 382,
+    "stop": {
+      "t": 7.974,
+      "err": "J2 stalled on lift at 2517, target 2465",
+      "q": 2517,
+      "goal": 2465,
+      "duty": 224
+    }
+  },
+  "recover-floor06": {
+    "samples": 304,
+    "stop": null
+  },
+  "compact-return6": {
+    "samples": 295,
+    "stop": null
+  },
+  "empty01": {
+    "samples": 261,
+    "stop": null
+  },
+  "empty02": {
+    "samples": 418,
+    "stop": null
+  },
+  "empty03": {
+    "samples": 592,
+    "stop": null
+  },
+  "carry02": {
+    "samples": 258,
+    "stop": null
+  },
+  "place02": {
+    "samples": 757,
+    "stop": null
+  }
+}

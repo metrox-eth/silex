@@ -1,40 +1,33 @@
 # SILEX
 
-A 3D-printed backpack for the Unitree Go2 Air, designed to help pick up litter on our walks.
+I pick up litter on my walks. I built [MOSS](https://github.com/metrox-eth/moss), a tracked rover, to help me. SILEX is my attempt to do the same thing with a Unitree Go2 Air and a 3D-printed backpack.
 
-**[Build guide](https://www.showrobotics.ai/silex/build/) · [3D assembly](https://www.showrobotics.ai/silex/build/#model) · [BOM](BOM.md) · [Print files](3DPrinting.md) · [Battery](hardware/power/) · [Go2 Direct for iPhone](Software.md)**
+**[Watch the first basket pickup with sound · 31 seconds](https://github.com/metrox-eth/silex/releases/download/v0.3.0-workshop.1/SILEX-V03-Promotion.mp4)** · [English captions](media/v0.3/SILEX-V03-Promotion.en.srt) · [Workshop release](https://github.com/metrox-eth/silex/releases/tag/v0.3.0-workshop.1)
 
-> [!WARNING]
-> **Printing is in progress. The revised parts have not been verified on the robot.** Start with [plate 00](hardware/mechanical/3mf/WIP-00-P1S-White-Fit-checks.3mf) and check the fit before printing the full set. Hold plate 06. The screw columns broke on three cover prints. A new retention design is under review.
+<p><a href="https://github.com/metrox-eth/silex/releases/download/v0.3.0-workshop.1/SILEX-V03-Promotion.mp4"><img src="media/v0.3/silex.jpg" width="61%" alt="SILEX with the backpack basket, facing crumpled paper and two wrappers"></a> <a href="docs/first-basket.md"><img src="media/v0.3/first-basket.webp" width="36.6%" alt="Edited clip of the pickup, side transfer and release over the basket"></a></p>
 
-![SILEX design rendering showing the low forward arm on a Go2 Air](media/silex.jpg)
+## V0.3 · First paper in the basket
 
-*CAD view of the intended assembly. The first walk was with the bare Go2.*
+On 29 December 2026, SILEX stepped diagonally towards a crumpled piece of paper, lay down and picked it up. The arm carried the paper around the left side of the dog, cleared the rim and let go. I checked the basket. The paper was inside.
 
-I pick up litter by hand when I walk. With [MOSS](https://github.com/metrox-eth/moss), I built a tracked rover to help. With SILEX, I want to find out whether a robot dog can do the same job.
+This was one supervised workshop run. We resumed the arm twice in software while it held the paper. The film cuts out those pauses. [See the wrist camera frames and the test notes](docs/first-basket.md) or [replay the measurements offline](software/collection/).
 
-Dimensional gave me a Go2 Air. NormaCore gave me a set of ElRobot arms. The first idea put the arm too high to reach the ground, so I moved the base forward, above the front sensors and ahead of the shoulders. Two shaped pads and textile straps hold the backpack without drilling the robot.
-
-## Where we are
-
-| Built or tried | Still to verify |
+| What came from MOSS | What changed on SILEX |
 |---|---|
-| Paired a mainland-China Go2 Air and drove it from an iPhone with the workshop version of Go2 Direct. | The public version matches the serial suffix of your paired robot. Only simulated account data has been tested. |
-| Built and wrapped a separate six-cell battery with its BMS inside. | Verify protection, electrical loads, heat, capacity and runtime. |
-| Revised the printed saddle, removed two bumps from the right pad and reinforced the lid columns. | Check the real shell, stock battery access, cable clearances and structural loads. |
-| Modelled the low arm position, Jetson and servo adapter. | Mount the hardware, bring up dimOS and test ground reach. No autonomous pickup has been demonstrated on SILEX. |
+| Litter detection, close-range depth processing and the order of movements for a side drop. | The camera moves when the dog crouches. The arm has seven joints and a stock parallel gripper. We taught new poses and calibrated the jaws again. |
+| A Jetson Orin Nano Super shared between the two robots. | The Jetson talks directly to the Go2 over its hotspot. Dimensional’s [dimOS](https://github.com/dimensionalOS/dimos) provides the Go2 driver and the holonomic pose follower. |
 
-## Build with us
+## Build notes
 
-1. [Download the WIP package](https://github.com/metrox-eth/silex/releases/download/v0.1.0-wip.2/SILEX-WIP-02.zip) or [browse the STL and Bambu Studio files](hardware/mechanical/). The six test pieces come first. Plates 01–06 contain ten installed parts, without collection bins.
-2. [Check the parts and fasteners](BOM.md) and [try an unpowered assembly](Assembly.md). On [plate 04](3DPrinting.md#plate-04--arm-mount), put the flat ElRobot mounting face on the bed. The curved recess faces up.
-3. [Inspect the pack in 3D](https://www.showrobotics.ai/silex/build/pack.html) or [open the wiring PDF](hardware/power/silex-3s2p-changfa.pdf). SILEX uses **3S2P**, with six 21700 cells. The larger MOSS battery has a different layout.
-4. [Set up a mainland-China Go2 Air](Software.md) and [review the Scriptable app](software/go2-direct/). You can use the phone guide independently of the backpack.
-5. [Send a fit report](docs/validation.md). A measured gap and a photo with a ruler are particularly useful.
+The arm sits above the front sensors, ahead of the shoulders, so it can reach the floor. Shaped pads and straps secure the backpack. No screws go into the Go2. A separate six-cell battery powers the add-ons.
 
-![Jetson, auxiliary battery, Waveshare adapter and the servo bus path in CAD](media/routing.jpg)
-
-The deck carries a Jetson Orin Nano Super Developer Kit, a Waveshare Bus Servo Adapter (A) and a separate wrapped pack. The green line shows the proposed bus route. The robot keeps its factory power system.
+| I want to… | Start here |
+|---|---|
+| Print a camera mount | [RealSense D455f bracket](hardware/v0.3/depth/) · [ElRobot wrist camera mount](hardware/v0.3/wrist/) |
+| Inspect the current build | [V0.3 hardware and differences](hardware/v0.3/) · [US cost estimate](docs/v0.3-cost.md) · [Test record](docs/validation.md) |
+| Understand the original saddle | [Show Robotics build guide](https://www.showrobotics.ai/silex/build/) · [3D assembly](https://www.showrobotics.ai/silex/build/#model) · [Fasteners](BOM.md) · [Assembly](Assembly.md) |
+| See the separate 3S2P pack | [Build record](hardware/power/) · [Wiring PDF](hardware/power/silex-3s2p-changfa.pdf) · [Interactive view](https://www.showrobotics.ai/silex/build/pack.html) |
+| Use an iPhone with a mainland-China Go2 Air | [Go2 Direct setup](Software.md) · [Scriptable source](software/go2-direct/) |
 
 ## Partners and friends
 

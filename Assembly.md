@@ -1,7 +1,6 @@
 # SILEX assembly and fit checks
 
-> [!WARNING]
-> **Printing in progress · physical fit unverified.** This sequence describes the design intent. Work on an unpowered Go2 with no payload. Keep the Jetson, pack and arm disconnected. Stop if the saddle rocks, a nut spins, a post cracks or a strap covers a latch.
+**WIP 02 assembly reference.** The [V0.3 build](hardware/v0.3/) uses a different neck, deck and cover. The following fastener sequence applies to the previous geometry. Work on an unpowered Go2 with no payload. Keep the Jetson, pack and arm disconnected. Stop if the saddle rocks, a nut spins, a post cracks or a strap covers a latch.
 
 [Plate catalogue](3DPrinting.md) · [Fastener IDs](BOM.md) · [3D view](https://www.showrobotics.ai/silex/build/#model) · [Record a fit check](docs/validation.md)
 
@@ -57,11 +56,9 @@ Place the other four M3 nuts beneath the white cradle. Lower the black fork onto
 
 **03 + 05 · four F06.** Trial-fit the bus lead through the bridge's 12 mm opening. Secure it away from the Jetson fan and the screw columns. The green line illustrates the route. A 6 mm cable envelope leaves little room near the cooler and excludes the plugs.
 
-Remove the locator before closing. Seat the four integral feet, then start the four M3 × 40 screws through the bridge and cradle into the deck. The white strip from plate 03 fits the bridge with its front pin in the oblong hole. It is cosmetic. Use two dots of PLA-compatible adhesive only after the dry fit if needed.
+Remove the loose WIP 02 locator before closing. The V0.3 neck has an integral locator that stays in place. Seat the four integral feet, then start the four M3 × 40 screws through the bridge and cradle into the deck. The white strip from plate 03 fits the bridge with its front pin in the oblong hole. It is cosmetic. Use two dots of PLA-compatible adhesive only after the dry fit if needed.
 
-## 7. Cover on hold
-
-> **Hold plate 06. The screw columns broke on three cover prints. A new retention design is under review.** The following step documents the original assembly only.
+## 7. Original six-screw cover
 
 ![Six reinforced screw columns inside the white cover](media/lid.jpg)
 

@@ -1,9 +1,6 @@
-# Printing SILEX
+# Printing SILEX · WIP 02
 
-> [!WARNING]
-> **Printing in progress · physical fit unverified.** This is a workshop prototype. Start with plate 00 on an unpowered robot. Keep the arm and both power systems disconnected during fitting.
->
-> **Hold plate 06. The screw columns broke on three cover prints. A new retention design is under review.**
+**This is the older WIP 02 print set.** For the new camera mounts, neck and audio carrier, see the [V0.3 supplement](hardware/v0.3/). Start with plate 00 on an unpowered robot. Keep the arm and both power systems disconnected during fitting.
 
 [Visual guide](https://www.showrobotics.ai/silex/build/#print) · [3MF projects](hardware/mechanical/3mf/) · [STL parts](hardware/mechanical/stl/) · [3D assembly](hardware/mechanical/WIP-SILEX-R2.glb) · [Fasteners](BOM.md)
 
@@ -19,7 +16,7 @@ Open each 3MF **as a project** in Bambu Studio. Check the target machine, loaded
 | 03 | [Front cradle and inlay](hardware/mechanical/3mf/WIP-03-P1S-White-Cradle.3mf) | P1S | White | 0.20 mm | None | 117 g | 3 h 38 |
 | 04 | [Arm mount](hardware/mechanical/3mf/WIP-04-H2S-Black-Arm-mount.3mf) | H2S | Black | 0.16 mm | Tree | 108 g | 6 h 37 |
 | 05 | [Front bridge](hardware/mechanical/3mf/WIP-05-H2S-Black-Bridge.3mf) | H2S | Black | 0.16 mm | None | 98 g | 4 h 13 |
-| 06 | [One-piece cover](hardware/mechanical/3mf/WIP-06-P1S-White-Cover.3mf) | P1S | White | 0.12 mm | Tree | 341 g | 29 h 35 |
+| 06 | [Original cover](hardware/mechanical/3mf/WIP-06-P1S-White-Cover.3mf) | P1S | White | 0.12 mm | Tree | 341 g | 29 h 35 |
 | 01D | [Right pad only R2](hardware/mechanical/3mf/WIP-01D-H2S-Black-Right-pad-R2.3mf) | H2S | Black | 0.20 mm | Snug | 101 g | 3 h 24 |
 
 Slicer estimates include supports. The main projects total about 500 g white and 569 g black. The P1S estimate is 34 h 28 and the H2S estimate is 21 h 53. Both include only the main jobs for that machine. Allow for setup and retries.
@@ -55,7 +52,7 @@ The workshop print used black PLA on the H2S, a 0.4 mm nozzle, 0.16 mm layers an
 
 ![Plate 04 toolpaths with the mounting face down and tree supports under the two arms](media/supports-04.png)
 
-The projection shows part paths in grey, supports in green and interfaces in orange. The part has been printed in this orientation. Fit on the robot and retention under load are still unverified.
+The projection shows part paths in grey, supports in green and interfaces in orange. The part has been printed in this orientation. The workshop robot carried the arm during a supervised pickup. Long-term retention remains unverified.
 
 ## Other plates
 
@@ -63,7 +60,7 @@ The projection shows part paths in grey, supports in green and interfaces in ora
 - **02** Keep both clamps. The deck carries twelve inserts. Test one on the spare gauge first.
 - **03** Keep the shaped face up. The small white strip with two pins belongs on the black bridge.
 - **05** The four standoffs are integral. Clear the cable exit and all eight vents.
-- **06 · On hold.** Keep this version for reference. Wait for the updated cover before printing.
+- **06** The original six-column cover is included for comparison with later builds.
 
 ![One-piece cover support projection](media/supports-06.png)
 

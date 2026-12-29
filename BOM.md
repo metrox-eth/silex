@@ -1,7 +1,10 @@
 # SILEX bill of materials
 
-> [!WARNING]
-> **Printing in progress · physical fit unverified.** This is a workshop prototype. Start with plate 00 on an unpowered robot. Keep the arm and both power systems disconnected during fitting.
+**V0.3** · [Costed US parts list](docs/v0.3-cost.md) · [Camera mounts and updated hardware](hardware/v0.3/)
+
+## WIP 02 parts and fasteners
+
+**These counts describe WIP 02.** V0.3 has a different deck and uses three screws added by hand after the clips failed. The older six lid screws and lid inserts below do not apply to that repair. Start with plate 00 on an unpowered robot. Keep the arm and both power systems disconnected during fitting.
 
 Quantities cover one backpack and the reference equipment. The pack rows describe the contents of **one** auxiliary pack. If a qualified pack builder supplies it complete, avoid ordering the same parts twice. Check what the arm and developer kit already include.
 

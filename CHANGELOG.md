@@ -1,5 +1,12 @@
 # SILEX workshop log
 
+## V0.3 · Workshop prototype · 29 December 2026
+
+- SILEX picked up crumpled paper and deposited it in a temporary basket on its back. The [field report](docs/first-basket.md) records the two software resumes and the operator's confirmation.
+- Added the [recorded-data replay](software/collection/) and the shoulder regression cases. The live robot controller and scene-specific commands are outside this release.
+- Added [both camera mounts, the neck and the audio carrier](hardware/v0.3/), plus reference STEP files for the failed clip design. WIP 02 plate geometry is preserved.
+- Added the [US cost estimate](docs/v0.3-cost.md).
+
 ## WIP 02 · 26 December 2026
 
 - Plate 04 now matches the printed H2S orientation. The ElRobot mounting face rests on the bed and the recess faces up. The 3MF and STL use the same pose. The assembled geometry is unchanged.

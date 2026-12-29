@@ -1,5 +1,7 @@
 # A mainland-China Go2 Air and an iPhone
 
+Looking for the Jetson work? [Read the V0.3 collection notes](docs/first-basket.md) or [run the offline replay](software/collection/). The pickup used dimOS on the Jetson. This page covers the separate iPhone app.
+
 [Get Go2 Direct for Scriptable](https://github.com/metrox-eth/silex/releases/download/v0.1.0-wip.2/Go2-Direct.scriptable) · [Read the source](software/go2-direct/) · [Website guide](https://www.showrobotics.ai/silex/build/#go2)
 
 Our Go2 Air showed a region error in the iOS app. We paired it over Bluetooth using Unitree Go for Android in an Android environment on a Linux workstation. After pairing, the phone could connect directly to the robot over its Wi-Fi hotspot. The workstation stayed home.

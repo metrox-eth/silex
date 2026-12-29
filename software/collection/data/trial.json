@@ -1,0 +1,35 @@
+{
+  "before_xy_yaw": [
+    0.077513,
+    0.08085,
+    -0.4298913536557882
+  ],
+  "after_xy_yaw": [
+    0.18994,
+    0.093595,
+    -0.43052321388799697
+  ],
+  "arrival": "arrived",
+  "walk_error_ticks": [
+    -6,
+    2,
+    11,
+    -1,
+    -7,
+    -4,
+    3,
+    6
+  ],
+  "servo_status": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "software_resumes": 2,
+  "landing": "Operator confirmed paper inside basket. The wrist camera lost sight of it below the rim."
+}

@@ -1,0 +1,2 @@
+# Preserve CAD exports byte for byte and omit generated STEP records from text diffs.
+*.step binary
