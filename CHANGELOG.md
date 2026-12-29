@@ -2,7 +2,7 @@
 
 ## V0.4 · 29 December 2026
 
-[Print plates 02, 05 and 06](hardware/v0.4/) for the side-bin mounts, screw-on cover, USB clearance and twin cable exits.
+[Print plates 02, 05 and 06](hardware/v0.4/) for the tab-free deck, screw-on cover, USB clearance and twin cable exits. Plate 07 is the 121 mm white top basket.
 
 ## V0.3 · Workshop prototype · 29 December 2026
 

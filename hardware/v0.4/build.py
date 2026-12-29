@@ -149,24 +149,15 @@ def body():
 
 
 def baseplate():
-    # Four flared tabs are part of the plate. Holes match the original bin ears.
+    # Original R2 footprint. All four cover blocks remain within the saddle.
     profile = [
         (-164, 58),
         (-143, 76),
         (-89, 83),
-        (-82, 84.6154),
-        (-75, 111),
-        (-72, 122),
-        (-40, 122),
-        (-37, 111),
-        (-32, 97),
+        (-63, 89),
+        (-41, 97),
         (31, 97),
-        (37, 111),
-        (40, 122),
-        (72, 122),
-        (75, 111),
-        (80, 85),
-        (81, 48.429),
+        (57, 87),
         (85, 42),
     ]
     w = (
@@ -175,13 +166,10 @@ def baseplate():
         .close()
         .val()
     )
-    w = w.fillet2D(5, w.Vertices())
+    w = w.fillet2D(7, w.Vertices())
     a = cq.Solid.extrudeLinear(w, [], (0, 0, 6))
     a = cq.Workplane(obj=a).edges("<Z").chamfer(0.85).val()
-    cut = [
-        pin(x + dx, y, 71, 1.8, 10)
-        for x, dx, y in product((-56, 56), (-9, 9), (-110, 110))
-    ]
+    cut = []
     for x, y in product([-85, 46], [-29, 29]):
         cut.extend([hole(x, y, 71, 6.8, 4.6, 10), hole(x, y, 75.6, 12.8, 10.8, 7)])
     for x, y in [(-39, 43), (20, 43)] + list(product([63, 77], [-29, 29])):

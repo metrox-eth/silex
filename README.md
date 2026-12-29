@@ -8,11 +8,11 @@ I pick up litter on my walks. I built [MOSS](https://github.com/metrox-eth/moss)
 
 ## V0.4 · Print files
 
-[Download the V0.4 upgrade](https://github.com/metrox-eth/silex/releases/download/v0.4.0-workshop.1/SILEX-V04.zip) · [Print and assemble](hardware/v0.4/) · [3D model](hardware/v0.4/SILEX-V04-Fit.glb)
+[Download the V0.4 upgrade](https://github.com/metrox-eth/silex/releases/download/v0.4.0-workshop.2/SILEX-V04.zip) · [Print and assemble](hardware/v0.4/) · [3D model](hardware/v0.4/SILEX-V04-Fit.glb)
 
-The deck now accepts the two side bins. The cover screws into four rounded blocks. The USB ports are clear and the front bridge has a cable exit on each side. If you built V0.3, only plates **02, 05 and 06** change. The ZIP also includes the [ElRobot wrist mount](hardware/v0.3/wrist/) and [D455f front bracket](hardware/v0.3/depth/).
+The deck follows the saddle with no side tabs. One removable white basket sits above the backpack. The revised cover screws into four rounded blocks and leaves the USB ports clear. The front bridge has a cable exit on each side.
 
-[![SILEX V0.4 deck, cover, arm support and two side bins](hardware/v0.4/baskets.png)](hardware/v0.4/)
+[![SILEX V0.4 with the white top basket shown above its seat](hardware/v0.4/top-basket.png)](hardware/v0.4/)
 
 ## V0.3 · First paper in the basket
 
