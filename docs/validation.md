@@ -7,7 +7,7 @@
 | System | Observed on this build | Still open |
 |---|---|---|
 | Backpack | The Go2 stood, moved and crouched with the strapped backpack. The builder could remove the factory battery with the straps routed beside the underside protrusions. | Fatigue, loads, weather exposure and fit on other shells. |
-| Cover | The new clips failed. The builder fitted three screws, removed a block that obstructed USB and widened cable exits. | Redesign and test retention, plug clearance and cable routing on both sides. |
+| Cover | The new clips failed. The builder fitted three screws, removed a block that obstructed USB and widened cable exits. | The [V0.4 cover and bridge](../hardware/v0.4/) incorporate the workshop changes. Physical fit of this revision is pending. |
 | Cameras | D455f RGB, depth and both infrared streams ran at about 30 fps alongside the 1080p wrist camera. The recorded wrist view includes both jaws. | Confirm the new views after any change to the gripper or mount. Parts of close objects can fall below the front frame. |
 | Audio | The onboard I²S amplifier and speaker played intelligible speech and music after a broken wire was replaced. | The film uses a new narration track. The onboard voice is a separate setting. |
 | Locomotion | The Jetson used the dimOS holonomic task and Go2 driver directly on the robot hotspot. The diagonal approach measured 96.89 mm forward and 58.44 mm left from crouch to crouch. | Repeated approaches and independent ground truth. The telemetry cannot resolve the individual footfalls. |

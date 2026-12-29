@@ -1,5 +1,7 @@
 # SILEX assembly and fit checks
 
+**[V0.4 assembly](hardware/v0.4/#assembly)** covers the deck, neck bridge, screw-on lid and bins. Keep the white neck with its built-in locator.
+
 **WIP 02 assembly reference.** The [V0.3 build](hardware/v0.3/) uses a different neck, deck and cover. The following fastener sequence applies to the previous geometry. Work on an unpowered Go2 with no payload. Keep the Jetson, pack and arm disconnected. Stop if the saddle rocks, a nut spins, a post cracks or a strap covers a latch.
 
 [Plate catalogue](3DPrinting.md) · [Fastener IDs](BOM.md) · [3D view](https://www.showrobotics.ai/silex/build/#model) · [Record a fit check](docs/validation.md)

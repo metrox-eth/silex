@@ -1,6 +1,16 @@
-# Printing SILEX · WIP 02
+# Printing SILEX
 
-**This is the older WIP 02 print set.** For the new camera mounts, neck and audio carrier, see the [V0.3 supplement](hardware/v0.3/). Start with plate 00 on an unpowered robot. Keep the arm and both power systems disconnected during fitting.
+**[V0.4 print projects](hardware/v0.4/) · [Download ZIP](https://github.com/metrox-eth/silex/releases/download/v0.4.0-workshop.1/SILEX-V04.zip)**
+
+For a V0.3 upgrade print only [02 · black deck](hardware/v0.4/plates/02_H2S_Black_Deck_V04.3mf), [05 · black bridge](hardware/v0.4/plates/05_H2S_Black_Bridge_V04.3mf) and [06 · white cover](hardware/v0.4/plates/06_P1S_White_Cover_V04.3mf).
+
+For a first build, combine those three with the following parts.
+
+- Use [the R2 saddle pads](hardware/mechanical/3mf/WIP-01-H2S-Black-Saddle-R2.3mf) and [the arm support](hardware/mechanical/3mf/WIP-04-H2S-Black-Arm-mount.3mf). Print the two Jetson clamps [Bride 1](hardware/mechanical/stl/WIP-Bride_1.stl) and [Bride 2](hardware/mechanical/stl/WIP-Bride_2.stl) separately.
+- Use [the white neck and audio plate](hardware/v0.3/neck/) and [the white trim](hardware/mechanical/stl/WIP-Filet_blanc.stl).
+- Choose the [wrist](hardware/v0.3/wrist/) and [front camera](hardware/v0.3/depth/) mounts for your cameras. The [original bins](hardware/v0.4/bins/) fit the four deck tabs.
+
+## WIP 02 reference plates
 
 [Visual guide](https://www.showrobotics.ai/silex/build/#print) · [3MF projects](hardware/mechanical/3mf/) · [STL parts](hardware/mechanical/stl/) · [3D assembly](hardware/mechanical/WIP-SILEX-R2.glb) · [Fasteners](BOM.md)
 

@@ -1,5 +1,7 @@
 # SILEX bill of materials
 
+**V0.4** · [Upgrade fasteners](hardware/v0.4/#assembly). The deck uses six M3 inserts. Allow four cover screws and eight M3 bolt-and-nut sets for the two bins.
+
 **V0.3** · [Costed US parts list](docs/v0.3-cost.md) · [Camera mounts and updated hardware](hardware/v0.3/)
 
 ## WIP 02 parts and fasteners

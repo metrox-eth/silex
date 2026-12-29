@@ -1,6 +1,8 @@
 # SILEX · 3MF files
 
-**WIP 02 reference geometry.** [V0.3 hardware and known issues](../../v0.3/) describe the printed robot. Start with plate 00 on an unpowered robot. Keep the arm and both power systems disconnected during fitting.
+**[V0.4 plates 02, 05 and 06](../../v0.4/)**
+
+**WIP 02 reference geometry.** [V0.3 hardware](../../v0.3/) describe the printed robot. Start with plate 00 on an unpowered robot. Keep the arm and both power systems disconnected during fitting.
 
 [Print plan](../../../3DPrinting.md) · [Bill of materials](../../../BOM.md) · [Assembly](../../../Assembly.md)
 

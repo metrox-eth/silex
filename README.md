@@ -6,6 +6,14 @@ I pick up litter on my walks. I built [MOSS](https://github.com/metrox-eth/moss)
 
 <p><a href="https://github.com/metrox-eth/silex/releases/download/v0.3.0-workshop.1/SILEX-V03-Promotion.mp4"><img src="media/v0.3/silex.jpg" width="61%" alt="SILEX with the backpack basket, facing crumpled paper and two wrappers"></a> <a href="docs/first-basket.md"><img src="media/v0.3/first-basket.webp" width="36.6%" alt="Edited clip of the pickup, side transfer and release over the basket"></a></p>
 
+## V0.4 · Print files
+
+[Download the V0.4 upgrade](https://github.com/metrox-eth/silex/releases/download/v0.4.0-workshop.1/SILEX-V04.zip) · [Print and assemble](hardware/v0.4/) · [3D model](hardware/v0.4/SILEX-V04-Fit.glb)
+
+The deck now accepts the two side bins. The cover screws into four rounded blocks. The USB ports are clear and the front bridge has a cable exit on each side. If you built V0.3, only plates **02, 05 and 06** change.
+
+[![SILEX V0.4 deck, cover, arm support and two side bins](hardware/v0.4/baskets.png)](hardware/v0.4/)
+
 ## V0.3 · First paper in the basket
 
 On 29 December 2026, SILEX stepped diagonally towards a crumpled piece of paper, lay down and picked it up. The arm carried the paper around the left side of the dog, cleared the rim and let go. I checked the basket. The paper was inside.
@@ -17,14 +25,14 @@ This was one supervised workshop run. We resumed the arm twice in software while
 | Litter detection, close-range depth processing and the order of movements for a side drop. | The camera moves when the dog crouches. The arm has seven joints and a stock parallel gripper. We taught new poses and calibrated the jaws again. |
 | A Jetson Orin Nano Super shared between the two robots. | The Jetson talks directly to the Go2 over its hotspot. Dimensional’s [dimOS](https://github.com/dimensionalOS/dimos) provides the Go2 driver and the holonomic pose follower. |
 
-## Build notes
+## Building SILEX
 
 The arm sits above the front sensors, ahead of the shoulders, so it can reach the floor. Shaped pads and straps secure the backpack. No screws go into the Go2. A separate six-cell battery powers the add-ons.
 
 | I want to… | Start here |
 |---|---|
 | Print a camera mount | [RealSense D455f bracket](hardware/v0.3/depth/) · [ElRobot wrist camera mount](hardware/v0.3/wrist/) |
-| Inspect the current build | [V0.3 hardware and differences](hardware/v0.3/) · [US cost estimate](docs/v0.3-cost.md) · [Test record](docs/validation.md) |
+| Inspect the robot in the film | [V0.3 hardware](hardware/v0.3/) · [US cost estimate](docs/v0.3-cost.md) · [Test record](docs/validation.md) |
 | Understand the original saddle | [Show Robotics build guide](https://www.showrobotics.ai/silex/build/) · [3D assembly](https://www.showrobotics.ai/silex/build/#model) · [Fasteners](BOM.md) · [Assembly](Assembly.md) |
 | See the separate 3S2P pack | [Build record](hardware/power/) · [Wiring PDF](hardware/power/silex-3s2p-changfa.pdf) · [Interactive view](https://www.showrobotics.ai/silex/build/pack.html) |
 | Use an iPhone with a mainland-China Go2 Air | [Go2 Direct setup](Software.md) · [Scriptable source](software/go2-direct/) |

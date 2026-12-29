@@ -1,5 +1,9 @@
 # SILEX workshop log
 
+## V0.4 · 29 December 2026
+
+[Print plates 02, 05 and 06](hardware/v0.4/) for the side-bin mounts, screw-on cover, USB clearance and twin cable exits.
+
 ## V0.3 · Workshop prototype · 29 December 2026
 
 - SILEX picked up crumpled paper and deposited it in a temporary basket on its back. The [field report](docs/first-basket.md) records the two software resumes and the operator's confirmation.
