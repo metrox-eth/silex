@@ -3,12 +3,16 @@ import { createSilex } from '../silex.mjs';
 import { paddock, routes } from '../paddock.mjs';
 import profile from '../silex.json';
 import { cameraView } from './view.mjs';
+import { playback } from './motion.mjs';
 
 const $ = (id) => document.getElementById(id);
 const packs = [profile, { ...profile, ...profile.standardGo2 }];
 let pack = packs[0];
 let model = createSilex(pack);
 let view,
+  track,
+  shot = 'side',
+  previousShot = 'side',
   trip,
   farm,
   path,
@@ -16,17 +20,20 @@ let view,
   mode = 'ridge',
   wet = false,
   playing = false,
+  resumeOnChange = false,
   rate = 1,
   frame = 0;
 const fmt = (seconds) =>
-  Math.floor(seconds / 60)
+  Math.floor(Math.round(seconds) / 60)
     .toString()
     .padStart(2, '0') +
   ':' +
-  Math.floor(seconds % 60)
-    .toString()
-    .padStart(2, '0');
-const show = (key, str) => ($(key).textContent = str);
+  (Math.round(seconds) % 60).toString().padStart(2, '0');
+const show = (key, str) => {
+  const node = $(key);
+  if (node.textContent !== str) node.textContent = str;
+};
+const angleText = (deg) => (Math.abs(deg) < 0.05 ? 0 : deg).toFixed(1) + '°';
 const map = $('map'),
   ctx = map.getContext('2d');
 const land = document.createElement('canvas');
@@ -102,7 +109,7 @@ function point(step, f) {
   const { from: a, to: b } = step.segment;
   return { x: lerp(a.x, b.x, f), z: lerp(a.z, b.z, f) };
 }
-function drawMap(position) {
+function drawMap(position, forward) {
   ctx.drawImage(land, 0, 0);
   function route(pts, col, lw, dash) {
     ctx.beginPath();
@@ -135,8 +142,22 @@ function drawMap(position) {
   }
   dot(path[0], 9, '#202627', '#eefff2');
   dot({ x: 136, z: 40 }, 9, '#cedef4', '#213844');
-  dot(position, 22, '#e9ffe24a', '#ffffffa6');
-  dot(position, 11, !trip.complete && seconds === trip.seconds ? orange : lime, '#111a12');
+  ctx.save();
+  ctx.translate(...xy(position));
+  ctx.rotate(Math.atan2((forward.z * H) / 80, (forward.x * W) / 144));
+  ctx.fillStyle = '#111b16cf';
+  ctx.beginPath();
+  ctx.arc(0, 0, 23, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.beginPath();
+  ctx.moveTo(18, 0);
+  ctx.lineTo(-13, -12);
+  ctx.lineTo(-8, 0);
+  ctx.lineTo(-13, 12);
+  ctx.closePath();
+  ctx.fillStyle = !trip.complete && seconds === trip.seconds ? orange : lime;
+  ctx.fill();
+  ctx.restore();
 }
 function play(v) {
   cancelAnimationFrame(frame);
@@ -144,43 +165,38 @@ function play(v) {
   show('play', playing ? 'Ⅱ Pause' : '▶ Play');
 }
 function render() {
-  const step = trip.trace.find((k) => k.startS + k.seconds > seconds) ?? trip.trace.at(-1);
-  const prev = trip.trace[trip.trace.indexOf(step) - 1];
-  const f = step.seconds ? clamp((seconds - step.startS) / step.seconds) : 0;
-  const location = point(step, f * step.fraction);
-  const ended = seconds >= trip.seconds - 1e-8;
-  const water = lerp(prev?.remaining.waterL ?? Number($('tank').value), step.remaining.waterL, f);
-  const mist = step.segment.spray && !ended;
-  const metres = step.startM + step.distanceM * f;
-  const live = ended
-    ? 'Stopped'
-    : step.segment.leg < (path.length - 1) / 2
-      ? 'Outbound'
-      : 'Returning';
-  show('place', step.surface + (mist ? '  /  Water on' : ''));
-  show('phase', ended && trip.complete ? 'Home' : live);
-  show('pitch', step.pitchDeg.toFixed(1) + '°');
-  show('cross', step.crossDeg.toFixed(1) + '°');
+  const f = track.sample(seconds);
+  const { step, ended, mist, returning, turning, origin, forward } = f;
+  const phase = ended
+    ? trip.complete
+      ? 'Home'
+      : 'Stopped'
+    : turning
+      ? 'Turning'
+      : returning
+        ? 'Returning'
+        : mist
+          ? 'Spraying'
+          : 'Outbound';
+  show('place', step.surface);
+  show('phase', phase);
+  const charge = (100 * f.go2Wh) / pack.go2Wh;
+  show('currentCharge', charge.toFixed(1) + '%');
+  show('currentWater', f.water.toFixed(2) + ' L');
+  $('level').setAttribute('width', String(14 * clamp(charge / 100)));
+  show('pitch', angleText(step.pitchDeg));
+  show('cross', angleText(step.crossDeg));
   show('speed', (ended ? 0 : step.speedMps).toFixed(2) + ' m/s');
   show('draw', ended ? '—' : Math.round(step.go2W) + ' W');
   show('clock', fmt(seconds) + ' / ' + fmt(trip.seconds));
   $('time').value = Math.round((seconds / trip.seconds) * 10000) || 0;
-  drawMap(location);
-  view?.render({
-    metres,
-    water,
-    seconds,
-    mist,
-    ended,
-    pitch: step.pitchDeg,
-    roll: step.crossDeg,
-    surface: step.surface,
-  });
+  drawMap(origin, forward);
+  view?.render(track, f, shot);
 }
 function recompute(rebuild = false) {
-  const resume = playing;
+  const resume = playing || resumeOnChange;
   play(false);
-  const frac = trip?.seconds ? seconds / trip.seconds : 0.155;
+  const frac = trip?.seconds ? seconds / trip.seconds : 0.105;
   if (rebuild) {
     farm = paddock(wet);
     contours();
@@ -189,7 +205,16 @@ function recompute(rebuild = false) {
     pct = Number($('battery').value);
   path = routes[mode].map((pt) => (waterL > 0 ? pt : { ...pt, spray: false }));
   trip = model.run(farm.route(path), { waterL, go2Wh: (pack.go2Wh * pct) / 100 });
-  seconds = trip.complete ? trip.seconds * (frac === 1 ? 0.155 : frac) : trip.seconds;
+  track = playback(farm, trip, waterL);
+  seconds = trip.complete
+    ? trip.seconds * (frac >= 1 ? 0.105 : frac)
+    : resume
+      ? Math.max(0, trip.seconds - 5)
+      : trip.seconds;
+  for (const b of $('jumps').querySelectorAll('button')) {
+    const t = track.stages[b.dataset.stage];
+    b.disabled = t === null || t >= trip.seconds;
+  }
   show('charge', pct + '%');
   show('go2Label', 'Go2 · ' + pack.go2Wh + ' Wh');
   show('packName', pack.go2Battery + ' (' + pack.go2Ah + ' Ah, ' + pack.go2Wh + ' Wh)');
@@ -215,11 +240,11 @@ function recompute(rebuild = false) {
   );
   show('distance', Math.round(trip.distanceM) + ' m');
   show('drive', trip.used.go2Wh.toFixed(1) + ' Wh');
-  show('aux', trip.used.auxWh.toFixed(1) + ' Wh');
+  show('aux', trip.used.auxWh.toFixed(2) + ' Wh');
   show('left', trip.remaining.waterL.toFixed(2) + ' L');
   show('limit', trip.endurance ? Math.round(trip.endurance.seconds / 60) + ' min' : '—');
   render();
-  if (resume && !playing && trip.complete) togglePlayback();
+  if (resume && trip.seconds > 0) togglePlayback();
 }
 for (const key of ['route', 'weather', 'pack']) {
   const buttons = Array.from($(key).querySelectorAll('button'));
@@ -245,28 +270,63 @@ for (const key of ['route', 'weather', 'pack']) {
 }
 for (const id of ['tank', 'battery']) $(id).oninput = () => recompute();
 $('about').onclick = () => $('info').showModal();
-$('rate').onclick = () => {
-  rate = rate === 1 ? 8 : rate === 8 ? 32 : 1;
+function changeCamera(mode) {
+  shot = mode;
+  for (const b of $('angles').querySelectorAll('button'))
+    b.setAttribute('aria-pressed', String(shot === b.dataset.shot));
+  view?.reset();
+  render();
+}
+for (const button of $('angles').querySelectorAll('button')) {
+  button.onclick = () => changeCamera(button.dataset.shot);
+}
+function setRate(value) {
+  if (rate === 1 && value > 1) {
+    previousShot = shot;
+    changeCamera('aerial');
+  }
+  if (rate > 1 && value === 1 && shot === 'aerial') changeCamera(previousShot);
+  rate = value;
   show('rate', rate + '×');
-};
+}
+$('rate').onclick = () => setRate(rate === 1 ? 8 : rate === 8 ? 32 : 1);
+for (const b of $('jumps').querySelectorAll('button')) {
+  b.onclick = () => {
+    const stage = b.dataset.stage;
+    const t = track.stages[stage];
+    if (t === null) return;
+    play(false);
+    setRate(1);
+    const lead = { hill: -1, water: -0.45, turn: -1, home: 7 }[stage];
+    seconds = Math.max(0, Math.min(t + lead, trip.seconds - 1));
+    render();
+    togglePlayback();
+  };
+}
 $('time').oninput = () => {
+  resumeOnChange = false;
   play(false);
   seconds = (trip.seconds * Number($('time').value)) / 10000;
   render();
 };
 $('reset').onclick = () => {
+  resumeOnChange = false;
   play(false);
   seconds = 0;
   render();
 };
 function togglePlayback() {
   if (seconds >= trip.seconds - 1e-8) seconds = 0;
+  resumeOnChange = !playing;
   play(!playing);
   if (playing) {
     let then = performance.now();
     const move = (now) => {
       if (!playing) return;
-      seconds = Math.min(trip.seconds, seconds + rate * Math.min(0.25, (now - then) / 1000));
+      seconds = Math.min(
+        trip.seconds,
+        seconds + rate * Math.max(0, Math.min(0.1, (now - then) / 1000)),
+      );
       then = now;
       render();
       if (seconds >= trip.seconds) play(false);
@@ -277,11 +337,17 @@ function togglePlayback() {
 }
 $('play').onclick = togglePlayback;
 recompute(true);
-cameraView($('scene'))
+cameraView($('scene'), farm)
   .then((camera) => {
     view = camera;
     render();
-    if (!playing && seconds > 0 && seconds < trip.seconds && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) togglePlayback();
+    if (
+      !playing &&
+      seconds > 0 &&
+      seconds < trip.seconds &&
+      !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    )
+      togglePlayback();
   })
   .catch((err) => {
     $('fallback').hidden = false;

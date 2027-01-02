@@ -55,13 +55,13 @@
       justify-content: space-between;
     }
     header {
-      height: 72px;
+      height: 62px;
     }
     footer {
       gap: 16px;
       color: var(--muted);
       font-size: 12px;
-      padding: 14px 0 18px;
+      padding: 11px 0 14px;
     }
     h1 {
       font-size: 21px;
@@ -144,7 +144,7 @@
       background: linear-gradient(180deg, #10151477, transparent 20%, transparent 65%, #0b100efd);
     }
     .hud .strip {
-      padding: 17px 19px;
+      padding: 12px 17px;
     }
     .hud small,
     .hud time {
@@ -168,7 +168,7 @@
       display: flex;
       align-items: flex-end;
       gap: clamp(16px, 3vw, 56px);
-      padding: 23px 22px 18px;
+      padding: 23px 20px 13px;
     }
     .readings strong {
       letter-spacing: -0.035em;
@@ -192,6 +192,23 @@
       padding: 14px 17px;
       gap: 12px;
     }
+    .resources,
+    .resources > span {
+      display: flex;
+      align-items: center;
+    }
+    .resources {
+      gap: 15px;
+      font: 12px var(--mono);
+      color: #e1ebe5;
+    }
+    .resources > span {
+      gap: 6px;
+      white-space: nowrap;
+    }
+    .resources svg {
+      color: var(--lime);
+    }
     .maphead strong {
       font-size: 15px;
       font-weight: 560;
@@ -214,8 +231,8 @@
       vertical-align: 1px;
     }
     .scrub {
-      gap: 14px;
-      padding: 14px 0;
+      gap: 12px;
+      padding: 13px 0;
     }
     .scrub input {
       flex: 1;
@@ -273,7 +290,7 @@
     .controls {
       justify-content: space-between;
       gap: 16px;
-      padding: 15px 0;
+      padding: 13px 0;
       border-top: 1px solid var(--line);
     }
     .options {
@@ -315,7 +332,7 @@
     }
     .summary {
       background: var(--card);
-      padding: 18px 20px;
+      padding: 14px 18px;
       gap: 15px;
     }
     .summary > div {
@@ -380,6 +397,54 @@
       overflow-wrap: anywhere;
       font-size: 11px;
     }
+    header .tag {
+      margin-right: auto;
+      margin-left: 18px;
+    }
+    #angles {
+      background: #080e0e;
+      border: 1px solid var(--line);
+      padding: 3px;
+    }
+    #angles button {
+      color: #eff4eb;
+      font-size: 12px;
+      padding: 5px 12px;
+    }
+    #angles button[aria-pressed='true'] {
+      background: #35433d;
+      color: white;
+    }
+    #phase {
+      text-align: right;
+    }
+    .hud .strip > small {
+      flex: 1;
+    }
+    #jumps {
+      display: flex;
+      gap: 6px;
+      padding-left: 14px;
+      border-left: 1px solid var(--line);
+    }
+    #jumps button {
+      border: 1px solid #44534c;
+      border-radius: 7px;
+      padding: 6px 12px;
+      font-size: 12px;
+      color: #e6ede5;
+    }
+    #jumps button:hover:enabled {
+      color: var(--lime);
+      border-color: #a6b189;
+    }
+    #jumps button:disabled {
+      opacity: 0.35;
+      cursor: default;
+    }
+    .readings strong {
+      font-variant-numeric: tabular-nums;
+    }
     @media (min-width: 1550px) {
       .visual {
         min-height: 440px;
@@ -396,6 +461,13 @@
       }
     }
     @media (max-width: 1010px) {
+      #jumps {
+        padding-left: 8px;
+        gap: 4px;
+      }
+      #jumps button {
+        padding: 6px 8px;
+      }
       .summary {
         display: grid;
         grid-template-columns: 1.3fr 1fr 1fr;
@@ -410,11 +482,56 @@
       .legend {
         gap: 8px;
       }
-      .maphead small {
-        font-size: 10px;
+      .maphead {
+        padding: 12px;
+        gap: 6px;
+      }
+      .maphead strong {
+        font-size: 13px;
+      }
+      .resources {
+        font-size: 11px;
+        gap: 9px;
+      }
+      .resources > span {
+        gap: 4px;
       }
     }
     @media (max-width: 760px) {
+      main {
+        display: flex;
+        flex-direction: column;
+      }
+      .cols {
+        display: contents;
+      }
+      main > header {
+        order: -3;
+      }
+      .visual {
+        order: -2;
+      }
+      .scrub {
+        order: -1;
+        flex-wrap: wrap;
+      }
+      #jumps {
+        width: 100%;
+        border: none;
+        padding: 0;
+        gap: 7px;
+      }
+      #jumps button {
+        flex: 1;
+      }
+      #angles button {
+        font-size: 11px;
+        padding: 4px 8px;
+      }
+      .hud .strip > small {
+        font-size: 10px;
+        letter-spacing: 0.02em;
+      }
       header {
         height: 56px;
       }
@@ -427,11 +544,7 @@
         padding-left: 9px;
       }
       header .tag {
-        font-size: 10px;
-      }
-      .cols {
-        grid-template-columns: 1fr;
-        gap: 10px;
+        display: none;
       }
       .visual {
         min-height: 0;
@@ -498,6 +611,25 @@
         font-size: 11px;
       }
     }
+    @media (max-width: 420px) {
+      h1 span {
+        display: none;
+      }
+      #jumps button {
+        font-size: 11px;
+        padding: 6px;
+      }
+      .readings {
+        gap: 4px;
+        padding: 8px 10px;
+      }
+      .readings small {
+        font-size: 8px;
+      }
+      .readings strong {
+        font-size: 16px;
+      }
+    }
   </style>
   <main>
     <header>
@@ -515,19 +647,25 @@
         >SILEX<span>Farm simulation</span>
       </h1>
       <span class="tag">Mission 001</span>
+      <div class="seg" id="angles" role="group" aria-label="Camera">
+        <button data-shot="side" aria-pressed="true">Side</button>
+        <button data-shot="follow" aria-pressed="false">Follow</button>
+        <button data-shot="aerial" aria-pressed="false">Aerial</button>
+      </div>
     </header>
     <div class="cols">
       <div class="visual">
         <canvas
           id="scene"
-          aria-label="SILEX walking over a local patch of terrain. Drag to orbit."
+          aria-label="SILEX moving across the paddock. Drag to orbit. Scroll to zoom."
         ></canvas>
         <div id="fallback" hidden>
           3D preview needs WebGL 2. The route and battery model still work.
         </div>
         <div class="hud">
           <div class="strip">
-            <small id="place">Pasture</small><small id="phase">Outbound</small>
+            <small id="place">Pasture</small>
+            <small id="phase">Outbound</small>
           </div>
           <div class="readings">
             <div><small>Pitch</small><strong id="pitch">—</strong></div>
@@ -539,7 +677,48 @@
       </div>
       <section class="side">
         <div class="strip maphead">
-          <strong>Gate to trough &amp; back</strong><small>1 m relief · 8 m cells</small>
+          <strong>Gate to trough &amp; back</strong>
+          <div class="resources">
+            <span title="Go2 charge at this point">
+              <svg width="23" height="14" viewBox="0 0 23 14" fill="none" aria-label="Go2 charge">
+                <rect
+                  x="1"
+                  y="1"
+                  width="19"
+                  height="12"
+                  rx="2"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                />
+                <path d="M22 5v4" stroke="currentColor" stroke-width="2" />
+                <rect
+                  id="level"
+                  x="3.5"
+                  y="3.5"
+                  width="14"
+                  height="7"
+                  rx="0.7"
+                  fill="currentColor"
+                />
+              </svg>
+              <span id="currentCharge"></span>
+            </span>
+            <span title="Water at this point">
+              <svg
+                width="12"
+                height="16"
+                viewBox="0 0 12 16"
+                fill="none"
+                stroke="#8acfee"
+                stroke-width="1.6"
+                aria-label="Water remaining"
+              >
+                <path d="M6 1C4 4 1 7.3 1 10a5 5 0 0010 0C11 7.3 8 4 6 1Z" />
+                <path d="M4 10q0 2 2 2" />
+              </svg>
+              <span id="currentWater"></span>
+            </span>
+          </div>
         </div>
         <canvas
           id="map"
@@ -562,6 +741,10 @@
         id="clock"
         >00:00 / 00:00</time
       >
+      <div id="jumps" role="group" aria-label="Jump to a scene">
+        <button data-stage="hill">Climb</button><button data-stage="water">Water pass</button>
+        <button data-stage="turn">U-turn</button><button data-stage="home">Return</button>
+      </div>
     </div>
     <div class="controls">
       <div class="options">
@@ -604,7 +787,7 @@
         <small id="outcome">Round trip</small><strong id="result"></strong>
         <div id="detail"></div>
       </div>
-      <div><small>Travelled</small><strong id="distance"></strong></div>
+      <div><small>Trip length</small><strong id="distance"></strong></div>
       <div><small>Go2 used</small><strong id="drive"></strong></div>
       <div><small>Aux used</small><strong id="aux"></strong></div>
       <div><small>Water left</small><strong id="left"></strong></div>
@@ -622,14 +805,17 @@
     <h2>Mission 001</h2>
     <p>
       Both routes start at the same gate and visit the same trough. The last 16 m on the way out
-      include a fixed-flow water pass. Set the tank to zero for a dry run. The moving view shows
-      local grade and gait. The map shows the full route.
+      include a fixed-flow water pass. Set the tank to zero for a dry run. The map and the robot
+      follow the same terrain and clock. Heights come from a 1 m grid, with 8 × 8 m surface cells.
+      The numbers above the map show charge and water at the robot’s current position. Jump to a
+      scene to watch it at normal speed.
     </p>
     <p>
       Try <b>After rain</b> and compare the two routes. Then select <b>Dry</b> and <b>Ridge</b>, set
       the Go2 charge to 6% and switch between the 15 Ah and 8 Ah packs. The bottom row projects the
-      outcome of the trip. The picture shows the instant selected on the timeline. Drag the robot to
-      orbit, or press 1× to fast-forward.
+      outcome of the trip. The picture shows the instant selected on the timeline. Drag to orbit,
+      scroll to zoom, or double-click to reset the camera. Press 1× to fast-forward in the aerial
+      view.
     </p>
     <p>
       SILEX carries a 2 L concept tank, a NormaCore ElRobot cut down to four axes and a shortened
@@ -640,7 +826,8 @@
       The selected drive battery is the Unitree <b id="packName"></b>. The simulation starts with
       the long-endurance pack. Both configurations use a 15 kg base, a 4.5 kg estimated dry payload
       and an assumed 108 Wh accessory pack. The model excludes thermal shutdown, uneven footing
-      below grid scale and turn dynamics. It sends no commands.
+      below grid scale and turn dynamics. Feet follow the terrain using inverse kinematics. It sends
+      no commands.
     </p>
     <p>
       <a href="https://github.com/metrox-eth/silex/tree/main/sim" target="_blank" rel="noopener"

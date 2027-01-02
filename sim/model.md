@@ -43,6 +43,14 @@ While spraying water the flow is fixed. Water used equals `flowLMin × seconds /
 
 On a completed job, `endurance.seconds` projects the time from the starting charge at each pack's mean load. The first depleted battery sets the result. This assumes repeated work at the same mean load, with water replenished. A stopped or empty trace has no endurance forecast. No energy is recovered downhill.
 
+## What moves in the demo
+
+The [sample routes](paddock.mjs) round the intermediate corners and include a semicircle near the trough. The centre of the robot follows that trace. The curve has a radius of 0.8 m and a requested speed of 0.55 m/s. Its length, gradient and travel time count towards energy. There is no extra term for yaw torque. Water flow stops before the turn.
+
+The replay estimates the body orientation from nearby heights and the direction of travel. Each foot targets the ground at the middle of its next stance. The leg solver uses the joint offsets from the GLB and keeps that target fixed during contact. Swing height and body motion are artistic approximations. The leg poses do not feed back into battery estimates.
+
+The preview uses a generated 144 × 80 m elevation grid with 1 m intervals and 8 × 8 m surface cells. The map, 3D view and energy model share one simulated clock. Fences, trees, the gate and the trough are scenery. The rain switch changes the centre strip, leaving the contour track usable.
+
 ## Evidence and assumptions
 
 | Input | Default | Basis |

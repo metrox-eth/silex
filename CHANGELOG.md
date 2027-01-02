@@ -7,6 +7,12 @@ for hills, cross slopes and changing ground. The demo uses synthetic terrain.
 The default Go2 pack is the 15 Ah BT2-06. The 8 Ah BT2-05 is available for
 comparison. The coefficients are provisional. The robot software is unchanged.
 
+Fixed a scene-name collision that froze the legs and water level in the first
+build. The updated demo places the feet on the terrain, sweeps the wand during
+the water pass and follows a curved return at the trough. The map and energy
+budget include the turn. Both the standalone GLB and the offline ZIP have been
+updated in place.
+
 ## Jetson software · 29 December 2026
 
 [Workshop source](software/jetson/) for the Fantech, dimOS, eight servos, perception and audio. The [planning example](software/jetson/planning/) reconstructs the V0.3 grasp and basket transfer.

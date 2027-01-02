@@ -2,31 +2,54 @@
 // Synthetic hill, not surveyed land. The same round trips run in both weathers.
 import { field } from './terrain.mjs';
 
+// Round the corners of the example polyline before evaluating its cost.
+// Both the top-down trace and the 3D replay use these exact same points.
+function roundCorners(points) {
+  const out = [points[0]];
+  for (let i = 1; i < points.length - 1; i++) {
+    const p = points[i];
+    const trim = (q) => {
+      const f = Math.min(0.37, 2.4 / Math.hypot(q.x - p.x, q.z - p.z));
+      return { x: p.x + (q.x - p.x) * f, z: p.z + (q.z - p.z) * f };
+    };
+    const a = trim(points[i - 1]),
+      b = trim(points[i + 1]);
+    for (let j = 0; j <= 12; j++) {
+      const t = j / 12,
+        u = 1 - t;
+      const blend = (k) => a[k] * u * u + 2 * p[k] * t * u + b[k] * t * t;
+      out.push({ x: blend('x'), z: blend('z') });
+    }
+  }
+  return [...out, points.at(-1)];
+}
+
+function tripToTrough(via) {
+  const gate = { x: 8, z: 40 };
+  const approach = roundCorners([gate, ...via, { x: 120, z: 40 }]);
+  const turn = Array.from({ length: 25 }, (_, i) => {
+    const theta = (i * Math.PI) / 24;
+    return { x: 136 + 0.8 * Math.sin(theta), z: 40 + 0.8 * (1 - Math.cos(theta)), speedMps: 0.55 };
+  });
+  const back = roundCorners([{ x: 120, z: 41.6 }, ...via.slice().reverse(), gate]);
+  return [
+    ...approach.slice(0, -1),
+    { x: 120, z: 40, spray: true, speedMps: 0.5 },
+    ...turn.slice(0, -1),
+    { x: 136, z: 41.6 },
+    ...back,
+  ];
+}
+
 export const routes = {
-  ridge: [
-    { x: 8, z: 40 },
-    { x: 72, z: 40 },
-    { x: 120, z: 40, spray: true, speedMps: 0.5 },
-    { x: 136, z: 40 },
-    { x: 120, z: 40 },
-    { x: 72, z: 40 },
-    { x: 8, z: 40 },
-  ],
-  contour: [
-    { x: 8, z: 40 },
+  ridge: tripToTrough([{ x: 72, z: 40 }]),
+  contour: tripToTrough([
     { x: 32, z: 20 },
     { x: 56, z: 12 },
     { x: 88, z: 12 },
     { x: 104, z: 20 },
-    { x: 120, z: 40, spray: true, speedMps: 0.5 },
-    { x: 136, z: 40 },
-    { x: 120, z: 40 },
-    { x: 104, z: 20 },
-    { x: 88, z: 12 },
-    { x: 56, z: 12 },
-    { x: 32, z: 20 },
-    { x: 8, z: 40 },
-  ],
+    { x: 117, z: 40 },
+  ]),
 };
 
 export function paddock(wet = false) {

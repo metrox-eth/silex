@@ -36,6 +36,6 @@ from Unitree's meshes and joint frames in MuJoCo Menagerie (licenses/unitree.txt
 The arm uses modified, simplified NormaCore ElRobot follower visuals through
 joint four (licenses/normacore.txt). These components are included for simulation
 and are separate from the print set. The SILEX backpack, tank and tool designs
-remain under LICENSE-HARDWARE. The reference render is CC BY 4.0.
+remain under LICENSE-HARDWARE. The reference render and preview animation are CC BY 4.0.
 The offline demo bundles Three.js r170 with GLTFLoader and RoomEnvironment
 (licenses/three.txt). It includes these notices and the licence texts.

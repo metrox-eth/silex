@@ -4,249 +4,259 @@ import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import model from '../silex.glb';
 import { bindSilex } from './rig.mjs';
+import { fitToGround } from './motion.mjs';
+import { landscape } from './land.mjs';
 
 const vec = (...p) => new T.Vector3(...p);
-const lamp = (c, n) => new T.DirectionalLight(c, n);
-const material = (color, opts = {}) => new T.MeshStandardMaterial({ color, ...opts });
-const mesh = (geometry, mat, parent) => {
-  const object = new T.Mesh(geometry, mat);
-  parent.add(object);
-  return object;
-};
-function randomSequence() {
-  let n = 52;
-  return () => {
-    n = (Math.imul(1664525, n) + 1013904223) >>> 0;
-    return n / 4294967296;
-  };
-}
-function cover() {
-  const random = randomSequence();
-  const tile = new T.Group();
-  const base = new T.PlaneGeometry(6, 16, 74, 102).rotateX(-Math.PI / 2);
-  const colors = [];
-  const pos = base.attributes.position;
-  for (let i = 0; i < pos.count; i++) {
-    const x = pos.getX(i),
-      z = pos.getZ(i);
-    const shade = 0.76 + 0.12 * Math.cos(x * 3.14 + Math.sin(z * 1.3)) + 0.14 * random();
-    const v = new T.Color(0x84954c).multiplyScalar(shade);
-    colors.push(v.r, v.g, v.b);
-  }
-  base.setAttribute('color', new T.Float32BufferAttribute(colors, 3));
-  const sod = material(0xffffff, { vertexColors: true });
-  const floor = mesh(base, sod, tile);
-  floor.receiveShadow = true;
-  const stems = [],
-    palette = [];
-  const grass = material(0xffffff, { vertexColors: true, side: T.DoubleSide });
-  for (let j = 0; j < 14500; j++) {
-    const x = (random() - 0.5) * 6,
-      z = (random() - 0.5) * 5.5;
-    const h = (0.016 + random() ** 2 * 0.062) * (Math.abs(z) < 0.27 ? 0.52 : 1);
-    const green = new T.Color().setHSL(
-      0.16 + random() * 0.07,
-      0.32 + random() * 0.27,
-      0.36 + random() * 0.21,
-    );
-    for (let n = 0; n < 2; n++) {
-      const t = random() * Math.PI * 2;
-      const dx = 0.004 * Math.sin(t),
-        dz = 0.004 * Math.cos(t);
-      stems.push(x - dx, 0, z - dz, x + dx, 0, z + dz, x + dx * 2 + 0.008, h, z + dz * 2);
-      for (const v of [0.53, 0.63, 1.25]) palette.push(green.r * v, green.g * v, green.b * v);
-    }
-  }
-  const blades = new T.BufferGeometry();
-  blades.setAttribute('position', new T.Float32BufferAttribute(stems, 3));
-  blades.setAttribute('color', new T.Float32BufferAttribute(palette, 3));
-  blades.computeVertexNormals();
-  const leaves = mesh(blades, grass, tile);
-  leaves.receiveShadow = true;
-  const post = material(0x766450),
-    wire = material(0x625849);
-  for (const x of [-2.25, -0.25, 1.75]) {
-    const p = mesh(new T.BoxGeometry(0.064, 0.86, 0.064), post, tile);
-    p.position.set(x, 0.43, -2.15);
-  }
-  for (const y of [0.25, 0.53, 0.79]) {
-    const c = mesh(new T.BoxGeometry(6, 0.005, 0.005), wire, tile);
-    c.position.set(0, y, -2.15);
-  }
-  return { tile, sod, grass };
-}
+const clamp = T.MathUtils.clamp;
+const vertical = vec(0, 1, 0);
+const tau = Math.PI * 2;
 
-function landscape(scene) {
-  const sky = new T.ShaderMaterial({
-    side: T.BackSide,
-    depthWrite: false,
-    vertexShader:
-      'varying vec3 v;void main(){v=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
-    fragmentShader: `varying vec3 v;void main(){
-      float h=smoothstep(-.09,.28,normalize(v).y);
-      gl_FragColor=vec4(mix(vec3(.94,.86,.66),vec3(.16,.46,.72),h),1.);
-      #include <colorspace_fragment>
-    }`,
-  });
-  mesh(new T.SphereGeometry(72, 48, 24), sky, scene);
-  for (let k = 0; k < 3; k++) {
-    const pts = [],
-      indices = [],
-      r = 8 + k * 5.5;
-    for (let i = 0; i <= 180; i++) {
-      const a = (Math.PI * i) / 90;
-      const y =
-        0.35 +
-        k * 0.65 +
-        Math.sin(4 * a + 2 * k) * 0.57 +
-        0.28 * Math.cos(9 * a + 8 * k) +
-        Math.sin(20 * a) * 0.07;
-      const x = r * Math.cos(a),
-        z = r * Math.sin(a);
-      pts.push(x, y, z, x, -9, z);
-      const j = i * 2;
-      if (i) indices.push(j - 2, j - 1, j, j, j - 1, j + 1);
-    }
-    const g = new T.BufferGeometry();
-    g.setAttribute('position', new T.Float32BufferAttribute(pts, 3));
-    g.setIndex(indices);
-    mesh(
-      g,
-      new T.MeshBasicMaterial({ side: T.DoubleSide, color: [0x657d53, 0x516952, 0x456168][k] }),
-      scene,
-    );
-  }
-  const random = randomSequence(),
-    count = 96;
-  const pines = new T.InstancedMesh(new T.ConeGeometry(1, 1, 7), material(0xffffff), count);
-  const trunks = new T.InstancedMesh(
-    new T.CylinderGeometry(0.025, 0.04, 1, 6),
-    material(0x514a30),
-    count,
-  );
-  const local = new T.Object3D();
-  for (let i = 0; i < count; i++) {
-    const a = Math.floor(i / 12) * 0.8 + random() * 0.31;
-    const x = 8 * Math.cos(a),
-      z = 8 * Math.sin(a),
-      h = 0.52 + random() * 0.94;
-    const ground = 0.35 + Math.sin(4 * a) * 0.57 + 0.28 * Math.cos(9 * a) + Math.sin(20 * a) * 0.07;
-    local.position.set(x, ground, z);
-    local.scale.set(1, 0.8, 1);
-    local.updateMatrix();
-    trunks.setMatrixAt(i, local.matrix);
-    local.scale.set(0.16 * h, h, 0.16 * h);
-    local.position.y += h * 0.4 + 0.18;
-    local.updateMatrix();
-    pines.setMatrixAt(i, local.matrix);
-    pines.setColorAt(i, new T.Color().setHSL(0.24 + random() * 0.1, 0.26, 0.12 + random() * 0.12));
-  }
-  scene.add(pines, trunks);
-}
-
-export async function cameraView(canvas) {
-  const renderer = new T.WebGLRenderer({ canvas, antialias: true, alpha: false });
-  renderer.setPixelRatio(Math.min(1.65, window.devicePixelRatio || 1));
-  renderer.shadowMap.enabled = true;
-  renderer.shadowMap.type = T.PCFSoftShadowMap;
-  const scene = new T.Scene();
-  scene.background = new T.Color(0xb7c9c4);
-  scene.fog = new T.FogExp2(0xe5e5ce, 0.058);
-  const camera = new T.PerspectiveCamera(32, 1, 0.028, 94);
-  landscape(scene);
+function sunlight(scene, renderer) {
   const environment = new RoomEnvironment(),
     pmrem = new T.PMREMGenerator(renderer);
   scene.environment = pmrem.fromScene(environment, 0.04, 0.1, 100).texture;
   scene.environmentIntensity = 0.31;
   environment.dispose();
   pmrem.dispose();
-  scene.add(new T.HemisphereLight(0xfff8ea, 0xbac19f, 1.0));
-  const key = lamp(0xffedcf, 2.18);
-  key.position.set(-2.4, 3.6, 1.6);
+  scene.add(new T.HemisphereLight(0xfff8ed, 0xbdc9a9, 1.06));
+  const key = new T.DirectionalLight(0xffefd0, 1.91);
   key.castShadow = true;
   Object.assign(key.shadow.camera, {
-    left: -1.32,
-    right: 1.32,
-    top: 1.32,
-    bottom: -1.32,
-    near: 0.2,
-    far: 9,
+    left: -1.35,
+    right: 1.35,
+    top: 1.35,
+    bottom: -1.35,
+    near: 2,
+    far: 13,
   });
   key.shadow.mapSize.set(1024, 1024);
   key.shadow.normalBias = 0.002;
-  key.shadow.bias = -0.00022;
-  scene.add(key);
-  const rim = lamp(0xeaf9ff, 1.12);
-  rim.position.set(1.2, 1.3, -1.6);
-  scene.add(rim);
-  const terrain = new T.Group();
-  scene.add(terrain);
-  const { tile, grass, sod } = cover();
-  const ground = [tile.clone(), tile, tile.clone()];
-  terrain.add(...ground);
-  const rig = await new GLTFLoader().parseAsync(model.buffer, '');
-  terrain.add(rig.scene);
-  rig.scene.traverse((n) => {
-    if (!n.isMesh) return;
-    n.castShadow = !n.material.transparent;
-    n.receiveShadow = !n.material.transparent;
-    if (n.material.transparent) n.material.depthWrite = false;
-  });
-  const { nozzle, pose } = bindSilex(rig);
-  const drops = new T.BufferGeometry(),
-    positions = new Float32Array(420 * 3);
-  drops.setAttribute('position', new T.BufferAttribute(positions, 3));
-  const axis = vec(...nozzle.userData.direction);
+  key.shadow.bias = -0.00019;
+  key.shadow.camera.updateProjectionMatrix();
+  const rim = new T.DirectionalLight(0xe3f3ff, 0.81);
+  rim.position.set(1.3, 1.2, -1.6);
+  const offset = vec(-4.2, 5.2, 3);
+  scene.add(key, key.target, rim);
+  return (origin) => {
+    key.target.position.copy(origin);
+    key.position.copy(origin).add(offset);
+  };
+}
+
+// Soft contact shadows stay beneath the individual feet, even through a turn.
+function softSpot() {
+  const w = 64,
+    pixels = new Uint8Array(4 * w * w);
+  for (let i = 0; i < w * w; i++) {
+    const xx = (((i % w) + 0.5) / w) * 2 - 1,
+      yy = ((Math.floor(i / w) + 0.5) / w) * 2 - 1;
+    pixels[4 * i] = pixels[4 * i + 1] = pixels[4 * i + 2] = 255;
+    pixels[4 * i + 3] = Math.round(255 * Math.max(0, 1 - xx * xx - yy * yy) ** 2);
+  }
+  const map = new T.DataTexture(pixels, w, w);
+  map.magFilter = map.minFilter = T.LinearFilter;
+  map.needsUpdate = true;
+  return map;
+}
+function groundShadows(scene, map) {
+  const plane = new T.PlaneGeometry(1, 1).rotateX(-Math.PI / 2);
+  const shade = (width, depth) => {
+    const mesh = new T.Mesh(
+      plane,
+      new T.MeshBasicMaterial({
+        map,
+        color: 0x1b2517,
+        transparent: true,
+        depthWrite: false,
+        polygonOffset: true,
+        polygonOffsetFactor: -1,
+        polygonOffsetUnits: -1,
+      }),
+    );
+    mesh.scale.set(width, 1, depth);
+    scene.add(mesh);
+    return mesh;
+  };
+  const shadows = Array.from({ length: 4 }, () => shade(0.134, 0.105));
+  const body = shade(0.88, 0.48);
+  const p = vec(),
+    n = vec();
+  return (play, f, legs) => {
+    body.position.copy(f.origin);
+    body.position.y += 0.006;
+    body.quaternion.copy(f.rotation);
+    body.material.opacity = 0.27;
+    legs.forEach((leg, i) => {
+      leg.foot.getWorldPosition(p);
+      const { y, dx, dz } = play.farm.sample(p.x, p.z);
+      const s = shadows[i];
+      s.position.set(p.x, y + 0.004, p.z);
+      s.quaternion.setFromUnitVectors(vertical, n.set(-dx, 1, -dz).normalize());
+      s.material.opacity = clamp(0.88 - 10 * (p.y - y), 0.05, 0.65);
+    });
+  };
+}
+
+function atomiser(scene, rig, sprite) {
+  const { nozzle } = rig;
+  const points = new T.BufferGeometry();
+  const pos = new T.BufferAttribute(new Float32Array(3 * 1750), 3);
+  points.setAttribute('position', pos);
   const mist = new T.Points(
-    drops,
+    points,
     new T.PointsMaterial({
-      color: 0xf0fffb,
-      size: 0.012,
-      opacity: 0.24,
+      map: sprite,
+      color: 0xe3faff,
+      size: 0.021,
+      opacity: 0.28,
       transparent: true,
       depthWrite: false,
     }),
   );
-  nozzle.add(mist);
   mist.frustumCulled = false;
-  let angle = 0.59,
+  scene.add(mist);
+  const origin = vec(),
+    direction = vec(),
+    rotation = new T.Quaternion();
+  const axis = vec(...nozzle.userData.direction).normalize();
+  const side = vec(),
+    other = vec(),
+    p = vec();
+  let seed = 32458;
+  const random = () => {
+    seed = (Math.imul(1664525, seed) + 1013904223) >>> 0;
+    return seed / 4294967296;
+  };
+  const pattern = Array.from({ length: pos.count }, () => {
+    const radius = Math.sqrt(random()),
+      angle = random() * tau;
+    return {
+      phase: random(),
+      hz: 3.7 + random() * 1.98,
+      u: radius * Math.cos(angle),
+      v: radius * Math.sin(angle),
+    };
+  });
+  return (play, f) => {
+    mist.visible = f.mist;
+    if (!mist.visible) return;
+    nozzle.getWorldPosition(origin);
+    nozzle.getWorldQuaternion(rotation);
+    direction.copy(axis).applyQuaternion(rotation).normalize();
+    side.set(0, 0, 1).applyQuaternion(rotation).cross(direction).normalize();
+    other.crossVectors(direction, side);
+    const floor = play.height(origin.x, origin.z);
+    const run = (origin.y - floor) / Math.max(0.36, -direction.y);
+    let count = 0;
+    for (const drop of pattern) {
+      const t = (drop.phase + f.seconds * drop.hz) % 1;
+      const r = (0.002 + 0.37 * t ** 1.14) * run;
+      p.copy(origin)
+        .addScaledVector(direction, t * run)
+        .addScaledVector(side, drop.u * r)
+        .addScaledVector(other, drop.v * r);
+      p.y -= 0.035 * t * t;
+      p.addScaledVector(f.forward, -0.022 * t * t);
+      if (p.y < floor + 0.002) continue;
+      pos.setXYZ(count++, p.x, p.y, p.z);
+    }
+    points.setDrawRange(0, count);
+    pos.needsUpdate = true;
+  };
+}
+
+// The overhead shot uses the evaluated trace, including partial stops.
+function routeView(scene) {
+  const line = new T.Line(
+    new T.BufferGeometry(),
+    new T.LineBasicMaterial({ color: 0xd6ff59, transparent: true, opacity: 0.88 }),
+  );
+  const marker = new T.Mesh(
+    new T.RingGeometry(0.83, 0.891, 64).rotateX(-Math.PI / 2),
+    new T.MeshBasicMaterial({ color: 0xe6ff76, side: T.DoubleSide }),
+  );
+  scene.add(line, marker);
+  let route;
+  return (play, f, visible) => {
+    line.visible = marker.visible = visible;
+    if (!visible) return;
+    if (route !== play) {
+      route = play;
+      const pts = play.trip.trace.map(({ segment }) => {
+        const { x, z } = segment.from;
+        return vec(x, play.height(x, z) + 0.035, z);
+      });
+      pts.push(play.bodyFrame(play.trip.distanceM).origin.addScaledVector(vertical, 0.035));
+      line.geometry.dispose();
+      line.geometry = new T.BufferGeometry().setFromPoints(pts);
+    }
+    marker.position.copy(f.origin).addScaledVector(vertical, 0.038);
+    marker.quaternion.copy(f.rotation);
+  };
+}
+
+export async function cameraView(canvas, initialFarm, { pixelRatio } = {}) {
+  const renderer = new T.WebGLRenderer({ canvas, antialias: true, alpha: false });
+  renderer.toneMapping = T.NeutralToneMapping;
+  renderer.toneMappingExposure = 0.95;
+  renderer.setPixelRatio(pixelRatio ?? Math.min(1.5, window.devicePixelRatio || 1));
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = T.PCFSoftShadowMap;
+  const scene = new T.Scene();
+  scene.background = new T.Color(0xb7c9c4);
+  scene.fog = new T.FogExp2(0xe5e5ce, 0.0104);
+  const camera = new T.PerspectiveCamera(31, 1, 0.028, 400);
+  const light = sunlight(scene, renderer);
+  const land = landscape(scene, initialFarm);
+  const gltf = await new GLTFLoader().parseAsync(model.buffer, '');
+  scene.add(gltf.scene);
+  const rig = bindSilex(gltf);
+  rig.root.traverse((n) => {
+    if (!n.isMesh) return;
+    n.castShadow = n.receiveShadow = !n.material.transparent;
+    if (n.material.transparent) {
+      n.material.depthWrite = false;
+      n.renderOrder = n.name === 'Water' ? 1 : 2;
+    }
+  });
+  const place = fitToGround(rig);
+  const sprite = softSpot(),
+    shade = groundShadows(scene, sprite);
+  const spray = atomiser(scene, rig, sprite),
+    projection = routeView(scene);
+  const focus = vec();
+  let orbit = 0,
+    elevation = 0,
+    zoom = 1,
     drag,
     last;
   const frame = () => {
     if (!last) return;
-    const { metres, seconds, pitch, roll, surface, ended } = last;
-    const dx = Math.tan(pitch * T.MathUtils.DEG2RAD),
-      dz = Math.tan(roll * T.MathUtils.DEG2RAD);
-    const forward = vec(1, dx, 0).normalize(),
-      up = vec(-dx, 1, -dz).normalize();
-    terrain.quaternion.setFromRotationMatrix(
-      new T.Matrix4().makeBasis(forward, up, vec().crossVectors(forward, up)),
+    const { play, f, mode } = last;
+    const legs = place(play, f);
+    const aerial = mode === 'aerial';
+    const follow = mode === 'follow';
+    const direction = follow ? Math.atan2(-f.forward.x, -f.forward.z) - 0.38 : 0.37;
+    const angle = (aerial ? 0 : direction) + orbit;
+    const distance = zoom * (aerial ? 7.5 : follow ? 2.63 : Math.max(2.15, 2.31 / camera.aspect));
+    focus
+      .set(follow ? 0.158 : 0.057, aerial ? 0 : 0.263, 0)
+      .applyQuaternion(f.rotation)
+      .add(f.origin);
+    camera.position.set(Math.sin(angle) * distance, 0, Math.cos(angle) * distance).add(focus);
+    const ground = play.farm.sample(camera.position.x, camera.position.z)?.y ?? f.origin.y;
+    const rise = aerial ? 1.63 : follow ? 0.27 : 0.109;
+    camera.position.y = Math.max(
+      ground + 0.14,
+      focus.y + distance * (rise + elevation) + (ground - f.origin.y) * (aerial ? 0 : 0.7),
     );
-    pose(metres, last.water, ended);
-    mist.visible = last.mist;
-    if (mist.visible) {
-      for (let i = 0; i < positions.length; i += 3) {
-        const d = ((i * 0.618 + seconds * 3) % 1) * 0.385;
-        const r = Math.sqrt((i * 0.401) % 1) * d * 0.31;
-        positions[i] = axis.x * d + r * Math.sin(i);
-        positions[i + 1] = axis.y * d - 0.24 * d * d;
-        positions[i + 2] = axis.z * d + r * Math.cos(i);
-      }
-      drops.attributes.position.needsUpdate = true;
-    }
-    for (let i = 0; i < 3; i++) {
-      ground[i].position.x = (i - 1) * 6 - (((metres + 3) % 6) - 3);
-      ground[i].children[1].visible = surface !== 'track';
-    }
-    grass.color.set(surface === 'wet' ? 0x95bec7 : 0xffffff);
-    sod.color.set(surface === 'track' ? 0xffc296 : surface === 'wet' ? 0x94bbbf : 0xffffff);
-    const range = Math.max(1.99, 2.2 / camera.aspect);
-    const focus = vec(0.083, 0.296, 0).applyQuaternion(terrain.quaternion);
-    const eye = vec(Math.sin(angle) * range, 0.19, Math.cos(angle) * range);
-    camera.position
-      .copy(focus)
-      .add(eye.lerp(eye.clone().applyQuaternion(terrain.quaternion), 0.63));
     camera.lookAt(focus);
+    light(f.origin);
+    land(play.farm, f.origin, camera.position, !aerial);
+    shade(play, f, legs);
+    spray(play, f);
+    projection(play, f, aerial);
     renderer.render(scene, camera);
   };
   const resize = () => {
@@ -258,24 +268,44 @@ export async function cameraView(canvas) {
     camera.updateProjectionMatrix();
     frame();
   };
+  const reset = () => {
+    orbit = elevation = 0;
+    zoom = 1;
+  };
   canvas.onpointerdown = (e) => {
-    drag = [e.clientX, angle];
+    drag = { x: e.clientX, y: e.clientY, orbit, elevation };
     canvas.setPointerCapture(e.pointerId);
   };
   canvas.onpointermove = (e) => {
-    if (drag) {
-      angle = drag[1] - (e.clientX - drag[0]) * 0.009;
-      frame();
-    }
+    if (!drag) return;
+    orbit = drag.orbit - (e.clientX - drag.x) * 0.009;
+    elevation = clamp(drag.elevation + (e.clientY - drag.y) * 0.004, -0.11, 1.3);
+    frame();
   };
   canvas.onlostpointercapture = () => {
     drag = null;
   };
+  canvas.ondblclick = () => {
+    reset();
+    frame();
+  };
+  canvas.addEventListener(
+    'wheel',
+    (e) => {
+      if (e.ctrlKey || e.metaKey) return;
+      e.preventDefault();
+      zoom = clamp(zoom * Math.exp(e.deltaY * 0.0015), 0.68, 2.9);
+      frame();
+    },
+    { passive: false },
+  );
   new ResizeObserver(resize).observe(canvas);
   resize();
   return {
-    render(pose) {
-      last = pose;
+    reset,
+    render(play, f, mode = 'side') {
+      if (last && last.mode !== mode) reset();
+      last = { play, f, mode };
       frame();
     },
   };

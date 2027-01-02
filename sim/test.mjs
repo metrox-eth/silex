@@ -53,9 +53,9 @@ test('6% charge covers the dry ridge round trip only on the long-endurance pack'
   const longRun = atSixPercent(s);
   const shortRun = atSixPercent(standard);
   assert.ok(longRun.complete);
-  near(longRun.remaining.go2Wh, 5.03, 0.01);
+  near(longRun.remaining.go2Wh, 4.84, 0.01);
   assert.equal(shortRun.reason, 'go2');
-  assert.ok(shortRun.trace.at(-1).segment.leg >= 3);
+  assert.ok(shortRun.trace.at(-1).segment.leg >= (routes.ridge.length - 1) / 2);
 });
 
 test('one hour standing draws both packs independently, no water', () => {
@@ -206,7 +206,7 @@ test('a route can reach the target and still run out of charge on the way back',
   const f = paddock(),
     r = s.run(f.route(routes.ridge), { go2Wh: 15 });
   assert.equal(r.reason, 'go2');
-  assert.ok(r.trace.at(-1).segment.leg >= 3);
+  assert.ok(r.trace.at(-1).segment.leg >= (routes.ridge.length - 1) / 2);
   assert.equal(s.run(f.route(routes.ridge)).complete, true);
   assert.equal(s.run(paddock(true).route(routes.ridge)).reason, 'slope');
   assert.equal(s.run(paddock(true).route(routes.contour)).complete, true);

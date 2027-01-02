@@ -1,29 +1,29 @@
 # SILEX on the farm
 
-Can SILEX get over the ridge and back to the gate on one charge?
+[**Download the animated robot (.glb)**](https://github.com/metrox-eth/silex/raw/refs/heads/main/sim/silex.glb) · [**Run the offline demo (.zip)**](https://github.com/metrox-eth/silex/raw/refs/heads/main/sim/SILEX-Farm.zip) · [Parameters](silex.json) · [Code example](example.mjs)
 
-[**Download the offline demo**](https://github.com/metrox-eth/silex/raw/refs/heads/main/sim/SILEX-Farm.zip) · [**Animated GLB**](https://github.com/metrox-eth/silex/raw/refs/heads/main/sim/silex.glb) · [Parameters](silex.json) · [Example](example.mjs)
+[![SILEX climbing, spraying water and turning back in the Mission 001 simulator](walk.webp)](https://github.com/metrox-eth/silex/raw/refs/heads/main/sim/SILEX-Farm.zip)
 
-Unzip and open `SILEX-Farm.html` in a browser. The default is Unitree’s **15 Ah long-endurance battery (BT2-06, 432 Wh)**. Drag the robot to orbit or use the timeline to jump ahead. The 3D view uses WebGL 2. Everything runs locally.
+Can SILEX get over a ridge and back on one charge? With two litres of water, **the longer route uses about 7% less drive energy** on this synthetic hill. Try changing the pack, route or ground conditions.
 
-**Walk animation update.** If the scenery moves while the legs stay still, download the ZIP again. The current version starts walking automatically unless your device requests reduced motion.
+Unzip and open `SILEX-Farm.html` in a WebGL 2 browser. No server or sign-in needed. The demo starts walking unless the device requests reduced motion. If you downloaded the first build with frozen legs, replace it with the ZIP above.
 
-Try **Dry → Ridge** at 6% charge. SILEX gets back to the gate with about 5 Wh left. Switch to **8 Ah** at the same percentage and the battery runs out on the way home. Reset the charge to 100%, choose **After rain** and compare the two routes.
-
-[![Mission 001 design render showing the two-litre tank, four-axis arm and short lance on SILEX](field.png)](https://github.com/metrox-eth/silex/raw/refs/heads/main/sim/SILEX-Farm.zip)
+- **Climb**, **Water pass**, **U-turn** and **Return** jump directly to the action at normal speed. Unreachable scenes are disabled. Set the starting water to zero for a dry run.
+- Switch between **Side**, **Follow** and **Aerial**. Drag to orbit, scroll to zoom and double-click to reset. Press **1×** to cycle through 8× and 32× in the wide view. The timeline also works while paused. The map shows charge and water at the current position. The bottom row forecasts the whole trip.
+- Try **Dry → Ridge** at 6% charge. The default Unitree **15 Ah long-endurance pack** (BT2-06, 432 Wh) gets back with about 4.8 Wh left. Pick **8 Ah** at the same percentage and the battery runs out on the way home. Reset to 100%, then try **After rain** on both routes.
 
 [David Booth](https://x.com/davidbooth/status/2139073227708321992) suggested adding SILEX to [his farm simulator](https://x.com/davidbooth/status/2137657350177903052). This example uses his grid spacing on a synthetic hill. All geometry and routes here are independent of the farm. The host can keep its map, weather, animals and pathfinding private.
 
 ## A first experiment
 
-Both routes start with 2 L of water. They visit the same trough, run the wand for the final 16 m of the outbound leg and return to the gate. The longer route climbs less and uses a section of firm track.
+Both routes start with 2 L of water. They visit the same trough, run the wand for the final 16 m of the outbound leg and return to the gate. The longer route climbs less and uses a section of firm track. Each round trip includes a 0.8 m radius U-turn near the trough.
 
 | Synthetic run | Distance | Ascent | Go2 | Accessories | Outcome |
 | --- | ---: | ---: | ---: | ---: | --- |
-| Dry ridge | 261.5 m | 20.6 m | 20.89 Wh | 2.72 Wh | Back in 6 min 31 s |
-| Dry contour | 296.4 m | 4.8 m | 19.28 Wh | 2.60 Wh | Back in 6 min 13 s |
+| Dry ridge | 264.1 m | 20.6 m | 21.08 Wh | 2.75 Wh | Back in 6 min 36 s |
+| Dry contour | 300.8 m | 4.7 m | 19.59 Wh | 2.65 Wh | Back in 6 min 21 s |
 | Wet ridge | 37.2 m | 3.6 m | 3.00 Wh | 0.37 Wh | Stops before a 15.2° wet patch |
-| Wet contour | 296.4 m | 4.8 m | 19.28 Wh | 2.60 Wh | Avoids the wet strip |
+| Wet contour | 300.8 m | 4.7 m | 19.59 Wh | 2.65 Wh | Avoids the wet strip |
 
 At each complete dry trip’s mean draw, the simulation projects **135 min over the ridge and 140 min around it** on the long-endurance pack. The standard battery gives 74 and 77 min respectively. Both use the same 108 Wh accessory pack.
 
@@ -70,11 +70,13 @@ console.log(trip.complete, trip.reason, trip.remaining, trip.endurance);
 
 ## Attach the model
 
-The GLB uses metres, **+X forward, +Y up, +Z right**. Put the root on the ground. The neutral pose spans approximately 0.93 × 0.32 m and reaches 0.70 m with the hose. The backpack carries the Mission 001 concept tank and the shortened NormaCore ElRobot with its lance. The arm stays in a fixed pose.
+The GLB uses metres, **+X forward, +Y up, +Z right**. Put the root on the ground. The neutral pose spans approximately 0.93 × 0.32 m and reaches 0.70 m with the hose. The backpack carries the [Mission 001 tank, shortened NormaCore ElRobot and lance](field.png).
 
 - `Walk` is a looping, in-place diagonal gait. Use the model's `SILEX` node extras, `strideM = 0.36` and `cycleS = 0.5`. For a moving root, set clip time to `(distanceM / strideM % 1) * cycleS`. Stop the clip to restore the standing pose.
-- Align the body to the local slope. The demo shows the current patch underfoot with a separate plan view. It does not model individual footholds, joint forces or turning time.
-- `Nozzle` marks the outlet. Its local `extras.direction` vector points down the spray axis. `Water` scales along local Y from the tank floor for a visual fill indicator. The geometry is simplified for rendering.
+- With Three.js, [bindSilex](demo/rig.mjs) finds the robot by metadata even if the loader renames the scene. Call `rig.pose(metres, litres, standing)` on a loaded model for the flat-ground clip.
+- The [3D replay](demo/motion.mjs) uses terrain-aware inverse kinematics. It samples the same trace as the map, holds each diagonal pair in world space during stance and lifts the other feet through a 46 mm arc. The stride adjusts slightly to finish on four feet, even on an interrupted route.
+- For a moving lance, rotate `ShoulderYaw` and `WristPitch` around their local `extras.axis` vectors. The demo drives these pivots during the water pass. The GLB alone contains only the leg and body clip.
+- `Nozzle` marks the outlet and its local `extras.direction` points along the spray axis. `Water` scales along local Y from the tank floor. These are visual cues. The model does not compute spray deposition, joint torque or ground reaction forces.
 - Use the host’s own collision and navigation systems. SILEX uses [dimOS](https://github.com/dimensionalOS/dimos) on the real Go2. This offline example connects to no device.
 
 ## Rebuild the demo
@@ -92,4 +94,4 @@ Open the resulting `SILEX-Farm.html`. It embeds the GLB, profile, JavaScript, st
 
 Dimensional supplied the Unitree Go2 Air. The animated asset adapts the [Unitree Go2 visuals and joint frames](https://github.com/google-deepmind/mujoco_menagerie/tree/main/unitree_go2) with mesh reduction, coordinate conversion, materials and a walk cycle ([Unitree licence](../licenses/unitree.txt)). The [NormaCore ElRobot](https://github.com/norma-core/norma-core) visuals are simplified through J4 with a new tool ([Apache 2.0](../licenses/normacore.txt)). The demo embeds [Three.js](../licenses/three.txt).
 
-Original code is [Apache 2.0](../LICENSE). The original SILEX hardware designs in the model are [CC BY-NC-SA 4.0](../LICENSE-HARDWARE). Original text and the Mission 001 reference render are [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), Laurent Genoud / Show Robotics. Retain the notices with redistributed copies.
+Original code is [Apache 2.0](../LICENSE). The original SILEX hardware designs in the model are [CC BY-NC-SA 4.0](../LICENSE-HARDWARE). Original text, the preview animation and the Mission 001 reference render are [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), Laurent Genoud / Show Robotics. Retain the notices with redistributed copies.
