@@ -6,7 +6,7 @@
 
 Can SILEX get over a ridge and back on one charge? With two litres of water, **the longer route uses about 7% less drive energy** on this synthetic hill. Try changing the pack, route or ground conditions.
 
-Unzip and open `SILEX-Farm.html` in a WebGL 2 browser. No server or sign-in needed. The demo starts walking unless the device requests reduced motion. If you downloaded the first build with frozen legs, replace it with the ZIP above.
+Unzip and open `SILEX-Farm.html` in a WebGL 2 browser. No server or sign-in needed. SILEX starts walking automatically unless the device requests reduced motion. For the terrain-aware gait and moving lance, replace earlier downloads with the latest ZIP.
 
 - **Climb**, **Water pass**, **U-turn** and **Return** jump directly to the action at normal speed. Unreachable scenes are disabled. Set the starting water to zero for a dry run.
 - Switch between **Side**, **Follow** and **Aerial**. Drag to orbit, scroll to zoom and double-click to reset. Press **1×** to cycle through 8× and 32× in the wide view. The timeline also works while paused. The map shows charge and water at the current position. The bottom row forecasts the whole trip.
