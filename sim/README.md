@@ -6,6 +6,8 @@ Can SILEX get over the ridge and back to the gate on one charge?
 
 Unzip and open `SILEX-Farm.html` in a browser. The default is Unitree’s **15 Ah long-endurance battery (BT2-06, 432 Wh)**. Drag the robot to orbit or use the timeline to jump ahead. The 3D view uses WebGL 2. Everything runs locally.
 
+**Walk animation update.** If the scenery moves while the legs stay still, download the ZIP again. The current version starts walking automatically unless your device requests reduced motion.
+
 Try **Dry → Ridge** at 6% charge. SILEX gets back to the gate with about 5 Wh left. Switch to **8 Ah** at the same percentage and the battery runs out on the way home. Reset the charge to 100%, choose **After rain** and compare the two routes.
 
 [![Mission 001 design render showing the two-litre tank, four-axis arm and short lance on SILEX](field.png)](https://github.com/metrox-eth/silex/raw/refs/heads/main/sim/SILEX-Farm.zip)
@@ -80,6 +82,7 @@ The GLB uses metres, **+X forward, +Y up, +Z right**. Put the root on the ground
 ```sh
 cd sim/demo
 npm ci
+npm test
 npm run build
 ```
 

@@ -178,6 +178,7 @@ function render() {
   });
 }
 function recompute(rebuild = false) {
+  const resume = playing;
   play(false);
   const frac = trip?.seconds ? seconds / trip.seconds : 0.155;
   if (rebuild) {
@@ -218,6 +219,7 @@ function recompute(rebuild = false) {
   show('left', trip.remaining.waterL.toFixed(2) + ' L');
   show('limit', trip.endurance ? Math.round(trip.endurance.seconds / 60) + ' min' : '—');
   render();
+  if (resume && !playing && trip.complete) togglePlayback();
 }
 for (const key of ['route', 'weather', 'pack']) {
   const buttons = Array.from($(key).querySelectorAll('button'));
@@ -257,7 +259,7 @@ $('reset').onclick = () => {
   seconds = 0;
   render();
 };
-$('play').onclick = () => {
+function togglePlayback() {
   if (seconds >= trip.seconds - 1e-8) seconds = 0;
   play(!playing);
   if (playing) {
@@ -272,12 +274,14 @@ $('play').onclick = () => {
     };
     frame = requestAnimationFrame(move);
   }
-};
+}
+$('play').onclick = togglePlayback;
 recompute(true);
 cameraView($('scene'))
   .then((camera) => {
     view = camera;
     render();
+    if (!playing && seconds > 0 && seconds < trip.seconds && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) togglePlayback();
   })
   .catch((err) => {
     $('fallback').hidden = false;

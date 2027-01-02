@@ -1,6 +1,6 @@
 {
   "name": "silex-farm-demo",
   "private": true,
-  "scripts": {"build": "node build.cjs"},
+  "scripts": {"build": "node build.cjs", "test": "node --test rig.test.mjs"},
   "devDependencies": {"esbuild": "0.25.12", "three": "0.170.0"}
 }

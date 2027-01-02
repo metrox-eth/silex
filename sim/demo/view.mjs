@@ -3,6 +3,7 @@ import * as T from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import model from '../silex.glb';
+import { bindSilex } from './rig.mjs';
 
 const vec = (...p) => new T.Vector3(...p);
 const lamp = (c, n) => new T.DirectionalLight(c, n);
@@ -191,16 +192,10 @@ export async function cameraView(canvas) {
     n.receiveShadow = !n.material.transparent;
     if (n.material.transparent) n.material.depthWrite = false;
   });
-  const root = rig.scene.getObjectByName('SILEX');
-  const water = root.getObjectByName('Water');
-  const mixer = new T.AnimationMixer(rig.scene);
-  const clip = T.AnimationClip.findByName(rig.animations, 'Walk');
-  const action = mixer.clipAction(clip);
-  action.play();
+  const { nozzle, pose } = bindSilex(rig);
   const drops = new T.BufferGeometry(),
     positions = new Float32Array(420 * 3);
   drops.setAttribute('position', new T.BufferAttribute(positions, 3));
-  const nozzle = root.getObjectByName('Nozzle');
   const axis = vec(...nozzle.userData.direction);
   const mist = new T.Points(
     drops,
@@ -227,10 +222,7 @@ export async function cameraView(canvas) {
     terrain.quaternion.setFromRotationMatrix(
       new T.Matrix4().makeBasis(forward, up, vec().crossVectors(forward, up)),
     );
-    action.enabled = !ended;
-    mixer.setTime(((metres / root.userData.strideM) % 1) * clip.duration);
-    water.visible = last.water > 0.003;
-    water.scale.y = Math.max(0.001, last.water / root.userData.tankL);
+    pose(metres, last.water, ended);
     mist.visible = last.mist;
     if (mist.visible) {
       for (let i = 0; i < positions.length; i += 3) {
