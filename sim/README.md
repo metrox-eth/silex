@@ -12,7 +12,7 @@ Unzip and open `SILEX-Farm.html` in a WebGL 2 browser. No server or sign-in need
 - Switch between **Side**, **Follow** and **Aerial**. Drag to orbit, scroll to zoom and double-click to reset. Press **1×** to cycle through 8× and 32× in the wide view. The timeline also works while paused. The map shows charge and water at the current position. The bottom row forecasts the whole trip.
 - Try **Dry → Ridge** at 6% charge. The default Unitree **15 Ah long-endurance pack** (BT2-06, 432 Wh) gets back with about 4.8 Wh left. Pick **8 Ah** at the same percentage and the battery runs out on the way home. Reset to 100%, then try **After rain** on both routes.
 
-[David Booth](https://x.com/davidbooth/status/2139073227708321992) suggested adding SILEX to [his farm simulator](https://x.com/davidbooth/status/2137657350177903052). This example uses his grid spacing on a synthetic hill. All geometry and routes here are independent of the farm. The host can keep its map, weather, animals and pathfinding private.
+The synthetic hill uses 1 m elevation samples and 8 × 8 m surface cells. The host can keep its map, weather, animals and pathfinding private.
 
 ## A first experiment
 
