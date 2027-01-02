@@ -4,7 +4,9 @@ Can SILEX get over the ridge and back to the gate on one charge?
 
 [**Download the offline demo**](https://github.com/metrox-eth/silex/raw/refs/heads/main/sim/SILEX-Farm.zip) · [**Animated GLB**](https://github.com/metrox-eth/silex/raw/refs/heads/main/sim/silex.glb) · [Parameters](silex.json) · [Example](example.mjs)
 
-Unzip and open `SILEX-Farm.html` in a browser. Choose **After rain**, then switch between **Ridge** and **Contour**. Try a 6% starting charge. Drag the robot to orbit or use the timeline to jump ahead. The 3D view uses WebGL 2. Everything runs locally.
+Unzip and open `SILEX-Farm.html` in a browser. The default is Unitree’s **15 Ah long-endurance battery (BT2-06, 432 Wh)**. Drag the robot to orbit or use the timeline to jump ahead. The 3D view uses WebGL 2. Everything runs locally.
+
+Try **Dry → Ridge** at 6% charge. SILEX gets back to the gate with about 5 Wh left. Switch to **8 Ah** at the same percentage and the battery runs out on the way home. Reset the charge to 100%, choose **After rain** and compare the two routes.
 
 [![Mission 001 design render showing the two-litre tank, four-axis arm and short lance on SILEX](field.png)](https://github.com/metrox-eth/silex/raw/refs/heads/main/sim/SILEX-Farm.zip)
 
@@ -21,6 +23,8 @@ Both routes start with 2 L of water. They visit the same trough, run the wand fo
 | Wet ridge | 37.2 m | 3.6 m | 3.00 Wh | 0.37 Wh | Stops before a 15.2° wet patch |
 | Wet contour | 296.4 m | 4.8 m | 19.28 Wh | 2.60 Wh | Avoids the wet strip |
 
+At each complete dry trip’s mean draw, the simulation projects **135 min over the ridge and 140 min around it** on the long-endurance pack. The standard battery gives 74 and 77 min respectively. Both use the same 108 Wh accessory pack.
+
 **These are illustrative outputs.** The motor loads, wet-ground thresholds and water flow still need field measurements. The wet case changes only the exposed strip. A stopped run reports consumption up to the stop. Real endurance can be shorter due to heat, battery condition and foot slip.
 
 ## Use your own terrain
@@ -29,6 +33,7 @@ The route model has no runtime dependencies. Run from the repository root with N
 
 ```sh
 node sim/example.mjs
+node sim/example.mjs --standard
 node --test sim/test.mjs
 ```
 
@@ -59,6 +64,7 @@ console.log(trip.complete, trip.reason, trip.remaining, trip.endurance);
 - Map cells to `track`, `pasture`, `wet`, `mud` or `blocked`. Update the surface array when the weather changes. No plant density is inferred from the elevations. Handle fences, gates and other obstacles in the host route planner.
 - A point's optional speed and spray settings apply until the next point. Include the trip back explicitly. Each trace entry gives elapsed time at entry, distance, speed, signed grades, watts, remaining resources and the fraction completed. Interpolate `segment.from` to `segment.to` by `fraction` for the stop location.
 - Already have grade and surface data? Use `dog.advance(state, segment)` directly. [Model and calibration notes](model.md) include the interface and assumptions.
+- For the standard battery use `createSilex({ ...profile, ...profile.standardGo2 })`. To set a partial charge, multiply the selected robot's `begin().go2Wh` by the charge fraction.
 
 ## Attach the model
 

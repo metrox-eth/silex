@@ -47,13 +47,16 @@ On a completed job, `endurance.seconds` projects the time from the starting char
 
 | Input | Default | Basis |
 | --- | ---: | --- |
-| Go2 Air including battery | 15 kg | [Unitree](https://www.unitree.com/go2/) gives an approximate figure. |
-| Standard Go2 pack | 236.8 Wh | [Unitree battery specification](https://www.unitree.com/go2/battery/). The demo initially uses the full nameplate capacity. |
+| Go2 including battery | 15 kg | [Unitree](https://www.unitree.com/go2/) lists about 15 kg with either configuration. Hold mass fixed for comparison until the actual assembly is weighed. |
+| Go2 long endurance, BT2-06 (default) | 432 Wh | 15 Ah × 28.8 V. [Unitree Go2 battery manual, p. 3](https://static.generation-robots.com/media/Go2-Battery-and-Charger.pdf#page=3). |
+| Go2 standard, BT2-05 (option) | 236.8 Wh | 8 Ah × 29.6 V. [Unitree battery specification](https://www.unitree.com/go2/battery/). |
 | SILEX accessory pack | 108 Wh | Assumes six 5 Ah cells at 3.6 V in [the independent 3S2P build](../hardware/power/). Usable energy is unmeasured. |
 | Dry backpack including empty tank, arm, lance and electronics | 4.5 kg | Scenario assumption pending a scale reading. |
 | Water | 0–2 L | Mission 001 design target. The earlier garden test used a different tank. |
 | Standing and accessories | 75 W and 25 W | Example loads. The rechargeable wand has a separate battery outside this model. |
 | Flow | 0.30 L/min | Example water flow, to be measured. |
+
+The charge slider scales the selected drive battery's rated energy linearly. At 6%, the long-endurance pack starts with 25.92 Wh and the standard pack with 14.208 Wh. The auxiliary pack starts full in both cases. This setting is specific to the simulator.
 
 All walking, braking, efficiency, speed and terrain coefficients in [the profile](silex.json) are editable hypotheses. Even the firm-track angle is an illustrative upper bound based on the [published Go2 Air climb figure](https://www.unitree.com/go2/). There is no measured loaded slope rating here. Rain changes the cell class in the example. Soil, weather and traction are not physically simulated.
 

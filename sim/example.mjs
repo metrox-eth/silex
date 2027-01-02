@@ -4,7 +4,9 @@ import { createSilex } from './silex.mjs';
 import { paddock, routes } from './paddock.mjs';
 
 const profile = JSON.parse(readFileSync(new URL('./silex.json', import.meta.url)));
-const robot = createSilex(profile);
+const pack = process.argv.includes('--standard') ? { ...profile, ...profile.standardGo2 } : profile;
+const robot = createSilex(pack);
+console.log(`Unitree ${pack.go2Battery} · ${pack.go2Ah} Ah · ${pack.go2Wh} Wh`);
 const table = [];
 for (const wet of [false, true]) {
   const farm = paddock(wet);

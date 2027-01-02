@@ -20,6 +20,44 @@ const plane = (dx, dz) =>
     surfaces: ['track'],
   });
 
+test('the 15 Ah Go2 battery is the default and the 8 Ah pack remains selectable', () => {
+  const standard = createSilex({ ...p, ...p.standardGo2 });
+  assert.equal(p.go2Battery, 'BT2-06');
+  assert.equal(p.go2Ah, 15);
+  near(s.begin().go2Wh, 15 * 28.8);
+  assert.equal(p.standardGo2.go2Battery, 'BT2-05');
+  assert.equal(p.standardGo2.go2Ah, 8);
+  near(standard.begin().go2Wh, 8 * 29.6);
+  assert.equal(s.begin().auxWh, 108);
+  assert.equal(s.begin().auxWh, standard.begin().auxWh);
+  assert.throws(() => standard.begin({ go2Wh: 432 }), RangeError);
+  const farm = paddock();
+  for (const [route, longMin, standardMin] of [
+    [routes.ridge, 135, 74],
+    [routes.contour, 140, 77],
+  ]) {
+    const a = s.run(farm.route(route)),
+      b = standard.run(farm.route(route));
+    near(a.used.go2Wh, b.used.go2Wh);
+    near(a.used.auxWh, b.used.auxWh);
+    assert.equal(Math.round(a.endurance.seconds / 60), longMin);
+    assert.equal(Math.round(b.endurance.seconds / 60), standardMin);
+  }
+});
+
+test('6% charge covers the dry ridge round trip only on the long-endurance pack', () => {
+  const standard = createSilex({ ...p, ...p.standardGo2 });
+  const farm = paddock();
+  const atSixPercent = (robot) =>
+    robot.run(farm.route(routes.ridge), { go2Wh: robot.begin().go2Wh * 0.06 });
+  const longRun = atSixPercent(s);
+  const shortRun = atSixPercent(standard);
+  assert.ok(longRun.complete);
+  near(longRun.remaining.go2Wh, 5.03, 0.01);
+  assert.equal(shortRun.reason, 'go2');
+  assert.ok(shortRun.trace.at(-1).segment.leg >= 3);
+});
+
 test('one hour standing draws both packs independently, no water', () => {
   const r = s.run([{ waitS: 3600 }]);
   near(r.used.go2Wh, p.standingW);

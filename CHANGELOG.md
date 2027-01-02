@@ -4,7 +4,8 @@
 
 [Mission 001](sim/) adds a walking GLB, two battery budgets and a route model
 for hills, cross slopes and changing ground. The demo uses synthetic terrain.
-The coefficients are provisional. The robot software is unchanged.
+The default Go2 pack is the 15 Ah BT2-06. The 8 Ah BT2-05 is available for
+comparison. The coefficients are provisional. The robot software is unchanged.
 
 ## Jetson software · 29 December 2026
 

@@ -385,7 +385,7 @@
         min-height: 440px;
       }
     }
-    @media (max-width: 1010px) {
+    @media (max-width: 1160px) {
       .options {
         flex-direction: column;
         align-items: flex-start;
@@ -394,6 +394,8 @@
       .seg button {
         padding: 6px 12px;
       }
+    }
+    @media (max-width: 1010px) {
       .summary {
         display: grid;
         grid-template-columns: 1.3fr 1fr 1fr;
@@ -452,6 +454,19 @@
         display: grid;
         grid-template-columns: 1fr 1fr;
         gap: 14px 10px;
+      }
+      .pack-choice {
+        grid-column: 1 / -1;
+        flex-direction: row;
+        align-items: center;
+        gap: 14px;
+      }
+      .range {
+        gap: 7px;
+      }
+      .range small {
+        letter-spacing: 0;
+        font-size: 10px;
       }
       .options {
         min-width: 0;
@@ -561,13 +576,27 @@
           <button aria-pressed="true">Dry</button><button aria-pressed="false">After rain</button>
         </div>
       </div>
+      <div class="options pack-choice">
+        <small>Go2 pack</small>
+        <div class="seg" id="pack" role="group" aria-label="Go2 battery">
+          <button aria-pressed="true">Long range</button
+          ><button aria-pressed="false">Standard</button>
+        </div>
+      </div>
       <label class="range"
         ><span class="pair"><small>Water at start</small><output id="litres"></output></span
         ><input id="tank" type="range" step=".1" min="0" max="2" value="2"
       /></label>
       <label class="range"
-        ><span class="pair"><small>Go2 charge</small><output id="charge"></output></span
-        ><input id="battery" type="range" min="1" max="100" value="100"
+        ><span class="pair"
+          ><small id="go2Label">Go2 charge</small><output id="charge"></output></span
+        ><input
+          id="battery"
+          type="range"
+          aria-label="Go2 starting charge"
+          min="1"
+          max="100"
+          value="100"
       /></label>
     </div>
     <section class="summary" id="summary" aria-live="polite">
@@ -597,9 +626,10 @@
       local grade and gait. The map shows the full route.
     </p>
     <p>
-      Try <b>After rain</b> and compare the two routes. Then try 6% Go2 charge. The bottom row
-      projects the outcome of the trip. The picture shows the instant selected on the timeline. Drag
-      the robot to orbit, or press 1× to fast-forward.
+      Try <b>After rain</b> and compare the two routes. Then select <b>Dry</b> and <b>Ridge</b>, set
+      the Go2 charge to 6% and switch between the 15 Ah and 8 Ah packs. The bottom row projects the
+      outcome of the trip. The picture shows the instant selected on the timeline. Drag the robot to
+      orbit, or press 1× to fast-forward.
     </p>
     <p>
       SILEX carries a 2 L concept tank, a NormaCore ElRobot cut down to four axes and a shortened
@@ -607,9 +637,10 @@
       rechargeable wand has its own power supply. Its battery is outside this model.
     </p>
     <p>
-      This illustration uses a 15 kg base, a 4.5 kg estimated dry payload, a 236.8 Wh Go2 battery
-      and an assumed 108 Wh accessory pack. It excludes thermal shutdown, uneven footing below grid
-      scale and turn dynamics. It sends no commands.
+      The selected drive battery is the Unitree <b id="packName"></b>. The simulation starts with
+      the long-endurance pack. Both configurations use a 15 kg base, a 4.5 kg estimated dry payload
+      and an assumed 108 Wh accessory pack. The model excludes thermal shutdown, uneven footing
+      below grid scale and turn dynamics. It sends no commands.
     </p>
     <p>
       <a href="https://github.com/metrox-eth/silex/tree/main/sim" target="_blank" rel="noopener"

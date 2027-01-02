@@ -5,7 +5,9 @@ import profile from '../silex.json';
 import { cameraView } from './view.mjs';
 
 const $ = (id) => document.getElementById(id);
-const model = createSilex(profile);
+const packs = [profile, { ...profile, ...profile.standardGo2 }];
+let pack = packs[0];
+let model = createSilex(pack);
 let view,
   trip,
   farm,
@@ -185,9 +187,11 @@ function recompute(rebuild = false) {
   const waterL = Number($('tank').value),
     pct = Number($('battery').value);
   path = routes[mode].map((pt) => (waterL > 0 ? pt : { ...pt, spray: false }));
-  trip = model.run(farm.route(path), { waterL, go2Wh: (profile.go2Wh * pct) / 100 });
+  trip = model.run(farm.route(path), { waterL, go2Wh: (pack.go2Wh * pct) / 100 });
   seconds = trip.complete ? trip.seconds * (frac === 1 ? 0.155 : frac) : trip.seconds;
   show('charge', pct + '%');
+  show('go2Label', 'Go2 · ' + pack.go2Wh + ' Wh');
+  show('packName', pack.go2Battery + ' (' + pack.go2Ah + ' Ah, ' + pack.go2Wh + ' Wh)');
   show('litres', waterL ? waterL.toFixed(1) + ' L' : 'Dry run');
   const last = trip.trace.at(-1);
   const messages = {
@@ -215,14 +219,24 @@ function recompute(rebuild = false) {
   show('limit', trip.endurance ? Math.round(trip.endurance.seconds / 60) + ' min' : '—');
   render();
 }
-for (const key of ['route', 'weather']) {
+for (const key of ['route', 'weather', 'pack']) {
   const buttons = Array.from($(key).querySelectorAll('button'));
+  if (key === 'pack') {
+    buttons.forEach((button, i) => {
+      button.textContent = packs[i].go2Ah + ' Ah';
+      button.title = 'Unitree ' + packs[i].go2Battery + ' · ' + packs[i].go2Wh + ' Wh';
+    });
+  }
   buttons.forEach(
     (button, i) =>
       (button.onclick = () => {
         for (const b of buttons) b.setAttribute('aria-pressed', String(b === button));
         if (key === 'route') mode = i ? 'contour' : 'ridge';
-        else wet = !!i;
+        else if (key === 'weather') wet = !!i;
+        else {
+          pack = packs[i];
+          model = createSilex(pack);
+        }
         recompute(key === 'weather');
       }),
   );
