@@ -6,6 +6,10 @@ I pick up litter on my walks. I built [MOSS](https://github.com/metrox-eth/moss)
 
 <p><a href="https://github.com/metrox-eth/silex/releases/download/v0.3.0-workshop.1/SILEX-V03-Promotion.mp4"><img src="media/v0.3/silex.jpg" width="61%" alt="SILEX with the backpack basket, facing crumpled paper and two wrappers"></a> <a href="docs/first-basket.md"><img src="media/v0.3/first-basket.webp" width="36.6%" alt="Edited clip of the pickup, side transfer and release over the basket"></a></p>
 
+## Farm simulation
+
+Can SILEX make it over the ridge and back with two litres of water? [Try the offline demo or import the animated robot](sim/). The example compares two routes on synthetic pasture and tracks both batteries. The power and terrain parameters still need field measurements.
+
 ## Software
 
 [Jetson setup and controls](software/jetson/) · [Rebuild the grasp plan](software/jetson/planning/) · [Replay the measurements with Python](software/collection/)

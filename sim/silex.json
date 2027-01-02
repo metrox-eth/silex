@@ -1,0 +1,24 @@
+{
+  "name": "SILEX · Mission 001",
+  "revision": 1,
+  "status": "Illustrative energy and terrain parameters. No field calibration.",
+  "model": "silex.glb",
+  "go2Kg": 15,
+  "dryBackpackKg": 4.5,
+  "tankL": 2,
+  "flowLMin": 0.3,
+  "go2Wh": 236.8,
+  "auxWh": 108,
+  "standingW": 75,
+  "accessoriesW": 25,
+  "walkingCost": 0.55,
+  "climbEfficiency": 0.50,
+  "descentCost": 0.35,
+  "crossCost": 1.5,
+  "surfaces": {
+    "track":   { "speedMps": 1.00, "cost": 1.00, "maxSlopeDeg": 30, "maxCrossDeg": 20 },
+    "pasture": { "speedMps": 0.85, "cost": 1.18, "maxSlopeDeg": 24, "maxCrossDeg": 16 },
+    "wet":     { "speedMps": 0.60, "cost": 1.45, "maxSlopeDeg": 15, "maxCrossDeg": 10 },
+    "mud":     { "speedMps": 0.35, "cost": 1.95, "maxSlopeDeg":  8, "maxCrossDeg":  6 }
+  }
+}

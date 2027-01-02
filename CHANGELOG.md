@@ -1,5 +1,11 @@
 # SILEX workshop log
 
+## Farm simulation · 2 January 2027
+
+[Mission 001](sim/) adds a walking GLB, two battery budgets and a route model
+for hills, cross slopes and changing ground. The demo uses synthetic terrain.
+The coefficients are provisional. The robot software is unchanged.
+
 ## Jetson software · 29 December 2026
 
 [Workshop source](software/jetson/) for the Fantech, dimOS, eight servos, perception and audio. The [planning example](software/jetson/planning/) reconstructs the V0.3 grasp and basket transfer.

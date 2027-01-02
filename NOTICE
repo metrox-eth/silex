@@ -29,3 +29,13 @@ The SILEX voice recording is original project media. The external dimOS,
 NormaCore, RealSense, Feetech, Ultralytics and YOLO-Waste-Detection
 dependencies retain their own terms. No third-party model weights,
 TensorRT engine or RealSense SDK binaries are included.
+
+Farm simulation (2027, Show Robotics)
+The sim/ folder includes a reduced, reoriented and animated Go2 visual derived
+from Unitree's meshes and joint frames in MuJoCo Menagerie (licenses/unitree.txt).
+The arm uses modified, simplified NormaCore ElRobot follower visuals through
+joint four (licenses/normacore.txt). These components are included for simulation
+and are separate from the print set. The SILEX backpack, tank and tool designs
+remain under LICENSE-HARDWARE. The reference render is CC BY 4.0.
+The offline demo bundles Three.js r170 with GLTFLoader and RoomEnvironment
+(licenses/three.txt). It includes these notices and the licence texts.

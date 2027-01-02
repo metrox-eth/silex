@@ -1,0 +1,627 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="dark" />
+  <title>SILEX · Farm simulation</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    :root {
+      --bg: #121817;
+      --card: #1b2321;
+      --fg: #f1f2e9;
+      --muted: #a6b3ae;
+      --line: #35423f;
+      --lime: #d5ff62;
+      --warn: #ffae64;
+      --mono: ui-monospace, 'SFMono-Regular', Consolas, monospace;
+    }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font:
+        14px/1.4 -apple-system,
+        BlinkMacSystemFont,
+        'Segoe UI',
+        sans-serif;
+    }
+    main {
+      max-width: 1560px;
+      margin: auto;
+      padding: 0 clamp(12px, 2.5vw, 46px);
+    }
+    header,
+    footer,
+    .strip,
+    .pair,
+    .scrub,
+    .options,
+    .stat,
+    .seg,
+    .summary,
+    .legend,
+    .controls {
+      display: flex;
+      align-items: center;
+    }
+    header,
+    footer,
+    .strip,
+    .pair,
+    .summary {
+      justify-content: space-between;
+    }
+    header {
+      height: 72px;
+    }
+    footer {
+      gap: 16px;
+      color: var(--muted);
+      font-size: 12px;
+      padding: 14px 0 18px;
+    }
+    h1 {
+      font-size: 21px;
+      letter-spacing: 0.03em;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 0;
+      line-height: 1;
+    }
+    h1 span {
+      padding-left: 14px;
+      border-left: 1px solid var(--line);
+      font-weight: 450;
+      letter-spacing: -0.015em;
+      font-size: 18px;
+    }
+    small,
+    .unit,
+    .tag,
+    time,
+    .coord {
+      font: 11px/1.3 var(--mono);
+      letter-spacing: 0.055em;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+    mark {
+      color: var(--lime);
+      background: transparent;
+    }
+    .tag {
+      color: var(--lime);
+    }
+    .cols {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 16px;
+    }
+    section,
+    .visual {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .visual {
+      position: relative;
+      background: #657567;
+      isolation: isolate;
+      min-height: 320px;
+    }
+    #scene {
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      display: block;
+      width: 100%;
+      height: 100%;
+      touch-action: pan-y;
+      cursor: grab;
+    }
+    #scene:active {
+      cursor: grabbing;
+    }
+    #fallback {
+      position: absolute;
+      top: 38%;
+      text-align: center;
+      width: 100%;
+      padding: 1.5rem;
+      color: white;
+    }
+    .hud {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: linear-gradient(180deg, #10151477, transparent 20%, transparent 65%, #0b100efd);
+    }
+    .hud .strip {
+      padding: 17px 19px;
+    }
+    .hud small,
+    .hud time {
+      color: white;
+      text-shadow: 0 1px 6px #10141288;
+    }
+    #place {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    #place:before {
+      content: '';
+      display: block;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--lime);
+    }
+    .readings {
+      display: flex;
+      align-items: flex-end;
+      gap: clamp(16px, 3vw, 56px);
+      padding: 23px 22px 18px;
+    }
+    .readings strong {
+      letter-spacing: -0.035em;
+      font-size: clamp(21px, 2.15vw, 32px);
+      font-weight: 520;
+      display: block;
+    }
+    .readings small {
+      color: #cad4cf;
+      font-size: 10px;
+    }
+    #map {
+      display: block;
+      width: 100%;
+      aspect-ratio: 1.95;
+    }
+    .side {
+      background: #18201e;
+    }
+    .maphead {
+      padding: 14px 17px;
+      gap: 12px;
+    }
+    .maphead strong {
+      font-size: 15px;
+      font-weight: 560;
+    }
+    .legend {
+      gap: 14px;
+      padding: 10px 17px 13px;
+      font-size: 12px;
+      color: #c7d1ca;
+      flex-wrap: wrap;
+    }
+    .legend span:before {
+      display: inline-block;
+      content: '';
+      width: 8px;
+      height: 8px;
+      border-radius: 2px;
+      margin-right: 6px;
+      background: var(--c);
+      vertical-align: 1px;
+    }
+    .scrub {
+      gap: 14px;
+      padding: 14px 0;
+    }
+    .scrub input {
+      flex: 1;
+    }
+    input {
+      min-width: 0;
+      cursor: pointer;
+      accent-color: var(--lime);
+      height: 19px;
+      margin: 0;
+    }
+    input:focus-visible,
+    button:focus-visible {
+      outline: 2px solid white;
+      outline-offset: 3px;
+    }
+    button {
+      border: 0;
+      cursor: pointer;
+      color: inherit;
+      font: inherit;
+      background: transparent;
+      white-space: nowrap;
+    }
+    #play {
+      color: #131c12;
+      background: var(--lime);
+      font-weight: 650;
+      border-radius: 24px;
+      width: 95px;
+      height: 35px;
+    }
+    #play:hover {
+      background: #e3ff9e;
+    }
+    #clock {
+      width: 105px;
+      font-size: 12px;
+      letter-spacing: 0;
+      text-align: right;
+      white-space: nowrap;
+    }
+    #reset {
+      padding: 0 4px;
+      line-height: 1;
+      font-size: 22px;
+      color: #bfcac1;
+    }
+    #rate {
+      font: 13px var(--mono);
+      padding: 4px 1px;
+      color: var(--lime);
+      width: 31px;
+    }
+    .controls {
+      justify-content: space-between;
+      gap: 16px;
+      padding: 15px 0;
+      border-top: 1px solid var(--line);
+    }
+    .options {
+      gap: 12px;
+    }
+    .seg {
+      gap: 3px;
+      border-radius: 8px;
+      background: #080e0e;
+      padding: 4px;
+    }
+    .seg button {
+      padding: 7px 15px;
+      color: #aebbb6;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 540;
+    }
+    .seg button[aria-pressed='true'] {
+      background: #35433d;
+      color: white;
+    }
+    .seg button:hover {
+      color: white;
+    }
+    .range {
+      display: grid;
+      gap: 4px;
+      max-width: 245px;
+      flex: 1;
+      min-width: 116px;
+    }
+    .range input {
+      width: 100%;
+    }
+    .range output {
+      font: 13px var(--mono);
+      color: var(--lime);
+    }
+    .summary {
+      background: var(--card);
+      padding: 18px 20px;
+      gap: 15px;
+    }
+    .summary > div {
+      min-width: 85px;
+    }
+    .summary .lead {
+      min-width: 200px;
+    }
+    .summary strong {
+      display: block;
+      font-weight: 520;
+      font-size: clamp(19px, 1.95vw, 31px);
+      letter-spacing: -0.025em;
+      font-variant-numeric: tabular-nums;
+    }
+    .summary .lead strong {
+      color: var(--lime);
+    }
+    .summary[data-blocked='true'] .lead strong {
+      color: var(--warn);
+    }
+    .summary small {
+      font-size: 10px;
+    }
+    #detail {
+      color: #bcc9c2;
+      font-size: 12px;
+    }
+    #about {
+      color: var(--fg);
+      font-size: 12px;
+      padding: 0;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    dialog {
+      max-width: min(630px, 94vw);
+      max-height: 83vh;
+      background: #202b27;
+      border: 1px solid #51625a;
+      border-radius: 13px;
+      padding: 24px;
+      color: #f2f4ee;
+      line-height: 1.55;
+    }
+    dialog::backdrop {
+      background: #000a;
+    }
+    dialog a {
+      color: var(--lime);
+    }
+    dialog h2 {
+      margin: 0 0 16px;
+    }
+    dialog button {
+      float: right;
+      font-weight: bold;
+      padding: 5px 8px;
+    }
+    pre {
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      font-size: 11px;
+    }
+    @media (min-width: 1550px) {
+      .visual {
+        min-height: 440px;
+      }
+    }
+    @media (max-width: 1010px) {
+      .options {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 5px;
+      }
+      .seg button {
+        padding: 6px 12px;
+      }
+      .summary {
+        display: grid;
+        grid-template-columns: 1.3fr 1fr 1fr;
+        column-gap: 6px;
+      }
+      .summary .lead {
+        min-width: 150px;
+      }
+      .readings {
+        gap: 15px;
+      }
+      .legend {
+        gap: 8px;
+      }
+      .maphead small {
+        font-size: 10px;
+      }
+    }
+    @media (max-width: 760px) {
+      header {
+        height: 56px;
+      }
+      h1 {
+        font-size: 18px;
+        gap: 9px;
+      }
+      h1 span {
+        font-size: 15px;
+        padding-left: 9px;
+      }
+      header .tag {
+        font-size: 10px;
+      }
+      .cols {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+      .visual {
+        min-height: 0;
+        aspect-ratio: 1.55;
+      }
+      .hud .strip {
+        padding: 13px;
+      }
+      .readings {
+        padding: 12px;
+        justify-content: space-between;
+      }
+      .readings strong {
+        font-size: 19px;
+      }
+      .readings small {
+        font-size: 9px;
+      }
+      .controls {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px 10px;
+      }
+      .options {
+        min-width: 0;
+      }
+      .seg button {
+        padding: 6px 10px;
+      }
+      .summary {
+        grid-template-columns: 1fr 1fr;
+        padding: 14px;
+      }
+      .scrub {
+        gap: 8px;
+      }
+      #play {
+        width: 74px;
+      }
+      #clock {
+        font-size: 11px;
+        width: 90px;
+      }
+      .legend {
+        padding: 8px 12px;
+      }
+      .maphead {
+        padding: 10px 12px;
+      }
+      footer {
+        font-size: 11px;
+      }
+    }
+  </style>
+  <main>
+    <header>
+      <h1>
+        <svg
+          width="34"
+          height="24"
+          viewBox="0 0 34 24"
+          fill="none"
+          stroke="#d5ff62"
+          stroke-width="3.3"
+          aria-hidden="true"
+        >
+          <path d="M1 17 12 2h12M6 22 17 7h12M11 22h11L33 7" /></svg
+        >SILEX<span>Farm simulation</span>
+      </h1>
+      <span class="tag">Mission 001</span>
+    </header>
+    <div class="cols">
+      <div class="visual">
+        <canvas
+          id="scene"
+          aria-label="SILEX walking over a local patch of terrain. Drag to orbit."
+        ></canvas>
+        <div id="fallback" hidden>
+          3D preview needs WebGL 2. The route and battery model still work.
+        </div>
+        <div class="hud">
+          <div class="strip">
+            <small id="place">Pasture</small><small id="phase">Outbound</small>
+          </div>
+          <div class="readings">
+            <div><small>Pitch</small><strong id="pitch">—</strong></div>
+            <div><small>Cross slope</small><strong id="cross">—</strong></div>
+            <div><small>Speed</small><strong id="speed">—</strong></div>
+            <div><small>Go2 draw</small><strong id="draw">—</strong></div>
+          </div>
+        </div>
+      </div>
+      <section class="side">
+        <div class="strip maphead">
+          <strong>Gate to trough &amp; back</strong><small>1 m relief · 8 m cells</small>
+        </div>
+        <canvas
+          id="map"
+          width="1104"
+          height="566"
+          aria-label="Synthetic hill. Drag the route timeline to follow the robot's position."
+        ></canvas>
+        <div class="legend">
+          <span style="--c: #d5ff62">Route</span><span style="--c: #aebbae">Alternate</span
+          ><span style="--c: #ad926c">Track</span><span style="--c: #72b7ca">Wet grass</span
+          ><span style="--c: #355a6b">Pond</span>
+        </div>
+      </section>
+    </div>
+    <div class="scrub">
+      <button id="play">▶ Play</button
+      ><button id="reset" title="Return to the gate" aria-label="Reset time">↺</button
+      ><button id="rate" title="Switch playback speed" aria-label="Playback speed">1×</button
+      ><input aria-label="Trip time" type="range" min="0" max="10000" value="0" id="time" /><time
+        id="clock"
+        >00:00 / 00:00</time
+      >
+    </div>
+    <div class="controls">
+      <div class="options">
+        <small>Route</small>
+        <div class="seg" id="route">
+          <button aria-pressed="true">Ridge</button><button aria-pressed="false">Contour</button>
+        </div>
+      </div>
+      <div class="options">
+        <small>Ground</small>
+        <div class="seg" id="weather">
+          <button aria-pressed="true">Dry</button><button aria-pressed="false">After rain</button>
+        </div>
+      </div>
+      <label class="range"
+        ><span class="pair"><small>Water at start</small><output id="litres"></output></span
+        ><input id="tank" type="range" step=".1" min="0" max="2" value="2"
+      /></label>
+      <label class="range"
+        ><span class="pair"><small>Go2 charge</small><output id="charge"></output></span
+        ><input id="battery" type="range" min="1" max="100" value="100"
+      /></label>
+    </div>
+    <section class="summary" id="summary" aria-live="polite">
+      <div class="lead">
+        <small id="outcome">Round trip</small><strong id="result"></strong>
+        <div id="detail"></div>
+      </div>
+      <div><small>Travelled</small><strong id="distance"></strong></div>
+      <div><small>Go2 used</small><strong id="drive"></strong></div>
+      <div><small>Aux used</small><strong id="aux"></strong></div>
+      <div><small>Water left</small><strong id="left"></strong></div>
+      <div><small>Battery life*</small><strong id="limit"></strong></div>
+    </section>
+    <footer>
+      <span
+        >*At the trip’s mean power draw. Synthetic terrain and estimated loads. No field
+        calibration.</span
+      ><button id="about">Model &amp; credits</button>
+    </footer>
+  </main>
+  <dialog id="info">
+    <form method="dialog"><button>Close ×</button></form>
+    <h2>Mission 001</h2>
+    <p>
+      Both routes start at the same gate and visit the same trough. The last 16 m on the way out
+      include a fixed-flow water pass. Set the tank to zero for a dry run. The moving view shows
+      local grade and gait. The map shows the full route.
+    </p>
+    <p>
+      Try <b>After rain</b> and compare the two routes. Then try 6% Go2 charge. The bottom row
+      projects the outcome of the trip. The picture shows the instant selected on the timeline. Drag
+      the robot to orbit, or press 1× to fast-forward.
+    </p>
+    <p>
+      SILEX carries a 2 L concept tank, a NormaCore ElRobot cut down to four axes and a shortened
+      lance on the Go2 Air provided by Dimensional. The Go2 and accessory packs are independent. The
+      rechargeable wand has its own power supply. Its battery is outside this model.
+    </p>
+    <p>
+      This illustration uses a 15 kg base, a 4.5 kg estimated dry payload, a 236.8 Wh Go2 battery
+      and an assumed 108 Wh accessory pack. It excludes thermal shutdown, uneven footing below grid
+      scale and turn dynamics. It sends no commands.
+    </p>
+    <p>
+      <a href="https://github.com/metrox-eth/silex/tree/main/sim" target="_blank" rel="noopener"
+        >Source, assumptions and calibration</a
+      >
+    </p>
+    <details>
+      <summary>Attribution and licences</summary>
+      <pre><!--CREDITS--></pre>
+    </details>
+  </dialog>
+  <script>
+    <!--BUNDLE-->
+  </script>
+</html>

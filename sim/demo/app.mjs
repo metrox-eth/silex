@@ -1,0 +1,271 @@
+// SPDX-License-Identifier: Apache-2.0
+import { createSilex } from '../silex.mjs';
+import { paddock, routes } from '../paddock.mjs';
+import profile from '../silex.json';
+import { cameraView } from './view.mjs';
+
+const $ = (id) => document.getElementById(id);
+const model = createSilex(profile);
+let view,
+  trip,
+  farm,
+  path,
+  seconds = 0,
+  mode = 'ridge',
+  wet = false,
+  playing = false,
+  rate = 1,
+  frame = 0;
+const fmt = (seconds) =>
+  Math.floor(seconds / 60)
+    .toString()
+    .padStart(2, '0') +
+  ':' +
+  Math.floor(seconds % 60)
+    .toString()
+    .padStart(2, '0');
+const show = (key, str) => ($(key).textContent = str);
+const map = $('map'),
+  ctx = map.getContext('2d');
+const land = document.createElement('canvas');
+land.width = map.width;
+land.height = map.height;
+const W = map.width,
+  H = map.height;
+const xy = ({ x, z }) => [(x * W) / 144, (z * H) / 80];
+const lime = '#d5ff62',
+  orange = '#ffae64';
+const clamp = (x) => Math.max(0, Math.min(1, x));
+const lerp = (a, b, t) => a + (b - a) * t;
+
+function contours() {
+  const c = land.getContext('2d'),
+    image = c.createImageData(W, H);
+  for (let j = 0; j < H; j++) {
+    for (let i = 0; i < W; i++) {
+      const x = ((i + 0.5) * 144) / W,
+        z = ((j + 0.5) * 80) / H;
+      const g = farm.sample(x, z),
+        y = g.y;
+      const h = clamp(y / 13);
+      const rgb = { track: [141, 119, 88], blocked: [45, 79, 92], wet: [54, 109, 126] }[
+        g.surface
+      ] || [lerp(44, 141, h), lerp(77, 144, h), lerp(62, 89, h)];
+      const shade = 1 + g.dx * 0.72 + g.dz * 0.65;
+      const delta = Math.abs(y - Math.round(y)) / (0.00001 + Math.hypot(g.dx, g.dz) / 7.3);
+      const iso =
+        g.surface === 'blocked' ? 0 : clamp(1.6 - delta) * (Math.round(y) % 5 === 0 ? 32 : 16);
+      const index = (j * W + i) * 4;
+      for (let k = 0; k < 3; k++) image.data[index + k] = rgb[k] * shade + iso;
+      image.data[index + 3] = 255;
+    }
+  }
+  c.putImageData(image, 0, 0);
+  c.strokeStyle = '#edf6db21';
+  c.lineWidth = 1;
+  c.beginPath();
+  for (let i = 0; i <= 18; i++) {
+    c.moveTo((i * W) / 18, 0);
+    c.lineTo((i * W) / 18, H);
+  }
+  for (let i = 0; i <= 10; i++) {
+    c.moveTo(0, (i * H) / 10);
+    c.lineTo(W, (i * H) / 10);
+  }
+  c.stroke();
+  c.font = 'bold 20px ui-monospace, monospace';
+  c.fillStyle = '#def0e0';
+  c.fillText('20 m', 36, H - 48);
+  c.fillRect(36, H - 36, (20 * W) / 144, 3);
+  for (const x of [36, 35 + (20 * W) / 144]) c.fillRect(x, H - 42, 2, 9);
+  c.textAlign = 'center';
+  c.font = 'bold 23px ui-monospace, monospace';
+  c.fillText('+ 12 m', W * 0.5, H * 0.66);
+  c.fillStyle = '#f0f7f4';
+  c.font = 'bold 22px ui-monospace, monospace';
+  c.fillText('GATE', W / 18 + 6, H * 0.5 + 54);
+  c.fillText('TROUGH', W - 74, H * 0.5 + 54);
+  c.fillStyle = '#183125';
+  c.fillRect(W - 85, 25, 54, 54);
+  c.fillStyle = '#e9f3e0';
+  c.fillText('N', W - 58, 59);
+  c.beginPath();
+  c.moveTo(W - 58, 13);
+  c.lineTo(W - 52, 23);
+  c.lineTo(W - 64, 23);
+  c.fill();
+}
+
+function point(step, f) {
+  const { from: a, to: b } = step.segment;
+  return { x: lerp(a.x, b.x, f), z: lerp(a.z, b.z, f) };
+}
+function drawMap(position) {
+  ctx.drawImage(land, 0, 0);
+  function route(pts, col, lw, dash) {
+    ctx.beginPath();
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    ctx.setLineDash(dash);
+    for (const p of pts) ctx.lineTo(...xy(p));
+    ctx.lineWidth = lw;
+    ctx.strokeStyle = col;
+    ctx.stroke();
+    ctx.setLineDash([]);
+  }
+  function dot(p, r, c, border) {
+    ctx.beginPath();
+    ctx.arc(...xy(p), r, 0, Math.PI * 2);
+    ctx.fillStyle = c;
+    ctx.fill();
+    ctx.strokeStyle = border;
+    ctx.lineWidth = 4;
+    ctx.stroke();
+  }
+  const end = trip.trace.at(-1);
+  route(routes[mode === 'ridge' ? 'contour' : 'ridge'], '#e3eed4b0', 4, [7, 12]);
+  route(path, '#17231eb0', 10, []);
+  route(path, trip.complete ? lime : '#e3d6be90', 5, trip.complete ? [] : [8, 12]);
+  if (!trip.complete) {
+    const stop = point(end, end.fraction);
+    route([...trip.trace.map((k) => k.segment.from), stop], lime, 6, []);
+    dot(stop, 13, orange, '#402b17');
+  }
+  dot(path[0], 9, '#202627', '#eefff2');
+  dot({ x: 136, z: 40 }, 9, '#cedef4', '#213844');
+  dot(position, 22, '#e9ffe24a', '#ffffffa6');
+  dot(position, 11, !trip.complete && seconds === trip.seconds ? orange : lime, '#111a12');
+}
+function play(v) {
+  cancelAnimationFrame(frame);
+  playing = v;
+  show('play', playing ? 'Ⅱ Pause' : '▶ Play');
+}
+function render() {
+  const step = trip.trace.find((k) => k.startS + k.seconds > seconds) ?? trip.trace.at(-1);
+  const prev = trip.trace[trip.trace.indexOf(step) - 1];
+  const f = step.seconds ? clamp((seconds - step.startS) / step.seconds) : 0;
+  const location = point(step, f * step.fraction);
+  const ended = seconds >= trip.seconds - 1e-8;
+  const water = lerp(prev?.remaining.waterL ?? Number($('tank').value), step.remaining.waterL, f);
+  const mist = step.segment.spray && !ended;
+  const metres = step.startM + step.distanceM * f;
+  const live = ended
+    ? 'Stopped'
+    : step.segment.leg < (path.length - 1) / 2
+      ? 'Outbound'
+      : 'Returning';
+  show('place', step.surface + (mist ? '  /  Water on' : ''));
+  show('phase', ended && trip.complete ? 'Home' : live);
+  show('pitch', step.pitchDeg.toFixed(1) + '°');
+  show('cross', step.crossDeg.toFixed(1) + '°');
+  show('speed', (ended ? 0 : step.speedMps).toFixed(2) + ' m/s');
+  show('draw', ended ? '—' : Math.round(step.go2W) + ' W');
+  show('clock', fmt(seconds) + ' / ' + fmt(trip.seconds));
+  $('time').value = Math.round((seconds / trip.seconds) * 10000) || 0;
+  drawMap(location);
+  view?.render({
+    metres,
+    water,
+    seconds,
+    mist,
+    ended,
+    pitch: step.pitchDeg,
+    roll: step.crossDeg,
+    surface: step.surface,
+  });
+}
+function recompute(rebuild = false) {
+  play(false);
+  const frac = trip?.seconds ? seconds / trip.seconds : 0.155;
+  if (rebuild) {
+    farm = paddock(wet);
+    contours();
+  }
+  const waterL = Number($('tank').value),
+    pct = Number($('battery').value);
+  path = routes[mode].map((pt) => (waterL > 0 ? pt : { ...pt, spray: false }));
+  trip = model.run(farm.route(path), { waterL, go2Wh: (profile.go2Wh * pct) / 100 });
+  seconds = trip.complete ? trip.seconds * (frac === 1 ? 0.155 : frac) : trip.seconds;
+  show('charge', pct + '%');
+  show('litres', waterL ? waterL.toFixed(1) + ' L' : 'Dry run');
+  const last = trip.trace.at(-1);
+  const messages = {
+    slope: 'Slope limit',
+    'cross-slope': 'Side slope',
+    water: 'Tank empty',
+    go2: 'Go2 empty',
+    aux: 'Aux empty',
+    blocked: 'Blocked',
+  };
+  $('summary').dataset.blocked = String(!trip.complete);
+  show('outcome', trip.complete ? 'Trip forecast' : 'Stops early');
+  show('result', trip.complete ? 'Back at gate' : messages[trip.reason]);
+  const terrainStop = ['slope', 'cross-slope'].includes(trip.reason);
+  show(
+    'detail',
+    terrainStop
+      ? last.slopeDeg.toFixed(1) + '° on ' + last.surface + ' grass'
+      : fmt(trip.seconds) + ' · ' + trip.ascentM.toFixed(1) + ' m ascent',
+  );
+  show('distance', Math.round(trip.distanceM) + ' m');
+  show('drive', trip.used.go2Wh.toFixed(1) + ' Wh');
+  show('aux', trip.used.auxWh.toFixed(1) + ' Wh');
+  show('left', trip.remaining.waterL.toFixed(2) + ' L');
+  show('limit', trip.endurance ? Math.round(trip.endurance.seconds / 60) + ' min' : '—');
+  render();
+}
+for (const key of ['route', 'weather']) {
+  const buttons = Array.from($(key).querySelectorAll('button'));
+  buttons.forEach(
+    (button, i) =>
+      (button.onclick = () => {
+        for (const b of buttons) b.setAttribute('aria-pressed', String(b === button));
+        if (key === 'route') mode = i ? 'contour' : 'ridge';
+        else wet = !!i;
+        recompute(key === 'weather');
+      }),
+  );
+}
+for (const id of ['tank', 'battery']) $(id).oninput = () => recompute();
+$('about').onclick = () => $('info').showModal();
+$('rate').onclick = () => {
+  rate = rate === 1 ? 8 : rate === 8 ? 32 : 1;
+  show('rate', rate + '×');
+};
+$('time').oninput = () => {
+  play(false);
+  seconds = (trip.seconds * Number($('time').value)) / 10000;
+  render();
+};
+$('reset').onclick = () => {
+  play(false);
+  seconds = 0;
+  render();
+};
+$('play').onclick = () => {
+  if (seconds >= trip.seconds - 1e-8) seconds = 0;
+  play(!playing);
+  if (playing) {
+    let then = performance.now();
+    const move = (now) => {
+      if (!playing) return;
+      seconds = Math.min(trip.seconds, seconds + rate * Math.min(0.25, (now - then) / 1000));
+      then = now;
+      render();
+      if (seconds >= trip.seconds) play(false);
+      else frame = requestAnimationFrame(move);
+    };
+    frame = requestAnimationFrame(move);
+  }
+};
+recompute(true);
+cameraView($('scene'))
+  .then((camera) => {
+    view = camera;
+    render();
+  })
+  .catch((err) => {
+    $('fallback').hidden = false;
+    console.warn('3D is unavailable', err);
+  });
